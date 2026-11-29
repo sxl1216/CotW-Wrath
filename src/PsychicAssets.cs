@@ -155,7 +155,13 @@ namespace CallOfTheWild.Wrath.Prototype
         }
         internal static T CopyData<T>(T value) => (T)DeepCopy(value, new Dictionary<object, object>(ObjectIdentity.Instance));
         internal BlueprintBuff Buff(string token, string name, string description, params BlueprintComponent[] components)
-            => Add(new BlueprintBuff { Stacking = StackingType.Replace, ComponentsArray = components }, token, name, description);
+            => Add(new BlueprintBuff
+            {
+                Stacking = StackingType.Replace,
+                FxOnStart = new Kingmaker.ResourceLinks.PrefabLink(),
+                FxOnRemove = new Kingmaker.ResourceLinks.PrefabLink(),
+                ComponentsArray = components
+            }, token, name, description);
         internal BlueprintFeature Feature(string token, string name, string description, params BlueprintComponent[] components)
             => Add(new BlueprintFeature { Ranks = 1, ComponentsArray = components }, token, name, description);
         internal BlueprintAbility Ability(string token, string name, string description, AbilityType type, UnitCommand.CommandType action,

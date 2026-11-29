@@ -1,6 +1,6 @@
 # 剩余项与当前开发状态（已合并 sxl1216 已完成功能）
 
-0.14.104 开发中（未打包、未 commit；最近本地包为 0.14.76）；施工占用与完成状态以 HANDOFF.md 与 inventory.json 为准（WORK_STATUS.md 已于 b55fa17 退役，只剩 git 历史 `git show b55fa17^:WORK_STATUS.md`）。以下不是自动开工队列，排除项不恢复；标注 SHELVED 的条目只是搁置，用户点名即可重启。
+0.14.105 开发中（未打包、未 commit；最近本地包为 0.14.76）；施工占用与完成状态以 HANDOFF.md 与 inventory.json 为准（WORK_STATUS.md 已于 b55fa17 退役，只剩 git 历史 `git show b55fa17^:WORK_STATUS.md`）。以下不是自动开工队列，排除项不恢复；标注 SHELVED 的条目只是搁置，用户点名即可重启。
 
 COTW-0020 Havocker
 COMPLETED_DEVELOPMENT_TEST — 0.14.67 TEST（Havocker、Spellburn 图标接线、Mimic 展示），已并入 0.14.69 Combined TEST，不重复开发。原 HOLD 理由（共享 Kineticist 成长与法术位燃烧）已按独立叶子实现；实机、存读档与高阶参数验收未做。原交付说明已随 4138e6f 清理，见 git 历史 `git show 4138e6f^:docs/havocker/README.md`。

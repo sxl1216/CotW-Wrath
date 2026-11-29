@@ -213,6 +213,51 @@ namespace CallOfTheWild.Wrath.Prototype
             return c;
         }
 
+        // A paid-time switch: the toggle's m_Buff is a hidden controller that buys
+        // one minute of `effect` at a time, and the effect renews itself while the
+        // controller is still on. Switching off therefore only stops further
+        // purchases — the minute already paid keeps running (see SpeakerTimedToggle0146).
+        static BlueprintActivatableAbility TimedToggle(PsychicAssets f, string token, string name, string text,
+            BlueprintBuff effect, BlueprintAbilityResource resource, BlueprintUnitFact donor)
+        {
+            var toggle = f.Add(new BlueprintActivatableAbility {
+                ActivationType = AbilityActivationType.WithUnitCommand,
+                DeactivateIfCombatEnded = true,
+                ComponentsArray = Array.Empty<BlueprintComponent>()
+            }, token, name, text);
+            Set(toggle, "m_ActivateWithUnitCommand", UnitCommand.CommandType.Standard);
+
+            var controller = f.Buff(token + "Controller", name, text,
+                new SpeakerTimedToggle0146 {
+                    name = "Speaker0046TimedToggle",
+                    Resource = Ref<BlueprintAbilityResourceReference>(resource),
+                    EffectBuff = Ref<BlueprintBuffReference>(effect),
+                    Toggle = Ref<BlueprintActivatableAbilityReference>(toggle),
+                    Minutes = 1
+                });
+            SetEnum(controller, "m_Flags", "HiddenInUi");
+            Set(toggle, "m_Buff", Ref<BlueprintBuffReference>(controller));
+            toggle.ComponentsArray = new BlueprintComponent[] {
+                new SpeakerTimedRestriction0146 {
+                    name = "Speaker0046TimedRestriction",
+                    Resource = Ref<BlueprintAbilityResourceReference>(resource),
+                    EffectBuff = Ref<BlueprintBuffReference>(effect)
+                }
+            };
+            Set(toggle, "m_Icon", Get(donor, "m_Icon"));
+
+            effect.ComponentsArray = (effect.ComponentsArray ?? Array.Empty<BlueprintComponent>())
+                .Concat(new BlueprintComponent[] {
+                    new SpeakerTimedDuration0146 {
+                        name = "Speaker0046TimedDuration",
+                        Resource = Ref<BlueprintAbilityResourceReference>(resource),
+                        Toggle = Ref<BlueprintActivatableAbilityReference>(toggle)
+                    }
+                }).ToArray();
+            SpeakerTimed0146.Effects.Add(effect.AssetGuid);
+            return toggle;
+        }
+
         // The native held-charge touch pair. Casting pays exactly one resource;
         // the delivery ability holds the real effect and keeps the charge on a miss.
         static BlueprintAbility Touch(PsychicAssets f, string token, string name, string text,
@@ -335,10 +380,31 @@ namespace CallOfTheWild.Wrath.Prototype
             return feature;
         }
 
+        // Pick a revelation's icon donor: its original CotW icon when the spec
+        // names one and it loaded into leaf, otherwise the module-wide Haste
+        // donor. Only m_Icon is ever read from the donor.
+        internal static BlueprintUnitFact IconDonorFor(Rev spec, Dictionary<string, BlueprintUnitFact> leaf)
+        {
+            if (!string.IsNullOrEmpty(spec.IconId) && leaf.TryGetValue(spec.IconId, out var icon) && icon != null)
+                return icon;
+            return leaf[IconDonorId];
+        }
+
+        // CotW sometimes ships its own art with no Wrath blueprint equivalent
+        // (Ancestral Weapon uses NewSpells.force_sword.Icon). Those PNGs are
+        // embedded in this assembly and loaded through PsychicOriginalIcons, so
+        // they take precedence over any donor.
+        internal static void ApplyIcon(BlueprintUnitFact fact, Rev spec, BlueprintUnitFact donor)
+        {
+            if (fact == null) return;
+            if (!string.IsNullOrEmpty(spec.IconPng)) Set(fact, "m_Icon", PsychicOriginalIcons.Load(spec.IconPng));
+            else RevelationBridge0046.Icon(fact, donor);
+        }
+
         internal static BlueprintComponent[] BuildEffects(PsychicAssets f, RevelationBinding0046 bind,
             Rev spec, BlueprintAbilityResource resource, Dictionary<string, BlueprintUnitFact> leaf)
         {
-            var donor = leaf[IconDonorId];
+            var donor = IconDonorFor(spec, leaf);
             switch (spec.Token)
             {
                 case string t when t.StartsWith("AgingTouch", StringComparison.Ordinal): return AgingTouch(f, bind, spec, resource, leaf, donor);
@@ -369,7 +435,17 @@ namespace CallOfTheWild.Wrath.Prototype
             var body = If(FactCond(leaf[ConstructTypeId]), new GameAction[] { direct },
                 new GameAction[] { If(FactCond(leaf[UndeadTypeId]), Array.Empty<GameAction>(), new GameAction[] { wither }) });
             var delivery = new BlueprintComponent[] {
-                Run(body), RevelationBridge0046.Rank(bind), RevelationBridge0046.Params(bind.PrimaryClass, bind.CastingStat)
+                Run(body), RevelationBridge0046.Rank(bind), RevelationBridge0046.Params(bind.PrimaryClass, bind.CastingStat),
+                // CotW parity (Time.cs:61): the delivered touch plays the native
+                // Inflict Light Wounds prefab on the target.
+                new AbilitySpawnFx {
+                    name = "Speaker0046AgingTouchVisual",
+                    PrefabLink = new Kingmaker.ResourceLinks.PrefabLink { AssetId = "9a38d742801be084d89bd34318c600e8" },
+                    Time = AbilitySpawnFxTime.OnApplyEffect,
+                    Anchor = AbilitySpawnFxAnchor.SelectedTarget,
+                    PositionAnchor = AbilitySpawnFxAnchor.None,
+                    OrientationAnchor = AbilitySpawnFxAnchor.None
+                }
             };
             var cast = Touch(f, spec.Token + "Ability", spec.Name, spec.Text, donor, delivery,
                 ArchetypeBatch01445.Cost(res), RevelationBridge0046.Rank(bind),
@@ -377,9 +453,10 @@ namespace CallOfTheWild.Wrath.Prototype
             return new BlueprintComponent[] { Facts(cast) };
         }
 
-        // 2. Rewind Time: one swift-action 1-round buff (prepaid on cast, still
-        //    eligible when remaining pool hits 0, removes itself after 1 failed reroll)
-        //    plus six free reaction toggles (spend 1 only when triggering a reroll).
+        // 2. Rewind Time: one swift-action buff that stays on the caster until the
+        //    next failed d20 is rerolled, then removes itself. The old per-rule
+        //    reaction toggles were removed at the user's request: the ability bar
+        //    should show a single entry, not one toggle per d20 type.
         static BlueprintComponent[] RewindTime(PsychicAssets f, RevelationBinding0046 bind,
             Rev spec, BlueprintAbilityResource res, BlueprintUnitFact donor)
         {
@@ -389,24 +466,18 @@ namespace CallOfTheWild.Wrath.Prototype
                     SpendOnTrigger = false, ConsumeBuffOnTrigger = true,
                     Resource = Ref<BlueprintAbilityResourceReference>(res)
                 });
+            // The charge is spent when the ability is used, so the buff itself has
+            // no duration: it waits for the next failed roll and clears on rest.
+            SetEnum(active, "m_Flags", "RemoveOnRest");
+            var apply = new ContextActionApplyBuff {
+                name = "Speaker0046RewindApply", ToCaster = true, IsFromSpell = false,
+                AsChild = false, Permanent = true
+            };
+            Set(apply, "m_Buff", Ref<BlueprintBuffReference>(active));
             var swift = Ab(f, bind, res, spec.Token + "Ability", spec.Name, spec.Text,
-                UnitCommand.CommandType.Swift, AbilityRange.Personal, donor,
-                Run(For(active, 1, DurationRate.Rounds)));
+                UnitCommand.CommandType.Swift, AbilityRange.Personal, donor, Run(apply));
             swift.CanTargetSelf = true; swift.CanTargetFriends = false; swift.CanTargetEnemies = false;
-            var parts = new List<BlueprintComponent> { Facts(swift) };
-            foreach (var rule in SpeakerFailedReroll0046.AllRules)
-            {
-                string suffix = rule.ToString();
-                var toggleBuff = Bf(f, spec.Token + suffix + "Buff", spec.Name + ": " + suffix, spec.Text, donor,
-                    new SpeakerFailedReroll0046 {
-                        name = "Speaker0046Rewind" + suffix, RerollOnlyIfFailed = true,
-                        SpendOnTrigger = true, ConsumeBuffOnTrigger = false,
-                        Resource = Ref<BlueprintAbilityResourceReference>(res), Rules = new[] { rule }
-                    });
-                var toggle = Toggle(f, spec.Token + suffix + "Toggle", spec.Name + ": " + suffix, spec.Text, toggleBuff, donor);
-                parts.Add(Facts(toggle));
-            }
-            return parts.ToArray();
+            return new BlueprintComponent[] { Facts(swift) };
         }
 
         // 5. Sacred Council: five move-action variants sharing one stat-mod pool.
@@ -465,15 +536,19 @@ namespace CallOfTheWild.Wrath.Prototype
             return new BlueprintComponent[] { Facts(parent) };
         }
 
-        // 12. Time Flicker: 1-minute Blur plus an L7 Displacement toggle that
-        //     spends one round of the SAME pool per round (Standard action).
+        // 12. Time Flicker: the blur part is a paid-time switch — one point buys
+        //     one in-game minute, and turning the switch off only stops further
+        //     purchases; the minute already bought runs to its own end
+        //     (SpeakerTimedToggle0146). The L7 Displacement toggle keeps CotW's
+        //     per-round charge ("each round spent this way counts as 1 minute").
         static BlueprintComponent[] TimeFlicker(PsychicAssets f, RevelationBinding0046 bind,
             Rev spec, BlueprintAbilityResource res, Dictionary<string, BlueprintUnitFact> leaf, BlueprintUnitFact donor)
         {
-            var blur = Ab(f, bind, res, spec.Token + "Ability", spec.Name, spec.Text,
-                UnitCommand.CommandType.Standard, AbilityRange.Personal, donor,
-                Run(For(leaf[BlurBuffId] as BlueprintBuff, 1, DurationRate.Minutes)));
-            blur.CanTargetSelf = true; blur.CanTargetFriends = false; blur.CanTargetEnemies = false;
+            var blurBuff = f.Clone(leaf[BlurBuffId] as BlueprintBuff,
+                spec.Token + "BlurBuff", spec.Name, spec.Text);
+            blurBuff.Stacking = StackingType.Replace;
+            RevelationBridge0046.Icon(blurBuff, donor);
+            var blur = TimedToggle(f, spec.Token + "Ability", spec.Name, spec.Text, blurBuff, res, donor);
             var displacement = f.Clone(leaf[DisplacementBuffId] as BlueprintBuff,
                 spec.Token + "DisplacementBuff", spec.Name + ": Displacement", spec.Text);
             displacement.Stacking = StackingType.Replace;
@@ -515,19 +590,25 @@ namespace CallOfTheWild.Wrath.Prototype
             return new BlueprintComponent[] { Facts(parent) };
         }
 
-        // 14. Time Sight: True Seeing only below L18; both True Seeing and
-        //     Foresight from L18. The two hidden features are mutually exclusive.
+        // 14. Time Sight: paid-time switches in both tiers — one point per in-game
+        //     minute ("minutes per day equal to your oracle level"), and switching
+        //     off keeps the minute already paid running.
+        //     Below L18 the switch applies True Seeing; from L18 the same switch
+        //     also carries Foresight as a granted fact, so one switch covers both.
         static BlueprintComponent[] TimeSight(PsychicAssets f, RevelationBinding0046 bind,
             Rev spec, BlueprintAbilityResource res, Dictionary<string, BlueprintUnitFact> leaf, BlueprintUnitFact donor)
         {
-            Func<bool, BlueprintAbility> make = high => {
-                var actions = new List<GameAction> { For(leaf[TrueSeeingBuffId] as BlueprintBuff, 1, DurationRate.Minutes) };
-                if (high) actions.Add(For(leaf[ForesightBuffId] as BlueprintBuff, 1, DurationRate.Minutes));
-                var a = Ab(f, bind, res, spec.Token + (high ? "GreaterAbility" : "Ability"),
-                    spec.Name, spec.Text, UnitCommand.CommandType.Standard, AbilityRange.Personal, donor,
-                    Run(actions.ToArray()));
-                a.CanTargetSelf = true; a.CanTargetFriends = false; a.CanTargetEnemies = false;
-                return a;
+            var trueSeeing = leaf[TrueSeeingBuffId] as BlueprintBuff;
+            var foresight = leaf[ForesightBuffId] as BlueprintUnitFact;
+            Func<bool, BlueprintActivatableAbility> make = high => {
+                var buff = f.Clone(trueSeeing, spec.Token + (high ? "GreaterBuff" : "Buff"), spec.Name, spec.Text);
+                buff.Stacking = StackingType.Replace;
+                if (high && foresight != null)
+                    buff.ComponentsArray = (buff.ComponentsArray ?? Array.Empty<BlueprintComponent>())
+                        .Concat(new BlueprintComponent[] { Facts(foresight) }).ToArray();
+                RevelationBridge0046.Icon(buff, donor);
+                return TimedToggle(f, spec.Token + (high ? "GreaterAbility" : "Ability"), spec.Name, spec.Text,
+                    buff, res, donor);
             };
             var prefix = spec.Token.Replace("Feature0046", "").Replace("OracleRevelation0046", "");
             var low = Hidden(f, prefix + "TimeSightLowFeature0046", spec.Name, spec.Text, donor, make(false));
@@ -567,6 +648,10 @@ namespace CallOfTheWild.Wrath.Prototype
 
         // 16. Ancestral Weapon: GhostTouch on the primary weapon, automatically
         //     removed on unequip or when the private buff ends.
+        //     CotW parity (Ancestors.cs:345-382): the icon is NewSpells.force_sword
+        //     (our embedded CotW.ForceSword.png), the ability requires an equipped
+        //     weapon and uses the EnchantWeapon cast animation, and the buff itself
+        //     carries no particle (CotW passes a null PrefabLink).
         static BlueprintComponent[] AncestralWeapon(PsychicAssets f, RevelationBinding0046 bind,
             Rev spec, BlueprintAbilityResource res, BlueprintUnitFact donor)
         {
@@ -581,6 +666,10 @@ namespace CallOfTheWild.Wrath.Prototype
                 UnitCommand.CommandType.Standard, AbilityRange.Personal, donor,
                 Run(For(buff, 1, DurationRate.Minutes)));
             a.CanTargetSelf = true; a.CanTargetFriends = false; a.CanTargetEnemies = false;
+            a.NeedEquipWeapons = true;
+            a.Animation = Kingmaker.Visual.Animation.Kingmaker.Actions.UnitAnimationActionCastSpell.CastAnimationStyle.EnchantWeapon;
+            ApplyIcon(buff, spec, donor);
+            ApplyIcon(a, spec, donor);
             return new BlueprintComponent[] { Facts(a) };
         }
 

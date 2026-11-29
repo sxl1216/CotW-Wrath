@@ -51,17 +51,16 @@ namespace CallOfTheWild.Wrath.Prototype
     {
         internal const string ClamorModule = "Bardic masterpiece: Clamor of Heavens";
         internal const string DanceModule = "Bardic masterpiece: Dance of 23 Steps";
-        internal const string SymphonyModule = "Bardic masterpiece: Symphony of the Elysian Heart";
-        internal const string ClamorToken = "ClamorOfHeavensMasterpiece", DanceToken = "DanceOf23StepsMasterpiece", SymphonyToken = "SymphonyOfElysianHeartMasterpiece";
+        internal const string ClamorToken = "ClamorOfHeavensMasterpiece", DanceToken = "DanceOf23StepsMasterpiece";
         internal const string SelectionToken = "BardicMasterpieces01435Selection";
         internal const string BardClass = "772c83a25e2268e448e841dcd548235f", SkaldClass = "6afa347d804838b48bda16acb0573dc0";
         internal const string BardResource = "e190ba276831b5c4fa28737e5e49e6a6", SkaldResource = "4a2302c4ec2cfb042bba67d825babfec";
         internal const string BardResourceFact = "b92bfc201c6a79e49afd0b5cfbfc269f", SkaldResourceFact = "334cb75aa673d1d4bb279761c2ef5cf1";
-        internal static readonly string[] RootTokens = { ClamorToken, DanceToken, SymphonyToken };
+        internal static readonly string[] RootTokens = { ClamorToken, DanceToken };
         internal const string PrestigeSelection="22df5ebca04e4c3bb72bd6a032df26bb", PrestigeCore="0901ea8f1cae465da272bab8fee863e4", BardSpellList="25a5013493bdcf74bb2424532214d0c8";
         internal const string KnownSourceToken="BardMasterpieceKnownSource01436";
-        internal static readonly string[] MarkerTokens={ClamorToken+"KnownSpellMarker",DanceToken+"KnownSpellMarker",SymphonyToken+"KnownSpellMarker"};
-        internal static readonly int[] MarkerLevels={5,2,3};
+        internal static readonly string[] MarkerTokens={ClamorToken+"KnownSpellMarker",DanceToken+"KnownSpellMarker"};
+        internal static readonly int[] MarkerLevels={5,2};
         internal static readonly BlueprintGuid[] RootIds=RootTokens.Select(Id).ToArray(), MarkerIds=MarkerTokens.Select(Id).ToArray();
         internal static readonly string[] PrestigeFeatures={"ea78acb4d56044c3a6da2e3ddd20006b","c73eb87ced4e42e882c9c73c793b8797","21606a268ea7453892e23ac549548efa","9185044273244e208f00845cf44b81c4","2ebc866b610a465583032c5006f55bc3"};
         internal static readonly string[] PrestigeAbilities={"ad42caf043154c088ebb1fb888f32f84","b2c149bdce2347539d759a74c642c9e3","df05fc9b9f394d26ad3a51e21ec6ac06","c897a7577c0a4e68b733b3c655c9eb79","292c89759fa14af383d5b7dbccf72b92"};
@@ -71,13 +70,11 @@ namespace CallOfTheWild.Wrath.Prototype
             ClamorToken+"Stunned", ClamorToken+"Staggered", ClamorToken+"Blind", ClamorToken+"Shaken",
             ClamorToken+"LevelProperty", ClamorToken+"HalfLevelProperty", ClamorToken+"BardToggle", ClamorToken+"SkaldToggle",
             DanceToken, DanceToken+"Effect", DanceToken+"BardToggle", DanceToken+"SkaldToggle",
-            SymphonyToken, SymphonyToken+"Host", SymphonyToken+"Area", SymphonyToken+"Effect", SymphonyToken+"BardToggle", SymphonyToken+"SkaldToggle",
-            KnownSourceToken,ClamorToken+"KnownSpellMarker",DanceToken+"KnownSpellMarker",SymphonyToken+"KnownSpellMarker"
+            KnownSourceToken,ClamorToken+"KnownSpellMarker",DanceToken+"KnownSpellMarker"
         };
         const string ContainerText = "Learn one original CotW bardic masterpiece. Each masterpiece has its own Bard or Skald class-level requirement and uses your existing bardic performance or raging song rounds. It grants no performance resource. A Bard/Skald multiclass character can choose which existing pool to spend. The masterpieces share the native Bardic Performance group, including its normal exclusivity and Lingering Performance rules.";
         const string ClamorText = "As a standard action, perform a 30-foot audible masterpiece affecting evil creatures, including evil allies. Each affected creature makes a Will save (DC 10 + half your combined Bard and Skald levels + your Charisma modifier). Evil undead and outsiders are stunned on failure or staggered on success; other evil creatures are blinded on failure or shaken on success. Effects last while the creature hears this performance. This follows original CotW's implemented effects: Wrath has no deafened condition. Normal condition immunities apply. Staggered, blinded and shaken also respect their usual specific-effect immunities. Stun follows original CotW's special rules for this performance. Starting costs 3 performance rounds; each additional round costs 1.";
         const string DanceText = "As a free action, gain a +2 dodge bonus to AC while performing. The bonus and penalties increase by 1 at combined Bard/Skald levels 8, 12, 16 and 20. Take an equal penalty on melee attack rolls and combat maneuver checks; ranged attacks retain their normal bonus. Casting a spell requires the native difficult-casting concentration check (DC 15 + spell level). Other sources of difficult casting retain their normal rules. Costs 1 existing performance round per round. Native performance exclusivity and Lingering Performance apply.";
-        const string SymphonyText = "As a standard action, perform a 30-foot audible masterpiece. You and allies who can hear it gain the native Freedom of Movement effects while the performance affects them. Leaving its area or becoming unable to hear ends that source's effect. Costs 1 existing bardic performance or raging song round per round. Native performance exclusivity and Lingering Performance apply.";
         sealed class Publication
         {
             internal BlueprintScriptableObject[] Assets;
@@ -87,11 +84,10 @@ namespace CallOfTheWild.Wrath.Prototype
             internal string ContainerDefinition;
         }
         static readonly ConditionalWeakTable<BlueprintsCache, Dictionary<string, Publication>> Published = new ConditionalWeakTable<BlueprintsCache, Dictionary<string, Publication>>();
-        internal static void Register(BlueprintsCache cache) { RegisterClamor(cache); RegisterDance(cache); RegisterSymphony(cache); }
+        internal static void Register(BlueprintsCache cache) { RegisterClamor(cache); RegisterDance(cache); }
         internal static void Optional(BlueprintsCache cache) => Register(cache);
         internal static void RegisterClamor(BlueprintsCache cache) => RegisterOne(cache, 0);
         internal static void RegisterDance(BlueprintsCache cache) => RegisterOne(cache, 1);
-        internal static void RegisterSymphony(BlueprintsCache cache) => RegisterOne(cache, 2);
 
         static PrerequisiteClassLevel Level(PsychicAssets f, string classId, int level) {
             var p = new PrerequisiteClassLevel { Level = level, Group = Prerequisite.GroupType.Any };
@@ -182,9 +178,9 @@ namespace CallOfTheWild.Wrath.Prototype
             return f.Add(new BlueprintFeature{HideInUI=true,HideInCharacterSheetAndLevelUp=true,IsClassFeature=true,ComponentsArray=new BlueprintComponent[]{new MasterpieceKnownSource01436{Roots=RootTokens.Select(ById<BlueprintFeatureReference>).ToArray(),Markers=MarkerTokens.Select(ById<BlueprintAbilityReference>).ToArray()}}},KnownSourceToken,"Masterpiece known-spell sources","Internal source ownership for learned bardic masterpieces.");
         }
         static void Marker(PsychicAssets f,int index,BlueprintFeature root,BlueprintFeature ledger) {
-            string title=index==0?"Clamor of the Heavens":index==1?"The Dance of 23 Steps":"Symphony of the Elysian Heart";string rules=index==0?ClamorText:index==1?DanceText:SymphonyText;
+            string title=index==0?"Clamor of the Heavens":"The Dance of 23 Steps";string rules=index==0?ClamorText:DanceText;
             var marker=f.Ability(MarkerTokens[index],title+" (Masterpiece)","Spend one Bard spell known of level "+MarkerLevels[index]+" to learn this masterpiece instead of a spell. You must meet its normal class-level requirements and have PrestigePlus's Bardic Masterpieces. Use the performance in the abilities tab; this choice cannot be cast or converted into a spell. Removing this known choice revokes only its own grant. Choosing the feat does not grant a free known choice.\n\n"+rules,AbilityType.Supernatural,UnitCommand.CommandType.Standard,AbilityRange.Personal,
-                new MasterpieceKnownMarker01436{Root=Ref<BlueprintFeatureReference>(root),Ledger=Ref<BlueprintFeatureReference>(ledger),Circle=MarkerLevels[index],MinimumClassLevel=new[]{10,4,7}[index]});
+                new MasterpieceKnownMarker01436{Root=Ref<BlueprintFeatureReference>(root),Ledger=Ref<BlueprintFeatureReference>(ledger),Circle=MarkerLevels[index],MinimumClassLevel=new[]{10,4}[index]});
             Set(marker,"m_Icon",Get(root,"m_Icon"));marker.NotOffensive=true;
         }
         static string Definition(BlueprintScriptableObject bp) {
@@ -227,11 +223,11 @@ namespace CallOfTheWild.Wrath.Prototype
                 if (!grant.GetComponents<AddAbilityResources>().Any(c => c.Resource?.AssetGuid == resource.AssetGuid))
                     throw new InvalidOperationException("01435 native performance resource grant changed.");
             }
-            string name = index == 0 ? "Clamor of the Heavens" : index == 1 ? "The Dance of 23 Steps" : "Symphony of the Elysian Heart";
-            string text = index == 0 ? ClamorText : index == 1 ? DanceText : SymphonyText;
-            var effect = index == 0 ? Clamor(f, classes) : index == 1 ? Dance(f, classes) : Symphony(f);
+            string name = index == 0 ? "Clamor of the Heavens" : "The Dance of 23 Steps";
+            string text = index == 0 ? ClamorText : DanceText;
+            var effect = index == 0 ? Clamor(f, classes) : Dance(f, classes);
             var toggles = new[] { Toggle(f, token, name, text, effect, false, index), Toggle(f, token, name, text, effect, true, index) };
-            var root = f.Feature(token, name, text, Level(f, BardClass, index == 0 ? 10 : index == 1 ? 4 : 7), Level(f, SkaldClass, index == 0 ? 10 : index == 1 ? 4 : 7));
+            var root = f.Feature(token, name, text, Level(f, BardClass, index == 0 ? 10 : 4), Level(f, SkaldClass, index == 0 ? 10 : 4));
             root.Groups = Array.Empty<FeatureGroup>(); root.ReapplyOnLevelUp = true;
             var no = new PrerequisiteNoFeature(); Set(no,"m_Feature",Ref<BlueprintFeatureReference>(root));
             root.ComponentsArray = root.ComponentsArray.Concat(new BlueprintComponent[] { no, Grant(f, BardResourceFact, toggles[0]), Grant(f, SkaldResourceFact, toggles[1]) }).ToArray();
@@ -314,10 +310,6 @@ namespace CallOfTheWild.Wrath.Prototype
                 new AddContextStatBonus{Stat=StatType.AdditionalCMB,Descriptor=ModifierDescriptor.Penalty,Multiplier=-1,Value=Inquisitions01426.Rank()},
                 new AddCondition{Condition=UnitCondition.SpellCastingIsDifficult});
             buff.Stacking=StackingType.Replace;buff.FxOnStart=new PrefabLink{AssetId="91ef30ab58fa0d3449d4d2ccc20cb0f8"};Set(buff,"m_Icon",PsychicOriginalIcons.Load("IrresistibleDance"));return buff;
-        }
-        static BlueprintBuff Symphony(PsychicAssets f) {
-            var buff=f.Clone(f.Native<BlueprintBuff>("1533e782fca42b84ea370fc1dcbf4fc1"),SymphonyToken+"Effect","Symphony of the Elysian Heart",SymphonyText);buff.Stacking=StackingType.Stack;
-            return AreaHost(f,SymphonyToken,"Symphony of the Elysian Heart",SymphonyText,buff,true,Get(buff,"m_Icon"));
         }
     }
     [TypeId("af25108ff27c473e9fca036000000001")]

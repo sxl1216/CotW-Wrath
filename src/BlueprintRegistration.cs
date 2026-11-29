@@ -146,7 +146,6 @@ namespace CallOfTheWild.Wrath.Prototype
 
             RegisterModule(BardMasterpieces01435.ClamorModule, () => BardMasterpieces01435.RegisterClamor(cache), report);
             RegisterModule(BardMasterpieces01435.DanceModule, () => BardMasterpieces01435.RegisterDance(cache), report);
-            RegisterModule(BardMasterpieces01435.SymphonyModule, () => BardMasterpieces01435.RegisterSymphony(cache), report);
             RegisterModule(PsychicAmplifications.ModuleName, () => {
                 if(!PsychicCasting.RuntimePatchesAvailable) throw new InvalidOperationException("Psychic runtime patches are unavailable; registration skipped.");
                 PsychicAmplifications.Register(cache);
@@ -203,10 +202,23 @@ namespace CallOfTheWild.Wrath.Prototype
             RegisterAvailableModule(SpiritGuide0060.ModuleName, () => SpiritGuide0060.Register(cache), report);
             RegisterAvailableModule(PsychicDetective0068.ModuleName, () => PsychicDetective0068.Register(cache), report);
             RegisterAvailableModule(CryptidScholar0070.ModuleName, () => CryptidScholar0070.Register(cache), report);
+            // Speaker must register BEFORE TimeMystery: it discovers the 7 native
+            // Ancestors/Spirit Walk revelations from the untouched Oracle
+            // selection. Enabling TimeMystery appends Ancestral Weapon there,
+            // which would make the strict "expected 7" check reject Speaker.
+            RegisterAvailableModule(SpeakerForThePast0046.ModuleName, () => SpeakerForThePast0046.Register(cache), report);
+            RegisterAvailableModule(TimeMystery0046.ModuleName, () => TimeMystery0046.Register(cache), report);
+            RegisterAvailableModule(Spiritualist0085.ModuleName, () => Spiritualist0085.Register(cache), report);
             // Original Wrath content, not a Kingmaker port. Registered last so
             // the automatic spellbook/performance discovery sees every provider.
             RegisterModule(SublimeChord.ModuleName, () => SublimeChord.Register(cache), report);
             RegisterModule(UltimateMagus.ModuleName, () => UltimateMagus.Register(cache), report);
+            RegisterModule(Contemplative.ModuleName, () => Contemplative.Register(cache), report);
+            RegisterModule(SovereignSpeaker.ModuleName, () => SovereignSpeaker.Register(cache), report);
+            RegisterModule(WarWeaver.ModuleName, () => WarWeaver.Register(cache), report);
+            RegisterModule(AbjurantChampion.ModuleName, () => AbjurantChampion.Register(cache), report);
+            RegisterModule(LyricSongFeats.ModuleName, () => LyricSongFeats.Register(cache), report);
+            RegisterModule(FlumefireRage.ModuleName, () => FlumefireRage.Register(cache), report);
             // Universal spellbook recognition for the native prestige pickers.
             // Runs after Sublime Chord so its own book exists and is excluded as
             // a prestige book. The ModMenu toggle gates the whole pass.
@@ -240,8 +252,6 @@ namespace CallOfTheWild.Wrath.Prototype
                 RegisterModule(BardMasterpieces01435.ClamorModule, () => BardMasterpieces01435.RegisterClamor(cache), report);
             if (cache.Load(PsychicAssets.Id(BardMasterpieces01435.DanceToken)) != null)
                 RegisterModule(BardMasterpieces01435.DanceModule, () => BardMasterpieces01435.RegisterDance(cache), report);
-            if (cache.Load(PsychicAssets.Id(BardMasterpieces01435.SymphonyToken)) != null)
-                RegisterModule(BardMasterpieces01435.SymphonyModule, () => BardMasterpieces01435.RegisterSymphony(cache), report);
             if (cache.Load(PsychicAssets.Id("SuperstitionRagePower")) != null)
                 RegisterModule(SuperstitionRage01434.SuperstitionModule, () => SuperstitionRage01434.RegisterSuperstition(cache), report);
             if (cache.Load(PsychicAssets.Id("WitchHunterRagePower")) != null)
@@ -306,12 +316,31 @@ namespace CallOfTheWild.Wrath.Prototype
             RegisterAvailableModule(SpiritWhisperer0117.ModuleName, () => SpiritWhisperer0117.Register(cache), report);
             RegisterAvailableModule(SpiritGuide0060.ModuleName, () => SpiritGuide0060.Register(cache), report);
             if(cache.Load(PsychicAssets.Id(SacredServant0110.RootToken))!=null)RegisterAvailableModule(SacredServant0110.ReconcileModuleName, () => SacredServant0110.Reconcile(cache), report);
+            Contemplative.ReconcileDomains(cache);
+            SovereignSpeaker.Reconcile(cache);
             // HA can publish its class after initial registration. Register
             // handles both first publication and refreshing our optional spells.
             RegisterAvailableModule(PsychicDetective0068.ModuleName, () => PsychicDetective0068.Register(cache), report);
             // HA can publish its class after initial registration; the scholar
             // gate defers until the real provider roots are present.
             RegisterAvailableModule(CryptidScholar0070.ModuleName, () => CryptidScholar0070.Register(cache), report);
+            RegisterAvailableModule(SpeakerForThePast0046.ModuleName, () => SpeakerForThePast0046.Register(cache), report);
+            // Re-assert the archetype reference on ShamanClass after every late
+            // provider pass: a module that rewrites m_Archetypes would otherwise
+            // drop "Speaker for the Past" from the class list. Idempotent, and it
+            // reports the final list so a missing entry is visible in Player.log.
+            SpeakerForThePast0046.Reconcile(cache);
+            RegisterAvailableModule(TimeMystery0046.ModuleName, () => TimeMystery0046.Register(cache), report);
+            RegisterAvailableModule(Spiritualist0085.ModuleName, () => Spiritualist0085.Register(cache), report);
+            // Occultist's donors (spell-tier abilities and native tables) can be
+            // absent from the cache during the early BlueprintsCache.Init pass.
+            // Retry it on the same late providers pass as the other class modules;
+            // RegisterShared is idempotent (it verifies and refreshes an already
+            // published class instead of duplicating it).
+            RegisterAvailableModule(Occultist0099Startup.ModuleName, () => {
+                Occultist0099Startup.Register(cache);
+                return true;
+            }, report);
             RegisterModule("Esoteric Knight psychic compatibility", () => EsotericKnightPsychicCompat.Reconcile(cache), report);
         }
 

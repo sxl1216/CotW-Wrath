@@ -41,12 +41,11 @@ namespace CallOfTheWild.Wrath.Prototype
 
         private const string DescriptionText =
             "你可以在你的神术中灌注引导能量，以让其更为强大。\n" +
-            "先决条件：引导能量类能力，释放神术的能力。\n" +
-            "效果：选择一个你已拥有的超魔专长。此后你可以用一个迅捷动作从能力栏的「神圣超魔」菜单中选择该超魔，使你下一次施放的神术自动附加该超魔效果，且不改变法术环级或施法时间；施放该神术时消耗 1 + 该超魔专长正常增加环级数 的引导能量次数（0 环超魔最低消耗 1 次），之后效果结束，需要再次用迅捷动作准备。\n" +
+            "效果：选择一个你已拥有的超魔专长。此后你可以用一个自由动作从能力栏的「神圣超魔」菜单中选择该超魔，使你下一次施放的法术自动附加该超魔效果，且不改变法术环级或施法时间；施放该法术时消耗 1 + 该超魔专长正常增加环级数 的引导能量次数（0 环超魔最低消耗 1 次）。\n" +
             "特殊：此专长可多次选取，每次必须选择一个不同的超魔专长。";
 
         private const string ParentDescription =
-            "以一个迅捷动作准备神圣超魔：从子选项中选择一个你已通过「神圣超魔」专长掌握的超魔，使你下一次施放的神术附加该超魔效果。每次施法后需要重新准备。";
+            "以一个自由动作准备神圣超魔：从子选项中选择一个你已通过「神圣超魔」专长掌握的超魔，使你下一次施放的法术附加该超魔效果。每次施法后需要重新准备。";
 
         private static readonly string[] KnownChannelResourceIds =
         {
@@ -121,7 +120,7 @@ namespace CallOfTheWild.Wrath.Prototype
             var iconSource = cache.Load(BlueprintGuid.Parse(ClericChannelFeatureId)) as BlueprintUnitFact;
 
             // One ability-bar entry. Its conversion menu is filled with one
-            // one-shot swift ability per metamagic the player has selected.
+            // one-shot free ability per metamagic the player has selected.
             var variants = new AbilityVariants { name = "DivineMetamagicVariants" };
             Set(variants, "m_Variants", Array.Empty<BlueprintAbilityReference>());
             var parent = f.Ability(ParentToken, "神圣超魔", ParentDescription,
@@ -269,7 +268,9 @@ namespace CallOfTheWild.Wrath.Prototype
             if (sourceFeat.Icon != null) Set(pendingBuff, "m_Icon", sourceFeat.Icon);
             SetEnum(pendingBuff, "m_Flags", "RemoveOnRest");
 
-            // --- one-shot swift child ability (a conversion of the parent) ---
+            // --- one-shot child ability (a conversion of the parent) ---
+            // Free action: the parent is already Free, and charging a swift
+            // action here made the conversion cost more than the feat says.
             var gate = new DivineMetamagicOptionGate
             {
                 name = "DivineMetamagicOptionGate",
@@ -281,7 +282,7 @@ namespace CallOfTheWild.Wrath.Prototype
             apply.IsNotDispelable = true;
             apply.AsChild = false;
             var child = Cached(f.Ability(key + "Ability", featName, sourceDesc,
-                AbilityType.Supernatural, UnitCommand.CommandType.Swift, AbilityRange.Personal,
+                AbilityType.Supernatural, UnitCommand.CommandType.Free, AbilityRange.Personal,
                 gate, Run(apply)));
             child.NotOffensive = true;
             child.ActionBarAutoFillIgnored = true;

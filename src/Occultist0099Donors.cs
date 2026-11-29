@@ -50,6 +50,7 @@ namespace CallOfTheWild.Wrath.Prototype
                 if (row.Source == "External")
                 {
                     if (TryExternal(cache, row, out root)) resolved.Add(row, root);
+                    else ModEntry.LogSpellDiagnostic("0099 donor FAIL external: " + row.Guid + " " + row.Name + " provider=" + row.Provider);
                     continue;
                 }
                 var guid = BlueprintGuid.Parse(row.Guid);
@@ -57,7 +58,19 @@ namespace CallOfTheWild.Wrath.Prototype
                 if (root == null || root.AssetGuid != guid || root.name != row.Name || root.Type != AbilityType.Spell ||
                     PsychicSpellIntegration.ParentGuid(root) != BlueprintGuid.Empty ||
                     root.GetComponent<SpellComponent>()?.School.ToString() != row.School ||
-                    (row.Source == "CotW" && !PsychicSpellIntegration.HasExecutableContents(root))) return null;
+                    (row.Source == "CotW" && !PsychicSpellIntegration.HasExecutableContents(root))) {
+                    ModEntry.LogSpellDiagnostic("0099 donor SKIP row: " + row.Guid + " " + row.Name + " source=" + row.Source +
+                        " school=" + row.School + " loaded=" + (root == null ? "null" : root.name) +
+                        " type=" + (root == null ? "-" : root.Type.ToString()) +
+                        " parent=" + (root == null ? "-" : PsychicSpellIntegration.ParentGuid(root).ToString()) +
+                        " spellComp=" + (root == null ? "-" : (root.GetComponent<SpellComponent>()?.School.ToString() ?? "null")) +
+                        " executable=" + (root == null ? "-" : PsychicSpellIntegration.HasExecutableContents(root).ToString()));
+                    // A single donor that was absorbed into a variant by another
+                    // mod must not abort the whole catalog. Skip it; genuinely
+                    // required rows (MageShield / SpellResistance) are still
+                    // asserted by the caller after Resolve returns.
+                    continue;
+                }
                 if (!root.IsDlcRestricted()) resolved.Add(row, root);
             }
             return resolved;

@@ -5,7 +5,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>CallOfTheWild.Wrath.Prototype</AssemblyName>
     <RootNamespace>CallOfTheWild.Wrath.Prototype</RootNamespace>
-    <Version>0.14.104</Version>
+    <Version>0.14.105</Version>
     <Deterministic>true</Deterministic>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <WrathPath Condition="'$(WrathPath)' == ''">$(WOTR_GAME_PATH)</WrathPath>
@@ -47,6 +47,13 @@
     <EmbeddedResource Include="assets\GhostbaneDirge.png" LogicalName="CotW.GhostbaneDirge.png" />
     <EmbeddedResource Include="assets\HWUnholy.png" LogicalName="CotW.HWUnholy.png" />
     <EmbeddedResource Include="assets\HWAnarchic.png" LogicalName="CotW.HWAnarchic.png" />
+    <EmbeddedResource Include="assets\ArcaneExploit.png" LogicalName="CotW.ArcaneExploit.png" />
+    <EmbeddedResource Include="assets\AuraOfAmbition.png" LogicalName="CotW.AuraOfAmbition.png" />
+    <EmbeddedResource Include="assets\EctoplasmicSwarm.png" LogicalName="CotW.EctoplasmicSwarm.png" />
+    <EmbeddedResource Include="assets\StormOfSouls.png" LogicalName="CotW.StormOfSouls.png" />
+    <EmbeddedResource Include="assets\SoulboundPuppet.png" LogicalName="CotW.SoulboundPuppet.png" />
+    <EmbeddedResource Include="assets\WeaponMagic.png" LogicalName="CotW.WeaponMagic.png" />
+    <EmbeddedResource Include="assets\FleshwormInfestation.png" LogicalName="CotW.FleshwormInfestation.png" />
     <Reference Include="Newtonsoft.Json"><HintPath>$(GameManaged)\Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(GameManaged)\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Assembly-CSharp"><HintPath>$(GameManaged)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
@@ -95,4 +102,26 @@
 <ItemGroup><EmbeddedResource Include="assets/PiercingSpell.png" LogicalName="CotW.PiercingSpell.png" /></ItemGroup>
 <ItemGroup><EmbeddedResource Include="assets/WhipHurricane.png" LogicalName="CotW.WhipHurricane.png" /></ItemGroup>
   <ItemGroup><EmbeddedResource Include="assets/HWMenacing.png" LogicalName="CotW.HWMenacing.png" /></ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="assets/PhantomTendril.png" LogicalName="CotW.PhantomTendril.png" />
+    <EmbeddedResource Include="assets/PhantomConfineToggle.png" LogicalName="CotW.PhantomConfineToggle.png" />
+    <EmbeddedResource Include="assets/PhantomFormSwitch.png" LogicalName="CotW.PhantomFormSwitch.png" />
+    <EmbeddedResource Include="assets/PhantomSanctuaryAura.png" LogicalName="CotW.PhantomSanctuaryAura.png" />
+    <EmbeddedResource Include="assets/MercifulAura.png" LogicalName="CotW.MercifulAura.png" />
+    <EmbeddedResource Include="assets/SpiritTether.png" LogicalName="CotW.SpiritTether.png" />
+    <EmbeddedResource Include="assets/AuraOfFury.png" LogicalName="CotW.AuraOfFury.png" />
+    <EmbeddedResource Include="assets/AuraOfDespair.png" LogicalName="CotW.AuraOfDespair.png" />
+    <EmbeddedResource Include="assets/HatedTarget.png" LogicalName="CotW.HatedTarget.png" />
+    <EmbeddedResource Include="assets/GreaterSpiritualInference.png" LogicalName="CotW.GreaterSpiritualInference.png" />
+    <EmbeddedResource Include="assets/MiserableStrike.png" LogicalName="CotW.MiserableStrike.png" />
+    <EmbeddedResource Include="assets/SharedHatred.png" LogicalName="CotW.SharedHatred.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="assets/MetamagicSong.png" LogicalName="CotW.MetamagicSong.png" />
+    <EmbeddedResource Include="assets/LyricSpell.png" LogicalName="CotW.LyricSpell.png" />
+    <EmbeddedResource Include="assets/FlumefireRage.png" LogicalName="CotW.FlumefireRage.png" />
+    <EmbeddedResource Include="assets/EldritchTapestry.png" LogicalName="CotW.EldritchTapestry.png" />
+    <EmbeddedResource Include="assets/QuiescentWeaving.png" LogicalName="CotW.QuiescentWeaving.png" />
+    <EmbeddedResource Include="assets/ArcaneBoost.png" LogicalName="CotW.ArcaneBoost.png" />
+  </ItemGroup>
 </Project>

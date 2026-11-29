@@ -1,6 +1,6 @@
 {
   "title": "CotW Wrath agent inventory",
-  "snapshotVersion": "0.14.104",
+  "snapshotVersion": "0.14.105",
   "previousDeliveredVersion": "0.14.65",
   "additionalMigrationItemsInThisRepair": 0,
   "allowedRemainingIds": [
@@ -17871,12 +17871,12 @@
       "note": "在本轮游戏蓝图及选定源码范围未定位到对应；不是断言整个模组生态不存在实现。",
       "priority": "P2",
       "difficulty": "中高",
-      "status": "既有效果已确认；入口／可知机制修复已交付，待反馈",
+      "status": "已从源码移除（2026-11-20）：功能由其他 mod 提供，本包不再实现",
       "importance": "中",
       "dependsOn": [],
       "action": "035迁移：法师奥秘2、吟游诗人杰作3；选择容器及私有子项不另计迁移项。",
       "sourceUrl": "https://github.com/Holic75/KingmakerRebalance/blob/1332fb0db844b7863f484ca978bea2349fe49769/README.md#L317",
-      "currentProfile": "本包已实现：吟游杰作",
+      "currentProfile": "本包已移除：由其他 mod 提供",
       "ecosystemProfile": "本包已实现",
       "sourceAudit01435": {
         "nativeIdentitySource": "Current installed blueprints.zip",

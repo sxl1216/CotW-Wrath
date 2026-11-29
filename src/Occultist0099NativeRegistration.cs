@@ -128,9 +128,18 @@ namespace CallOfTheWild.Wrath.Prototype
 
         private static bool RegisterCore(BlueprintsCache cache, bool shared)
         {
+            bool Decline(string reason)
+            {
+                ModEntry.LogSpellDiagnostic("Occultist (COTW-0099): " + reason);
+                return false;
+            }
             var processCache = ResourcesLibrary.BlueprintsCache;
-            if (cache == null) return false;
-            if (shared ? !ReferenceEquals(cache, processCache) : ReferenceEquals(cache, processCache)) return false;
+            if (cache == null) return Decline("no blueprint cache");
+            // COTW-0099: lets the presentation table resolve guid-based icons
+            // while the school graphs are being built.
+            CotWPresentation0099.Cache = cache;
+            if (shared ? !ReferenceEquals(cache, processCache) : ReferenceEquals(cache, processCache))
+                return Decline("cache identity mismatch (shared=" + shared + ")");
             var rootGuid = BlueprintGuid.Parse(PsychicClass.RootId);
             BlueprintRoot processRoot = null;
             if (!shared && processCache != null)
@@ -143,15 +152,21 @@ namespace CallOfTheWild.Wrath.Prototype
             {
                 var root = cache.Load(rootGuid) as BlueprintRoot;
                 if (root?.name != "BlueprintRoot" || root.AssetGuid != rootGuid || root.Progression == null ||
-                    (!shared && ReferenceEquals(root.Progression, processRoot?.Progression))) return false;
+                    (!shared && ReferenceEquals(root.Progression, processRoot?.Progression)))
+                    return Decline("root/progression missing or shared-cloned");
                 var day = Occultist0099Donors.DailyTable(cache);
                 var alchemist = cache.Load(BlueprintGuid.Parse(AlchemistClass)) as BlueprintCharacterClass;
                 var proficiencies = cache.Load(BlueprintGuid.Parse(Proficiencies)) as BlueprintFeature;
                 var spells = Occultist0099Donors.Resolve(cache, Rows);
                 if (day == null || alchemist?.name != "AlchemistClass" || alchemist.AssetGuid != BlueprintGuid.Parse(AlchemistClass) ||
-                    proficiencies?.AssetGuid != BlueprintGuid.Parse(Proficiencies) || spells == null) return false;
+                    proficiencies?.AssetGuid != BlueprintGuid.Parse(Proficiencies) || spells == null)
+                    return Decline("required native donor missing (day=" + (day == null ? "null" : "ok") +
+                        ", alchemist=" + (alchemist == null ? "null" : alchemist.name) +
+                        ", proficiencies=" + (proficiencies == null ? "null" : proficiencies.name) +
+                        ", spells=" + (spells == null ? "null" : spells.Count + " rows") + ")");
                 if (!spells.Keys.Any(row => row.Guid == Occultist0099AbjurationCatalog.MageShield) ||
-                    !spells.Keys.Any(row => row.Name == "SpellResistance")) return false;
+                    !spells.Keys.Any(row => row.Name == "SpellResistance"))
+                    return Decline("resolved donor spell set missing MageShield or SpellResistance");
                 var previous = (BlueprintCharacterClassReference[])Get(root.Progression, "m_CharacterClasses");
                 var loaded = (IDictionary)Get(cache, "m_LoadedBlueprints");
                 if (Published.TryGetValue(cache, out var existing))
@@ -169,7 +184,8 @@ namespace CallOfTheWild.Wrath.Prototype
                 }
                 var manifest = IdentityTokens(cache).Select(token => BlueprintGuid.Parse(Occultist0099Ids.Id(token))).ToArray();
                 if (ClassReferences(previous, BlueprintGuid.Parse(Occultist0099Ids.ClassGuid)) != 0 ||
-                    manifest.Any(id => loaded.Contains(id))) return false;
+                    manifest.Any(id => loaded.Contains(id)))
+                    return Decline("class already on root or private identity token occupied");
                 var pendingText = shared ? new List<PendingText>() : null;
                 Func<string, string, string, LocalizedString> writer = shared
                     ? (Func<string, string, string, LocalizedString>)((token, suffix, value) =>
@@ -189,9 +205,19 @@ namespace CallOfTheWild.Wrath.Prototype
                 var panoplies = Occultist0099Panoplies.Build(cache, writer);
                 var repower = Occultist0099Repower.Build(cache, writer);
                 var transmutation = Occultist0099Transmutation.Build(cache, writer);
-                if (enchantment == null || abjuration == null || aegis == null || divination == null || illusion == null ||
-                    necromancy == null || conjuration == null || evocation == null || transmutation == null || panoplies == null ||
-                    repower == null) return false;
+                var nulls = new List<string>();
+                if (enchantment == null) nulls.Add("enchantment");
+                if (abjuration == null) nulls.Add("abjuration");
+                if (aegis == null) nulls.Add("aegis");
+                if (divination == null) nulls.Add("divination");
+                if (illusion == null) nulls.Add("illusion");
+                if (necromancy == null) nulls.Add("necromancy");
+                if (conjuration == null) nulls.Add("conjuration");
+                if (evocation == null) nulls.Add("evocation");
+                if (transmutation == null) nulls.Add("transmutation");
+                if (panoplies == null) nulls.Add("panoplies");
+                if (repower == null) nulls.Add("repower");
+                if (nulls.Count != 0) return Decline("a school graph builder returned null: " + string.Join(", ", nulls));
                 BlueprintUnitProperty IllusionProperty(string token)
                     => illusion.OfType<BlueprintUnitProperty>().Single(property => property.AssetGuid == BlueprintGuid.Parse(Occultist0099Ids.Id(token)));
                 var shadows = Occultist0099ShadowBeasts.Build(cache, IllusionProperty("IllusionEffectiveLevel"), IllusionProperty("IllusionDCLevel"), writer);
@@ -199,7 +225,7 @@ namespace CallOfTheWild.Wrath.Prototype
                     => transmutation.OfType<T>().Single(asset => asset.AssetGuid == BlueprintGuid.Parse(Occultist0099Ids.Id(token)));
                 var weapons = Occultist0099TransmutationWeapons.Build(cache, TransmutationAsset<BlueprintUnitProperty>("TransmutationEffectiveLevel"),
                     Occultist0099Transmutation.Load<BlueprintAbility>(cache, Occultist0099Transmutation.Enlarge), writer);
-                if (shadows == null || weapons == null) return false;
+                if (shadows == null || weapons == null) return Decline("shadow beasts or transmutation weapons builder returned null");
                 var transmutationImplement = Feature("TransmutationImplementFocus", "Transmutation Implement", writer, new Occultist0099ImplementSchool
                     { name = "OccultistTransmutationImplement", School = Occultist0099Transmutation.School },
                     Facts(weapons.OfType<BlueprintFeature>().Single(), TransmutationAsset<BlueprintAbility>("PhysicalEnhancementAbility"),
@@ -322,8 +348,14 @@ namespace CallOfTheWild.Wrath.Prototype
                             : new BlueprintComponent[] { Excludes(first), Facts(first) };
                         var slot = new Occultist0099ImplementSlot
                             { name = "OccultistImplementSlot", SlotKey = SlotKey(i), School = school, ExtraSpells = extra };
+                        // CotW shows the base power as a child of the option; add
+                        // the same AddFacts reference here (idempotent — the power
+                        // is already granted through first) so the UI expands it.
+                        var display = DisplayBasePower(first);
+                        var components = requirement.Concat(new[] { slot });
+                        if (display != null) components = components.Concat(new BlueprintComponent[] { display });
                         options.Add(Feature(ChoiceToken(i, school, extra), school + (extra ? " Extra Spells" : " Implement"), text,
-                            requirement.Concat(new[] { slot }).ToArray()));
+                            components.ToArray()));
                     }
                 }
                 foreach (var entry in Occultist0099Panoplies.Definitions.Where(entry => i >= panoplyMembers[entry.Name].Length))
@@ -563,6 +595,25 @@ namespace CallOfTheWild.Wrath.Prototype
                     .Concat(extraMarkers.Values).Concat(choices).Concat(selections).Concat(createdPowers).Concat(masteryFeatures).ToArray() };
             UpdateSpellLists(graph, spells);
             return graph;
+        }
+
+        // CotW adds the implement's base power directly to the selection option
+        // (base_implements[s].AddFact(base_power)), so the level-up UI expands it
+        // into a visible child entry. The port nested that base power one AddFacts
+        // level deeper inside the ImplementFocus feature; surface a copy on the
+        // option itself so the UI shows Mind Barrier, Cloud Mind, etc.
+        private static AddFacts DisplayBasePower(BlueprintFeature implementFocus)
+        {
+            foreach (var component in implementFocus.ComponentsArray ?? Array.Empty<BlueprintComponent>())
+            {
+                var facts = component as AddFacts;
+                if (facts == null) continue;
+                var granted = Get(facts, "m_Facts") as BlueprintUnitFactReference[];
+                if (granted == null || granted.Length == 0 || granted[0] == null) continue;
+                var baseFact = granted[0].Get();
+                return baseFact == null ? null : Facts(baseFact);
+            }
+            return null;
         }
 
         private static BlueprintFeature Feature(string token, string label, Func<string, string, string, LocalizedString> text,

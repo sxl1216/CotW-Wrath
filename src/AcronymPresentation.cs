@@ -18,11 +18,25 @@ namespace CallOfTheWild.Wrath.Prototype
     // only the letters the UI draws.
     internal static class AcronymPresentation
     {
-        private const string Prefix = "CotWWrathPsychic";
+        // The old code only knew the Psychic module's prefix. Every later module
+        // uses its own "CotWWrath<Module><token>" name, so none of them matched
+        // and all of their icon-less facts kept showing "CW". Longest first:
+        // a bare "CotWWrath" stem is the last-resort fallback.
+        private static readonly string[] Prefixes =
+        {
+            "CotWWrathSpiritWhisperer0117",
+            "CotWWrathSpiritualist0085",
+            "CotWWrathVindictiveBastard0111",
+            "CotWWrathSpiritGuide0060",
+            "CotWWrathOccultist0099",
+            "CotWWrathPrototype",
+            "CotWWrathPsychic",
+            "CotWWrath"
+        };
 
         // Class tokens carry no information once the class is known and would
         // collapse every acronym back to the same letters. Longest first.
-        private static readonly string[] ClassPrefixes = { "UltimateMagus", "SublimeChord" };
+        private static readonly string[] ClassPrefixes = { "AbjurantChampion", "SovereignSpeaker", "Contemplative", "UltimateMagus", "FlumefireRage", "SublimeChord", "WarWeaver", "LyricSong" };
 
         private static readonly Dictionary<string, string> Cache =
             new Dictionary<string, string>(StringComparer.Ordinal);
@@ -43,12 +57,19 @@ namespace CallOfTheWild.Wrath.Prototype
         // native fact (and every localized display name) keeps its own acronym.
         private static string For(string text)
         {
-            if (text == null || text.Length <= Prefix.Length) return null;
-            if (!text.StartsWith(Prefix, StringComparison.Ordinal)) return null;
+            if (text == null) return null;
+            string matched = null;
+            foreach (var prefix in Prefixes)
+                if (text.Length > prefix.Length && text.StartsWith(prefix, StringComparison.Ordinal))
+                {
+                    matched = prefix;
+                    break;
+                }
+            if (matched == null) return null;
             lock (Gate)
             {
                 if (Cache.TryGetValue(text, out var cached)) return cached;
-                var acronym = Build(text.Substring(Prefix.Length));
+                var acronym = Build(text.Substring(matched.Length));
                 Cache[text] = acronym;
                 return acronym;
             }

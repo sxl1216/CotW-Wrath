@@ -140,6 +140,9 @@ namespace CallOfTheWild.Wrath.Prototype
                 Set(blueprint, "m_DisplayName", text?.Invoke(blueprint.name, "name", label) ?? Text(blueprint.name, "name", label));
                 Set(blueprint, "m_Description", text?.Invoke(blueprint.name, "description", description) ?? Text(blueprint.name, "description", description));
                 if (icon != null) Set(blueprint, "m_Icon", Get(icon, "m_Icon"));
+                // COTW-0099: replace the port's one-line summary with CotW's own
+                // text and fill any art/visual the builder left out.
+                CotWPresentation0099.Apply(blueprint, token, label, description, text, Text);
             }
             return blueprint;
         }

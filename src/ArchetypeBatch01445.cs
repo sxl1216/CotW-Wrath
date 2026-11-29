@@ -134,7 +134,7 @@ namespace CallOfTheWild.Wrath.Prototype
             var r=Published.GetValue(cache,_=>new Dictionary<string,Receipt>())[root];
             var added=f.Assets.Values.ToArray();
             foreach(var bp in added)if(cache.Load(bp.AssetGuid)!=null)throw new InvalidOperationException("01445 late private GUID occupied: "+bp.name);
-            foreach(var bp in added){PsychicRepairComponents.UniqueNames(bp);Set(bp,"m_AllElements",Elements(bp.ComponentsArray,new HashSet<object>()).ToList());}
+            foreach(var bp in added){PsychicRepairComponents.UniqueNames(bp);Set(bp,"m_AllElements",Elements(bp.ComponentsArray,new HashSet<object>(IdentityComparer)).ToList());}
             try {
                 f.Enable();
                 foreach(var bp in added)cache.AddCachedBlueprint(bp.AssetGuid,bp);
@@ -154,7 +154,7 @@ namespace CallOfTheWild.Wrath.Prototype
         }
         internal static void Publish(BlueprintsCache cache,PsychicAssets f,string[] tokens,BlueprintCharacterClass cls,BlueprintArchetype root,BlueprintFeatureBase[] ui,Func<Action> extraSnapshot=null,Action extraConnect=null) {
             if(tokens.Length!=f.Assets.Count||tokens.Distinct().Count()!=tokens.Length)throw new InvalidOperationException("01445 staged resource manifest mismatch.");
-            var assets=tokens.Select(t=>f.Assets[t]).ToArray();foreach(var bp in assets)if(cache.Load(bp.AssetGuid)!=null)throw new InvalidOperationException("01445 private GUID occupied: "+bp.name);foreach(var bp in assets){PsychicRepairComponents.UniqueNames(bp);Set(bp,"m_AllElements",Elements(bp.ComponentsArray,new HashSet<object>()).ToList());}
+            var assets=tokens.Select(t=>f.Assets[t]).ToArray();foreach(var bp in assets)if(cache.Load(bp.AssetGuid)!=null)throw new InvalidOperationException("01445 private GUID occupied: "+bp.name);foreach(var bp in assets){PsychicRepairComponents.UniqueNames(bp);Set(bp,"m_AllElements",Elements(bp.ComponentsArray,new HashSet<object>(IdentityComparer)).ToList());}
             var group=new UIGroup();Set(group,"m_Features",ui.Select(Ref<BlueprintFeatureBaseReference>).ToList());
             var r=new Receipt{Assets=assets,Class=cls,Progression=cls.Progression,Root=root,Group=group,ExtraSnapshot=extraSnapshot,ExtraConnect=extraConnect};var undo=Snapshot(r);
             try{f.Enable();foreach(var bp in assets)cache.AddCachedBlueprint(bp.AssetGuid,bp);foreach(var bp in assets)if(!ReferenceEquals(cache.Load(bp.AssetGuid),bp))throw new InvalidOperationException("01445 staged blueprint was not published: "+bp.name);Connect(r);r.Definitions=assets.Select(Definition).ToArray();Published.GetValue(cache,_=>new Dictionary<string,Receipt>()).Add(tokens[0],r);}

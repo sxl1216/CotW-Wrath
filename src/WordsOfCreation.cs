@@ -43,7 +43,12 @@ namespace CallOfTheWild.Wrath.Prototype
         internal const string BuffToken = "WordsOfCreationBuff";
 
         private const string FeeblemindBuffId = "8b3b4c225fe0fb046bfa8881c3ddad0d";
-        private const string InspireCourageFeatureId = "ac68b4479221d6d4793691d464897074";
+        // Native 6th-level spell Dictum (Spells/Level6/Dictum.jbp): the "words of
+        // power" art fits 创生圣言 far better than a bard performance icon, and it
+        // is always present in the base game. The previous id
+        // (ac68b4479221d6d4793691d464897074) did not exist in Wrath at all, so the
+        // buff, toggle and feat all shipped without art.
+        private const string DictumAbilityId = "302ab5e241931a94881d323a7844ae8f";
         private static readonly BlueprintGuid BardPool = BlueprintGuid.Parse(SublimeChord.BardicPerformanceResourceId);
         private static readonly BlueprintGuid SkaldPool = BlueprintGuid.Parse(SublimeChord.RagingSongResourceId);
 
@@ -79,7 +84,7 @@ namespace CallOfTheWild.Wrath.Prototype
 
             var f = new PsychicAssets(cache);
             FeeblemindBuff = cache.Load(BlueprintGuid.Parse(FeeblemindBuffId)) as BlueprintBuff;
-            var iconSource = cache.Load(BlueprintGuid.Parse(InspireCourageFeatureId)) as BlueprintUnitFact;
+            var iconSource = cache.Load(BlueprintGuid.Parse(DictumAbilityId)) as BlueprintUnitFact;
 
             var buff = f.Buff(BuffToken, "创生圣言", DescriptionText, new WordsOfCreationComponent());
             buff.Stacking = StackingType.Replace;

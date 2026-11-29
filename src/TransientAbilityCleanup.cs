@@ -215,6 +215,11 @@ namespace CallOfTheWild.Wrath.Prototype
         internal static bool OwnerlessDelivery(UnitEntityData unit, Ability ability, bool requireParked)
         {
             if (unit == null || ability?.Blueprint == null) return false;
+            // Only delivery facts spawned by UnitPartTouch.Init carry StickyTouch.
+            // Permanent abilities that directly carry AbilityDeliverTouch (e.g. Cleric
+            // domain touch abilities like Strength/Glory) have StickyTouch == null and
+            // must never be treated as transient deliveries.
+            if (ability.StickyTouch == null) return false;
             // The revert buttons also carry AbilityDeliverTouch; they belong to
             // the shape, not to a UnitPartTouch, and are handled separately.
             if (IsTurnBack(ability)) return false;

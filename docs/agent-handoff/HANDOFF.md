@@ -1,5 +1,7 @@
 # 当前交接：从简继续
 
+- **2026-11-19 版本号 0.14.105**（未打包、未 commit、未 push）：本轮全是缺陷修复与呈现补齐，无新迁移项——Time 最终启示改为只在替代巅峰里可选、Time Flicker/Time Sight 开关化并按游戏内每分钟扣 1 点、Rewind Time 收成单能力、神圣超魔改自由动作、永恒之歌补时间停止特效、创生圣言改用 Dictum 图标、Occultist/Spiritualist 呈现层 T1–T3 接线。细节见 CURRENT_RELEASE.md 顶部条目。
+
 - **COTW-0070 Cryptid Scholar** — [0.14.73 Cryptid Scholar TEST](https://github.com/shenzhoudadi/CotW-Wrath/releases/tag/v0.14.73-Cryptid-Scholar-TEST)已交付，4/4附件下载一致。D3复查通过，244条本项定向及D3复跑5/5。真实HA、实机、存读档和重训未测。[交接](../work-packages/COTW-0070/README.md) · [验证](../work-packages/COTW-0070/RELEASE-VERIFY.md)。
 
 - **COTW-0068 Psychic Detective** — [issue #12](https://github.com/shenzhoudadi/CotW-Wrath/issues/12)。A/C/B 与同会话 D2 已完成，[0.14.72 Psychic Detective TEST](https://github.com/shenzhoudadi/CotW-Wrath/releases/tag/v0.14.72-Psychic-Detective-TEST)已交付。发布核查修正 HA 晚加载。306 条定向／14.778 秒，4/4 附件下载一致。真实 HA／TTT、实机、存读档和重训仍未测。[交接与证据](../work-packages/COTW-0068/README.md)。

@@ -33,6 +33,7 @@ using Kingmaker.UnitLogic.Abilities;
 using Kingmaker.UnitLogic.Abilities.Blueprints;
 using Kingmaker.UnitLogic.Abilities.Components;
 using Kingmaker.UnitLogic.Abilities.Components.AreaEffects;
+using Kingmaker.UnitLogic.Abilities.Components.Base;
 using Kingmaker.UnitLogic.ActivatableAbilities;
 using Kingmaker.UnitLogic.Buffs;
 using Kingmaker.UnitLogic.Buffs.Blueprints;
@@ -60,7 +61,7 @@ namespace CallOfTheWild.Wrath.Prototype
         private static readonly BlueprintGuid SkaldClassGuid = BlueprintGuid.Parse(SublimeChord.SkaldClassId);
 
         private static BlueprintCharacterClass Class;
-        private static BlueprintAbility ArcaneAbility, EternalAbility, FireAbility;
+        private static BlueprintAbility ArcaneAbility, EternalAbility, FireAbility, EternalStopAbility;
         private static BlueprintBuff FreezeBuff;
         // Ranks reached from a performance-spending ability. Reconcile appends
         // the SC class to the m_Class of sum-type ranks it can see; this registry
@@ -148,7 +149,7 @@ namespace CallOfTheWild.Wrath.Prototype
                     Grant("SublimeChordSkaldSwift13", skaldClass, cls, NativeAction(SublimeChord.SkaldSwiftPerformanceId), 13)
                 } },
                 T("Performance"),
-                "吟游演艺", "超凡之弦把职业等级加到提供吟游演艺的其他职业等级上，决定任何吟游演艺能力的效果与可用轮数，但不会获得新的表演。诗人／怒歌与超凡之弦等级叠加达到 7 与 13 时，还会获得对应的移动动作／迅捷动作启动表演能力。");
+                "吟游演艺", "超凡之弦把职业等级加到提供吟游演艺/战怒之歌的其他职业等级上，决定任何吟游演艺/战怒之歌能力的效果与可用轮数，但不会获得新的表演。诗人／歌者与超凡之弦等级叠加达到 7 与 13 时，还会获得对应的移动动作／迅捷动作启动表演能力。");
 
             SublimeChordActionFeatureGrant Grant(string name, BlueprintCharacterClass baseClass,
                 BlueprintCharacterClass sc, BlueprintFeature feature, int level)
@@ -199,7 +200,20 @@ namespace CallOfTheWild.Wrath.Prototype
                 AbilityType.Supernatural, UnitCommand.CommandType.Standard, AbilityRange.Custom,
                 Run(new SublimeChordStopOtherPerformances(),
                     new SublimeChordComputeDC { Class = classRef, Output = AbilitySharedValue.Duration }, willSave),
-                ClassRank(cls), Cost(bardResource, skaldResource, 1));
+                ClassRank(cls), Cost(bardResource, skaldResource, 1),
+                // Native Time Stop carries no AbilitySpawnFx: its overlay is the
+                // Fx prefab on Spells/DLC5NewSpells/TimeStopAreaEffect.jbp. Spawn
+                // that same prefab on the frozen creature so the song reads as a
+                // time stop rather than an invisible debuff.
+                new AbilitySpawnFx
+                {
+                    name = "SublimeChordEternalSongTimeStopFx",
+                    PrefabLink = new PrefabLink { AssetId = "ab46363598ce88c4f8ff4519f38f770d" },
+                    Time = AbilitySpawnFxTime.OnApplyEffect,
+                    Anchor = AbilitySpawnFxAnchor.SelectedTarget,
+                    PositionAnchor = AbilitySpawnFxAnchor.None,
+                    OrientationAnchor = AbilitySpawnFxAnchor.None
+                });
             EternalAbility.CustomRange = new Feet(60);
             EternalAbility.CanTargetFriends = false;
             EternalAbility.CanTargetPoint = false;
@@ -207,6 +221,7 @@ namespace CallOfTheWild.Wrath.Prototype
                 "停止演奏，立即解除由自己施加的所有永恒之歌冻结效果。",
                 AbilityType.Supernatural, UnitCommand.CommandType.Standard, AbilityRange.Personal,
                 Run(new SublimeChordStopEternalSong { Freeze = Ref<BlueprintBuffReference>(freeze) }));
+            EternalStopAbility = stop;
             var eternalSong = f.Feature(T("EternalSong"), "永恒之歌",
                 "6 级起可用。冻结 60 尺内一个生物，意志豁免否定，最多每超凡之弦等级一分钟。一次只能维持一种表演：开启永恒之歌会停止其他吟游演艺／怒歌，开启其他表演也会解除冻结；另可用「停止永恒之歌」手动提前解除。",
                 Facts(EternalAbility, stop));
@@ -470,6 +485,11 @@ namespace CallOfTheWild.Wrath.Prototype
             SetIcon(FireAbility, snapshot.FirstOrDefault(bp => bp.name == "WallOfFireAbility") as BlueprintUnitFact);
             SetIcon(ArcaneAbility, snapshot.FirstOrDefault(bp => bp.name == "ArcaneConcordanceAbility") as BlueprintUnitFact);
             SetIcon(EternalAbility, cache.Load(BlueprintGuid.Parse(SublimeChord.TimeStopAbilityId)) as BlueprintUnitFact);
+            // Stopping the song is a silence, so reuse CotW's own Silence art
+            // (embedded as CotW.Silence.png); there is no native "stop
+            // performance" blueprint to borrow an icon from.
+            if (EternalStopAbility != null)
+                Set(EternalStopAbility, "m_Icon", PsychicOriginalIcons.Load("Silence"));
         }
 
         private static void SetIcon(BlueprintAbility target, BlueprintUnitFact source)

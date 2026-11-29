@@ -1,5 +1,19 @@
 # 当前开发与出包流程
 
+2026-11-19（**版本号 0.14.104 → 0.14.105**；Time 神秘／神圣超魔／超凡之弦／Occultist·Spiritualist 呈现层收尾）：本轮不含新迁移项，全部是已交付内容的缺陷修复与呈现补齐，四项机器可读版本位（`csproj`、`package/OwlcatModificationManifest.json`、`inventory.json` 的 `snapshotVersion`、`REMAINING.txt`）统一到 **0.14.105**，`previousDeliveredVersion` 仍为 0.14.65 不动。
+
+**Time 神秘**：① 最终启示"没选替代巅峰也自动获得、且替代巅峰里选不了"是同一个根因——神秘自身用 `ClassLevelGrant(oracle, 20, ...)` 在 20 级授予，而 `BlueprintFeatureSelection` 拒绝单位已拥有的特性。改为仅在 TTT-Base 的 `OracleFinalRevelationSelection` 不存在时才自动授予，装了 TTT 就只走替代巅峰选择（Divine Herbalist 变体同样处理）。② Time Flicker（蓝光）与 Time Sight（含 18 级 Foresight 高阶版）从"标准动作放固定 1 分钟 buff"改为 `BlueprintActivatableAbility` 开关，消耗用原生 `ResourceSpendType.OncePerMinute`（开启先扣 1 点、之后每 10 轮扣 1 点、付不起自动关闭），与 `Time Flicker: Displacement` 同构；Displacement 保留 CotW 原文的每轮扣点（"每轮按 1 分钟计"）。③ Rewind Time 删掉按 d20 类型分的 6 个 reaction 开关，只留一个迅捷能力，使用后挂**永久 buff**（`RemoveOnRest`），下一次失败检定自动重掷后自行移除。④ 修复 `ContextRankConfig.Archetype` 空引用导致 6 个启示与 Ancestral Weapon"能放但无效果"（详见 2026-11-19 早前记录）；Ancestral Weapon 补 CotW 的 ForceSword 图标、`NeedEquipWeapons` 与 `EnchantWeapon` 动画。
+
+**神圣超魔**：子选项能力由迅捷动作改为**自由动作**（父能力本就是 Free），专长描述与能力描述同步改写；隐藏的遗留 toggle 保持 Swift 只为老存档解析。
+
+**超凡之弦**：永恒之歌补时间停止特效——原生 Time Stop 的 `BlueprintAbility` 没有 `AbilitySpawnFx`，其视觉是 `Spells/DLC5NewSpells/TimeStopAreaEffect.jbp` 上的 `Fx` 预制体 `ab46363598ce88c4f8ff4519f38f770d`，现以 `SelectedTarget` 锚点挂在冻结目标身上。「停止永恒之歌」用 CotW 自带 `Silence.png` 补图标。
+
+**创生圣言**：`InspireCourageFeatureId` 原为 `ac68b447...`——该 GUID 在 Wrath 不存在，导致 buff／toggle／专长三个都静默无图；现统一改用原生 6 环法术 Dictum（`302ab5e241931a94881d323a7844ae8f`）。
+
+**Occultist / Spiritualist 呈现层（T1 图标 → T2 CotW 原文 → T3 施法特效）**：新增生成物 `src/CotWPresentation0099.cs`（174 条记录、177 token、152 名称、10 条特效），由 `work/extract_cotw_index.py` + `work/gen_cotw_presentation.py` 产出，接入 `Occultist0099Abjuration.Identify<T>` 与 `Phantom0085.FactoryShim.Add<T>` 两个唯一构造入口。提取器本轮新增四类解析：`library.CopyAndAdd<T>("guid")`、`NewSpells.<snake>.Icon → png:PascalCase`、`library.Get<T>("guid")` 字段、以及非 `var` 的字段赋值（如 `unsummon_buff = Helpers.CreateBuff(...)`）；生成器加"同名记录共享图标"回填与"PNG 无资源则丢弃规格"。图标覆盖 guid 78→123、png 8→26。新增 7 个嵌入图标：ArcaneExploit、AuraOfAmbition、EctoplasmicSwarm、StormOfSouls、SoulboundPuppet、WeaponMagic、FleshwormInfestation。Spiritualist 无伙伴经核查不是缺陷（`AddPet` 挂在情感 progression 上，`Confined` 默认 false，宠物默认可见）。
+
+编译 `dotnet build -c Release -p:WrathPath=...` **0 警告 0 错误**；未打包、未 commit、未 push、未启动游戏/UMM，实机与存读档验收未做。
+
 2026-11-15（通灵者大改 阶段 4：英灵专长 Spirit Feat）：4 级获得一个满足先决条件的额外专长，8 级及之后每 4 级再各一个 → **4/8/12/16/20 共 5 次**（按用户 2026-11-15 拍板的正文口径，不是标题写的 5 级起）。
 
 **实现**：`Medium/SpiritFeat.cs` 建一个 `BlueprintFeatureSelection`（`Guids.MediumSpiritFeat`，`Ranks = 5`），`MediumProgression` 在 4/8/12/16/20 五个条目各授予一次。规则原文是「一个他满足先决条件的额外专长」，即游戏自己的专长池，所以**池子直接拷贝原生 `BasicFeatSelection`（`247a4068296e8be42890143f451b4b45`）的 `m_AllFeatures`**（276 项 = 241 特性 + 21 选择器 + 14 参数化专长），不手写清单；能不能选仍由原生 `BlueprintFeatureSelection.CanSelect` 判先决条件，同一专长不能选两次也由它按 `feature.Ranks` 挡掉。`SetGroup(FeatureGroup.Feat)` 只为让升级界面把它归到专长那一类。

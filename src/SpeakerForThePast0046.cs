@@ -65,7 +65,7 @@ namespace CallOfTheWild.Wrath.Prototype
 
         internal static string GateReport = "not probed";
         internal static string ProviderReport = "none";
-        static bool Reject(string reason) { GateReport = reason; return false; }
+        static bool Reject(string reason) { GateReport = reason; ModEntry.LogSpellDiagnostic("0046 reject: " + reason); return false; }
 
         // Ruling #3: the 4 removals are exact progression entries.
         static readonly (int Level, string Guid)[] Removals = {
@@ -89,10 +89,19 @@ namespace CallOfTheWild.Wrath.Prototype
         internal const string UndeadTypeId = "734a29b693e9ec346ba2951b27987e33";
         internal const string ConstructTypeId = "fd389783027d63343b4a5634bd81645f";
 
+        // Per-revelation original-CotW icon donors (only m_Icon is read from these).
+        internal const string AgingTouchIconId = "5bf3315ce1ed4d94e8805706820ef64d";      // touch of fatigue
+        internal const string RewindTimeIconId = "3bc40c9cbf9a0db4b8b43d8eedf2e6ec";      // reroll buff donor
+        internal const string ImprovedInitiativeIconId = "797f25d709f559546b29e7bcb181cc74";
+        internal const string TimeStopIconId = "70e55e5b0ac84af78c084eb6cf47ae06";         // native Time Stop (Time Mystery + Erase from Time)
+        internal const string AncestralWeaponIconId = "d7fdd79f0f6b6a2418298e936bb68e40";  // native Magic Weapon (Ancestral Weapon stand-in for CotW Force Sword)
+
         static readonly string[] LeafIds = {
             IconDonorId, ShakenId, FrightenedId, BlurBuffId, DisplacementBuffId,
             TrueSeeingBuffId, ForesightBuffId, SpiritShieldMissBuffId, IncorporealId,
-            UndeadTypeId, ConstructTypeId
+            UndeadTypeId, ConstructTypeId,
+            AgingTouchIconId, RewindTimeIconId, ImprovedInitiativeIconId,
+            DimensionDoorMassId, TimeStopIconId, AncestralWeaponIconId
         };
 
         static readonly HashSet<BlueprintGuid> SharedVanillaLeafIds = BuildSharedLeafSet();
@@ -151,6 +160,14 @@ namespace CallOfTheWild.Wrath.Prototype
         {
             internal string Token, Name, Text;
             internal int Min;
+            // Original CotW ability icon GUID for this revelation. When set,
+            // the revelation and all its abilities use this icon instead of the
+            // module-wide Haste donor, so each revelation matches CotW art.
+            internal string IconId;
+            // Original CotW PNG icon (embedded resource, see PsychicOriginalIcons)
+            // for revelations whose CotW art has no Wrath blueprint equivalent.
+            // Takes precedence over IconId.
+            internal string IconPng;
             internal string ResToken;
             internal ResCfg Res;
             internal UnitCommand.CommandType Action;
@@ -238,7 +255,7 @@ namespace CallOfTheWild.Wrath.Prototype
                 return Reject(spellErr);
 
             // Auto-discover the 6 native Ancestors revelations + read-only Spirit Walk (7 total).
-            if (!DiscoverAncestorsRevelations(oracleRevelationSelection, ancestorsMystery, spiritWalk, out var nativeAncestorsRevs, out var revErr))
+            if (!DiscoverAncestorsRevelations(cache, oracleRevelationSelection, ancestorsMystery, spiritWalk, out var nativeAncestorsRevs, out var revErr))
                 return Reject(revErr);
 
             var leaf = LoadLeafAssets(cache, out var missingLeaf);
@@ -335,6 +352,50 @@ namespace CallOfTheWild.Wrath.Prototype
         }
 
         // ------------------------------------------------------------------
+        // Late reconcile. The archetype is connected during the initial cache
+        // pass, but a module that rewrites ShamanClass.m_Archetypes afterwards
+        // silently drops it from the class list. Re-assert the reference and
+        // report the final list, so "not offered in game" is visible in
+        // Player.log instead of having to be guessed from registration success.
+        // ------------------------------------------------------------------
+        internal static void Reconcile(BlueprintsCache cache)
+        {
+            try
+            {
+                var cls = cache.Load(BlueprintGuid.Parse(ShamanClassId)) as BlueprintCharacterClass;
+                var root = cache.Load(Id(RootToken)) as BlueprintArchetype;
+                if (cls == null || root == null)
+                {
+                    Console.WriteLine("0046 reconcile: shaman=" + (cls != null) + " archetype=" + (root != null) +
+                        " gate=" + GateReport);
+                    return;
+                }
+                var refs = (BlueprintArchetypeReference[])Get(cls, "m_Archetypes") ?? Array.Empty<BlueprintArchetypeReference>();
+                bool present = refs.Any(r => r != null && r.Guid == root.AssetGuid);
+                if (!present)
+                    Set(cls, "m_Archetypes", refs.Concat(new[] { Ref<BlueprintArchetypeReference>(root) }).ToArray());
+
+                var names = new List<string>();
+                foreach (var archetype in cls.Archetypes)
+                {
+                    if (archetype == null) { names.Add("<null>"); continue; }
+                    var label = archetype.LocalizedName == null ? archetype.name : archetype.LocalizedName.ToString();
+                    names.Add(label + "/" + archetype.AssetGuid);
+                }
+                var parent = Get(root, "m_ParentClass") as BlueprintCharacterClass;
+                Console.WriteLine("0046 reconcile: shaman archetypes=" + names.Count +
+                    " own=" + (present ? "present" : "re-added") +
+                    " hidden=" + root.HiddenInUI +
+                    " parent=" + (parent == null ? "null" : parent.AssetGuid.ToString()) +
+                    " list=[" + string.Join(", ", names) + "]");
+            }
+            catch (Exception error)
+            {
+                Console.WriteLine("0046 reconcile failed: " + error);
+            }
+        }
+
+        // ------------------------------------------------------------------
         // Frozen 18-spell C01 table + read-only native Ancestors/Spirit Walk discovery
         // ------------------------------------------------------------------
         static bool DiscoverMysterySpells(BlueprintsCache cache, PsychicSpellLink sandsLink,
@@ -370,40 +431,88 @@ namespace CallOfTheWild.Wrath.Prototype
             return true;
         }
 
-        static bool DiscoverAncestorsRevelations(BlueprintFeatureSelection oracleSelection, BlueprintFeature ancestorsMystery,
-            BlueprintFeature spiritWalk, out BlueprintFeature[] revelations, out string error)
+        static bool DiscoverAncestorsRevelations(BlueprintsCache cache, BlueprintFeatureSelection oracleSelection,
+            BlueprintFeature ancestorsMystery, BlueprintFeature spiritWalk, out BlueprintFeature[] revelations, out string error)
         {
-            var allRefs = (Get(oracleSelection, "m_AllFeatures") as BlueprintFeatureReference[]) ?? Array.Empty<BlueprintFeatureReference>();
-            if (allRefs.Length == 0)
-                allRefs = (Get(oracleSelection, "m_Features") as BlueprintFeatureReference[]) ?? Array.Empty<BlueprintFeatureReference>();
+            // Registration runs from BlueprintsCache.Init Postfix. At that point the
+            // selection's raw reference arrays are populated, but dereferencing a
+            // BlueprintFeatureReference via .Get() is not reliable yet (the lazy
+            // proxy resolves over later init passes). Collect the referenced GUIDs
+            // first, then resolve each one through cache.Load so discovery is
+            // independent of proxy-resolution timing. Reading mf.Guid needs no
+            // dereference at all.
+            var guids = new HashSet<BlueprintGuid>();
+            foreach (var field in new[] { "m_AllFeatures", "m_Features" })
+                foreach (var r in (Get(oracleSelection, field) as BlueprintFeatureReference[]) ?? Array.Empty<BlueprintFeatureReference>())
+                    if (r != null) guids.Add(r.Guid);
+            try { foreach (var f in oracleSelection.AllFeatures) if (f != null) guids.Add(f.AssetGuid); } catch { }
 
             var seen = new HashSet<BlueprintGuid>();
             var list = new List<BlueprintFeature>();
-            foreach (var r in allRefs)
+            var ancestralWeaponId = Id(TimeMystery0046.AncestralWeaponToken);
+            int loadedCount = 0, withPrereqCount = 0;
+            var sample = new System.Text.StringBuilder();
+            foreach (var g in guids)
             {
-                var feat = r?.Get();
-                if (feat == null || seen.Contains(feat.AssetGuid)) continue;
-                var prereqs = feat.ComponentsArray?.OfType<PrerequisiteFeaturesFromList>().ToArray() ?? Array.Empty<PrerequisiteFeaturesFromList>();
-                bool matches = prereqs.Any(p =>
-                    ((Get(p, "m_Features") as BlueprintFeatureReference[]) ?? Array.Empty<BlueprintFeatureReference>())
-                    .Any(mf => mf != null && mf.Guid == ancestorsMystery.AssetGuid));
+                if (g == ancestralWeaponId || seen.Contains(g)) continue;
+                var feat = cache.Load(g) as BlueprintFeature;
+                if (feat == null) continue;
+                loadedCount++;
+                // TimeMystery (when enabled) appends its own Ancestral Weapon
+                // revelation with an Ancestors prerequisite. It is a mod-authored
+                // clone, not one of the read-only native revelations; skip it so
+                // discovery is independent of registration order and enable state.
+                // Do NOT rely on OfType<PrerequisiteFeaturesFromList>(): UMM/Harmony
+                // can load the game assemblies in a separate context so the runtime
+                // component is not identity-equal to our compiled type. Walk every
+                // component and read the "m_Features" field by reflection instead,
+                // which is the same approach the rest of this project uses.
+                bool matches = false;
+                int compCount = 0;
+                foreach (var comp in feat.ComponentsArray ?? Array.Empty<BlueprintComponent>())
+                {
+                    if (comp == null) continue;
+                    compCount++;
+                    var fld = HarmonyLib.AccessTools.Field(comp.GetType(), "m_Features");
+                    if (fld == null) continue;
+                    if (fld.GetValue(comp) is BlueprintFeatureReference[] refs &&
+                        refs.Any(mf => mf != null && mf.Guid == ancestorsMystery.AssetGuid))
+                    { matches = true; break; }
+                }
+                if (matches) withPrereqCount++;
+                if (sample.Length < 900)
+                    sample.Append("[").Append(feat.name).Append(":comp=").Append(compCount)
+                          .Append(":match=").Append(matches).Append("] ");
                 if (matches)
                 {
-                    seen.Add(feat.AssetGuid);
+                    seen.Add(g);
                     list.Add(feat);
                 }
             }
+            int rawAll = ((Get(oracleSelection, "m_AllFeatures") as BlueprintFeatureReference[]) ?? Array.Empty<BlueprintFeatureReference>()).Length;
+            int rawFeat = ((Get(oracleSelection, "m_Features") as BlueprintFeatureReference[]) ?? Array.Empty<BlueprintFeatureReference>()).Length;
+            int propAll = -1; try { propAll = oracleSelection.AllFeatures.Count(); } catch { }
+            ModEntry.LogSpellDiagnostic("0046 discovery diag: sel=" + (oracleSelection == null ? "null" : oracleSelection.name) +
+                " rawAll=" + rawAll + " rawFeat=" + rawFeat + " propAll=" + propAll + " guids=" + guids.Count +
+                " ancestorsGuid=" + ancestorsMystery?.AssetGuid + " spiritWalk=" + (spiritWalk == null ? "null" : spiritWalk.AssetGuid.ToString()) +
+                " loaded=" + loadedCount + " withPrereq=" + withPrereqCount + " samples=" + sample);
 
-            if (spiritWalk != null && !seen.Contains(spiritWalk.AssetGuid))
-            {
-                seen.Add(spiritWalk.AssetGuid);
-                list.Add(spiritWalk);
-            }
+            // Spirit Walk is a BONES mystery revelation in this game (its native
+            // prerequisite lists the Oracle/Enlightened Philosopher/Divine Herbalist
+            // Bones mysteries), not an Ancestors one. CotW's Speaker never offers it,
+            // so it is deliberately not added even though the id is passed in for
+            // the diagnostic above.
+            if (spiritWalk != null && seen.Contains(spiritWalk.AssetGuid))
+                list.RemoveAll(f => f != null && f.AssetGuid == spiritWalk.AssetGuid);
 
-            if (list.Count != 7)
+            // Native Wrath builds carry 6 Ancestors revelations; some builds/DLCs
+            // carry more. Accept at least that many rather than a brittle exact
+            // count, while the prerequisite match above still guarantees only
+            // Ancestors-tagged revelations are cloned.
+            if (list.Count < 6)
             {
                 revelations = null;
-                error = "reject: expected 7 read-only native Ancestors/Spirit Walk revelations, found " + list.Count;
+                error = "reject: expected at least 6 native Ancestors revelations, found " + list.Count;
                 return false;
             }
             revelations = list.ToArray();
@@ -457,6 +566,18 @@ namespace CallOfTheWild.Wrath.Prototype
                 string displayDesc = FallbackDesc(src, displayName);
 
                 var feat = f.Clone(src, featureToken, displayName, displayDesc);
+                // f.Clone routes name/description through Text() into this mod's
+                // own keys, but QlTexts01460.Apply can shadow those keys with stale
+                // entries (older builds stored the feature name as the description),
+                // so the real text would never surface. Point the fields back at the
+                // donor's native LocalizedString, as CloneChild already does: the
+                // game resolves its SharedString from the active pack, keeps the
+                // original description and follows the player's language. The
+                // authored keys above remain in Strings for export/fallback only.
+                var nativeName = Get(src, "m_DisplayName");
+                if (nativeName != null) Set(feat, "m_DisplayName", nativeName);
+                var nativeDesc = Get(src, "m_Description");
+                if (nativeDesc != null) Set(feat, "m_Description", nativeDesc);
                 CopyIconOrDonor(src, feat);
                 feat.Groups = Array.Empty<FeatureGroup>();
                 feat.Ranks = 1;
@@ -532,6 +653,7 @@ namespace CallOfTheWild.Wrath.Prototype
                     BuildSpiritWalkComponents(f, bind, feat, featureToken, resToken, displayName, displayDesc, incorporealFact, nextComps);
 
                 feat.ComponentsArray = nextComps.ToArray();
+                StripOracleGates(feat, stem);
 
                 if (isBloodOfHeroes)
                     ApplyBloodOfHeroesAdapter(feat);
@@ -539,6 +661,73 @@ namespace CallOfTheWild.Wrath.Prototype
                     ApplySpiritOfTheWarriorAdapter(feat);
 
                 return feat;
+            }
+
+            // Every native Ancestors revelation gates itself on "any Oracle mystery
+            // that offers it" (PrerequisiteFeaturesFromList over the Ancestors
+            // mystery features of every Oracle archetype) and a couple of them also
+            // gate on Oracle class level. A Speaker owns neither, so any leftover
+            // gate greys the revelation out in "Revelations of the Past". The typed
+            // drop in the loop above only covers a component whose runtime type
+            // unifies with ours; this pass repeats the check by type name and by the
+            // GUIDs each prerequisite references, so it cannot be skipped.
+            void StripOracleGates(BlueprintFeature feat, string stem)
+            {
+                var comps = feat.ComponentsArray;
+                if (comps == null || comps.Length == 0) return;
+                var kept = new List<BlueprintComponent>(comps.Length);
+                bool changed = false;
+                foreach (var comp in comps)
+                {
+                    if (comp == null) { changed = true; continue; }
+                    var typeName = comp.GetType().Name;
+                    if (!typeName.StartsWith("Prerequisite", StringComparison.Ordinal)) { kept.Add(comp); continue; }
+
+                    if (typeName.IndexOf("ClassLevel", StringComparison.Ordinal) >= 0)
+                    {
+                        var clsRef = FieldOrNull(comp, "m_CharacterClass") as BlueprintCharacterClassReference;
+                        if (clsRef != null && clsRef.Guid != oracle.AssetGuid) { kept.Add(comp); continue; }
+                        int level = FieldOrNull(comp, "Level") is int value ? value : 0;
+                        if (level > 0) kept.Add(RevelationBridge0046.Level(bind, level));
+                        changed = true;
+                        continue;
+                    }
+
+                    if (ReferencesOracleMystery(comp)) { changed = true; continue; }
+                    kept.Add(comp);
+                }
+                if (changed) feat.ComponentsArray = kept.ToArray();
+
+                var left = (feat.ComponentsArray ?? Array.Empty<BlueprintComponent>())
+                    .Where(c => c != null && c.GetType().Name.StartsWith("Prerequisite", StringComparison.Ordinal))
+                    .Select(c => c.GetType().Name).ToArray();
+                if (changed || left.Length > 0)
+                    Console.WriteLine("0046 revelation " + stem + " oracleGateStripped=" + changed +
+                        " prereq=[" + string.Join(",", left) + "]");
+            }
+
+            bool ReferencesOracleMystery(object comp)
+            {
+                if (FieldOrNull(comp, "m_Features") is IEnumerable refs)
+                    foreach (var item in refs)
+                        if (item is BlueprintReferenceBase reference && IsOracleMystery(reference)) return true;
+                if (FieldOrNull(comp, "m_Feature") is BlueprintReferenceBase single && IsOracleMystery(single)) return true;
+                return false;
+            }
+
+            bool IsOracleMystery(BlueprintReferenceBase reference)
+            {
+                if (reference == null) return false;
+                if (ignoredMysteries.Contains(reference.Guid)) return true;
+                var blueprint = cache.Load(reference.Guid);
+                return blueprint != null && !string.IsNullOrEmpty(blueprint.name) &&
+                    blueprint.name.IndexOf("Mystery", StringComparison.Ordinal) >= 0;
+            }
+
+            object FieldOrNull(object obj, string field)
+            {
+                var info = AccessTools.Field(obj.GetType(), field);
+                return info == null ? null : info.GetValue(obj);
             }
 
             BlueprintAbilityResource CloneResource(BlueprintAbilityResource srcRes, string preferredToken)
@@ -596,6 +785,10 @@ namespace CallOfTheWild.Wrath.Prototype
                     foreach (var comp in sbo.ComponentsArray ?? Array.Empty<BlueprintComponent>())
                     {
                         if (comp == null) continue;
+                        // A cloned child must not inherit the Oracle mystery gate
+                        // either, or the revelation grants nothing once picked.
+                        if (comp.GetType().Name.StartsWith("Prerequisite", StringComparison.Ordinal) &&
+                            ReferencesOracleMystery(comp)) continue;
                         if (comp is PrerequisiteClassLevel pcl)
                         {
                             var pCls = (Get(pcl, "m_CharacterClass") as BlueprintCharacterClassReference)?.Get();
@@ -932,6 +1125,27 @@ namespace CallOfTheWild.Wrath.Prototype
             void CopyIconOrDonor(BlueprintUnitFact src, BlueprintUnitFact target)
             {
                 var icon = Get(src, "m_Icon");
+                // Native Oracle revelations (e.g. the Ancestors mystery) carry no
+                // icon on the feature itself — the real icon lives on the child
+                // ability granted by AddFacts. Without this, every such revelation
+                // falls back to the single shared iconDonor and they all look alike.
+                // Resolve the child by GUID via cache.Load (proxy .Get() is not
+                // reliable during BlueprintsCache.Init), read only its m_Icon.
+                if (icon == null)
+                {
+                    foreach (var comp in src.ComponentsArray ?? Array.Empty<BlueprintComponent>())
+                    {
+                        var facts = comp is AddFacts ? (Get(comp, "m_Facts") as BlueprintUnitFactReference[]) : null;
+                        if (facts == null) continue;
+                        foreach (var r in facts)
+                        {
+                            var child = r == null ? null : cache.Load(r.Guid) as BlueprintUnitFact;
+                            var childIcon = child == null ? null : Get(child, "m_Icon");
+                            if (childIcon != null) { icon = childIcon; break; }
+                        }
+                        if (icon != null) break;
+                    }
+                }
                 if (icon != null) Set(target, "m_Icon", icon);
                 else RevelationBridge0046.Icon(target, iconDonor);
             }

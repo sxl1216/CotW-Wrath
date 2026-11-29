@@ -60,19 +60,51 @@ namespace CallOfTheWild.Wrath.Prototype
                 CastingStat = StatType.Charisma
             };
 
+        // Wrath's ContextRankConfig keeps its archetype in the private FIELD
+        // `Archetype`, and ContextRankConfig.GetValue dereferences it without a
+        // null check:
+        //     bool CheckClassForArchetype(ClassData c) {
+        //         if (c.CharacterClass.Archetypes.HasReference(Archetype.Get())) ...
+        //     }
+        // That branch runs for every ClassData matched by m_Class, so a rank
+        // config whose m_BaseValueType is SummClassLevelWithArchetype *and* whose
+        // Archetype field is null throws NullReferenceException the first time a
+        // Rank ContextValue is evaluated (duration/damage/DC of our abilities).
+        // The Oracle Time Mystery binding has no archetype, so it must use the
+        // plain ClassLevel base value, which never touches Archetype at all.
+        // When archetypes exist (Speaker for the Past, Magic Deceiver) the
+        // primary archetype is always written to the non-null field and the
+        // remainder goes to m_AdditionalArchetypes.
         internal static ContextRankConfig Rank(RevelationBinding0046 bind, string progression = "AsIs")
         {
             var r = new ContextRankConfig { name = "Speaker0046Rank" };
             SetEnum(r, "m_Type", "Default");
-            SetEnum(r, "m_BaseValueType", "SummClassLevelWithArchetype");
             SetEnum(r, "m_Progression", progression);
             var classes = new[] { bind.PrimaryClass }.Concat(bind.ExtraClasses ?? Array.Empty<BlueprintCharacterClass>())
                 .Where(c => c != null).Distinct().Select(Ref<BlueprintCharacterClassReference>).ToArray();
             Set(r, "m_Class", classes);
-            Set(r, "Archetype", bind.PrimaryArchetype == null ? null : Ref<BlueprintArchetypeReference>(bind.PrimaryArchetype));
-            var extraArchs = (bind.ExtraArchetypes ?? Array.Empty<BlueprintArchetype>())
-                .Where(a => a != null).Select(Ref<BlueprintArchetypeReference>).ToArray();
-            Set(r, "m_AdditionalArchetypes", extraArchs);
+
+            var archetypes = (bind.ExtraArchetypes ?? Array.Empty<BlueprintArchetype>())
+                .Where(a => a != null && !ReferenceEquals(a, bind.PrimaryArchetype)).ToList();
+            if (bind.PrimaryArchetype != null) archetypes.Insert(0, bind.PrimaryArchetype);
+
+            if (archetypes.Count == 0)
+            {
+                // No archetype anywhere: ClassLevel sums m_Class and never reads
+                // the Archetype field. An explicit empty reference (the same shape
+                // Inquisitions01426/FeralHunter01461 use) keeps the field non-null
+                // for anything else that may read it.
+                SetEnum(r, "m_BaseValueType", "ClassLevel");
+                Set(r, "Archetype", new BlueprintArchetypeReference());
+                Set(r, "m_AdditionalArchetypes", Array.Empty<BlueprintArchetypeReference>());
+            }
+            else
+            {
+                SetEnum(r, "m_BaseValueType", "SummClassLevelWithArchetype");
+                Set(r, "Archetype", Ref<BlueprintArchetypeReference>(archetypes[0]));
+                Set(r, "m_AdditionalArchetypes",
+                    archetypes.Skip(1).Select(Ref<BlueprintArchetypeReference>).ToArray());
+            }
             Set(r, "m_FeatureList", Array.Empty<BlueprintFeatureReference>());
             return r;
         }

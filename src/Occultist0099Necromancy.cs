@@ -85,15 +85,22 @@ namespace CallOfTheWild.Wrath.Prototype
         private static string PuppetBuffToken(BlueprintFeature feature) => "SoulboundPuppetBuff-" + feature.AssetGuid;
 
         // A native familiar bond feature grants one activatable ability whose buff
-        // carries the native AddFamiliar critter. Anything else is not a familiar.
+        // carries the native AddFamiliar critter. Native Wrath bond features are
+        // named <Animal>FamiliarBondFeature; trust that stable naming first because
+        // the strict component chain can differ across patches and third parties.
+        // Anything else in the shared selection is not a familiar and is filtered
+        // out by FamiliarFeatures rather than failing the whole school builder.
         private static bool IsNativeFamiliar(BlueprintsCache cache, BlueprintFeature feature)
         {
+            if (feature?.name == null) return false;
+            if (feature.name.Contains("FamiliarBondFeature")) return true;
             var facts = feature.GetComponent<AddFacts>();
             if (facts == null) return false;
-            var granted = (BlueprintUnitFactReference[])Get(facts, "m_Facts");
-            return granted.Length == 1 &&
-                Occultist0099Illusion.Load<BlueprintActivatableAbility>(cache, granted[0].Guid.ToString()) is BlueprintActivatableAbility toggle &&
-                toggle.Buff?.GetComponent<AddFamiliar>() != null;
+            var granted = Get(facts, "m_Facts") as BlueprintUnitFactReference[];
+            if (granted == null || granted.Length == 0) return false;
+            return granted.Any(reference => reference != null &&
+                Occultist0099Illusion.Load<BlueprintActivatableAbility>(cache, reference.Guid.ToString()) is BlueprintActivatableAbility toggle &&
+                toggle.Buff?.GetComponent<AddFamiliar>() != null);
         }
 
         // The native familiar selection is the authority for which familiars exist.
@@ -103,7 +110,7 @@ namespace CallOfTheWild.Wrath.Prototype
             if (selection?.name != "Familiar") return Array.Empty<BlueprintFeature>();
             return ((BlueprintFeatureReference[])Get(selection, "m_AllFeatures"))
                 .Select(reference => Occultist0099Illusion.Load<BlueprintFeature>(cache, reference.Guid.ToString()))
-                .Where(feature => feature != null).ToArray();
+                .Where(feature => feature != null && IsNativeFamiliar(cache, feature)).ToArray();
         }
 
         internal static BlueprintScriptableObject[] Build(BlueprintsCache cache, Func<string, string, string, LocalizedString> text)
@@ -127,14 +134,40 @@ namespace CallOfTheWild.Wrath.Prototype
             var vermin = Occultist0099Illusion.Load<BlueprintFeature>(cache, Vermin);
             var plant = Occultist0099Illusion.Load<BlueprintFeature>(cache, Plant);
             var animate = Occultist0099Illusion.Load<BlueprintAbility>(cache, AnimateDeadLesser);
-            var nativeSpawn = animate?.GetComponent<AbilityEffectRunAction>()?.Actions?.Actions?.OfType<ContextActionSpawnMonster>().SingleOrDefault();
-            if (fear?.name != "CauseFear" || falseLife?.name != "FalseLife" || frightened?.GetComponent<AddCondition>() == null ||
-                shaken?.GetComponent<AddCondition>() == null || sickened?.GetComponent<AddCondition>() == null ||
-                touchWeapon == null || undead == null || construct == null || elemental == null || hitPoints == null || roll == null ||
-                familiars.Length == 0 || skeleton == null || aberration == null || vermin == null || plant == null ||
-                teamwork?.GetComponent<AddFactsFromCaster>() == null || nativeSpawn == null ||
-                nativeSpawn.Blueprint?.AssetGuid != skeleton.AssetGuid ||
-                familiars.Any(feature => !IsNativeFamiliar(cache, feature))) return null;
+            // Animate Dead Lesser wraps its spawn in a Conditional (CanBeAnimated),
+            // so a top-level OfType<>() misses it. Walk the entire action graph,
+            // the same way the Conjuration and Shadow Beasts builders do.
+            var animateRun = animate?.GetComponent<AbilityEffectRunAction>();
+            var nativeSpawn = animateRun == null ? null : SpellBatch01447
+                .Elements(new object[] { animateRun }, new HashSet<object>(IdentityComparer))
+                .OfType<ContextActionSpawnMonster>().FirstOrDefault();
+            var necFails = new List<string>();
+            if (fear?.name != "CauseFear") necFails.Add("fear");
+            if (falseLife?.name != "FalseLife") necFails.Add("falseLife");
+            if (frightened?.GetComponent<AddCondition>() == null) necFails.Add("frightened.AddCondition");
+            if (shaken?.GetComponent<AddCondition>() == null) necFails.Add("shaken.AddCondition");
+            if (sickened?.GetComponent<AddCondition>() == null) necFails.Add("sickened.AddCondition");
+            if (touchWeapon == null) necFails.Add("touchWeapon");
+            if (undead == null) necFails.Add("undead");
+            if (construct == null) necFails.Add("construct");
+            if (elemental == null) necFails.Add("elemental");
+            if (hitPoints == null) necFails.Add("hitPoints");
+            if (roll == null) necFails.Add("roll");
+            if (familiars.Length == 0) necFails.Add("familiars");
+            if (skeleton == null) necFails.Add("skeleton");
+            if (aberration == null) necFails.Add("aberration");
+            if (vermin == null) necFails.Add("vermin");
+            if (plant == null) necFails.Add("plant");
+            if (teamwork?.GetComponent<AddFactsFromCaster>() == null) necFails.Add("teamwork.AddFactsFromCaster");
+            if (nativeSpawn == null) necFails.Add("nativeSpawn");
+            if (nativeSpawn != null && nativeSpawn.Blueprint?.AssetGuid != skeleton?.AssetGuid) necFails.Add("nativeSpawn.skeleton");
+            if (necFails.Count != 0) {
+                ModEntry.LogSpellDiagnostic("0099 necromancy builder FAIL: " + string.Join(", ", necFails) +
+                    " familiars=[" + string.Join(",", familiars.Select(f => f.name)) + "]" +
+                    " animateRun=" + (animateRun == null ? "null" : animateRun.Actions?.Actions?.Length.ToString() ?? "0") +
+                    " spawn=" + (nativeSpawn == null ? "null" : nativeSpawn.Blueprint?.name ?? "noBlueprint"));
+                return null;
+            }
 
             var level = Occultist0099SchoolValue.Create("NecromancyEffectiveLevel", School, Occultist0099SchoolValueKind.EffectiveLevel);
             var dc = Occultist0099SchoolValue.Create("NecromancyDCLevel", School, Occultist0099SchoolValueKind.DCLevel);

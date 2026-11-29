@@ -71,11 +71,15 @@ namespace CallOfTheWild.Wrath.Prototype
         internal const string NaturalArmorGrowthId = "0d20d88abb7c33a47902bd99019f2ed1";
         internal const string SkillFocusSelectionId = "c9629ef9eebb88b479b2fbc5e836656a";
         internal const string PowerAttackId = "9972f33f977fc724c838e59641b2fca5";
+        internal const string IntimidatingProwessId = "d76497bfc48516e45a0831628f767a0f";
         internal const string WeaponFinesseId = "90e54424d682d104ab36436bd527af09";
         internal const string StealthyId = "c7e1d5ef809325943af97f093e149c4f";
+        internal const string DiehardId = "86669ce8759f9d7478565db69b8c19ad";
         internal const string SneakAttackId = "9b9eac6709e1c084cb18c3a366e0ec87";
         internal const string ImprovedUnarmedId = "7812ad3672a4b9a4fb894ea402095167";
         internal const string DetectMagicId = "ee0b69e90bac14446a4cf9a050f87f2e";
+        internal const string WeirdSpellId = "870af83be6572594d84d276d7fc583e0";
+        internal const string FrightfulAspectSpellId = "e788b02f8d21014488067bdd3ba7b325";
         internal const string SorcererProficienciesId = "25c97697236ccf2479d0c6a4185eae7f";
         internal const string LightArmorProficiencyId = "6d3728d4e9c9898458fe5e9532951132";
         internal const string ScytheProficiencyId = "96c174b0ebca7b246b82d4bc4aac4574";
@@ -95,8 +99,33 @@ namespace CallOfTheWild.Wrath.Prototype
         internal const string MercySelectionId = "02b187038a8dce545bb34bbfb346428d";
         internal const string DimensionDoorId = "5bdc37e4acfa209408334326076a43bc";
         internal const string OutsiderTypeId = "9054d3988d491d944ac144e27b6bc318";
+        internal const string UndeadTypeId = "734a29b693e9ec346ba2951b27987e33";
+        internal const string MartialWeaponProficiencyId = "203992ef5b35c864390b4e4a1e200629";
+        internal const string ExoticWeaponProficiencySelectionId = "9a01b6815d6c3684cb25f30b8bf20932";
+        internal const string StandardClubId = "07863393521453a4da9e98626531eb5f";
+        internal const string GhostTouchEnchantmentId = "47857e1a5a3ec1a46adf6491b1423b4f";
+        internal const string ViciousEnchantmentId = "a1455a289da208144981e4b1ef92cc56";
+        internal const string KeenEnchantmentId = "102a9c8c9b7a75e4fb5844e79deaf4c0";
+        internal const string CruelEnchantmentId = "629c383ffb407224398bb71d1bd95d14";
+        internal const string HeartseekerEnchantmentId = "e252b26686ab66241afdf33f2adaead6";
+        internal const string EnchantmentAnchorDonorId = "6cbb732b9d638724a960d784634dcdcf";
+        internal const string MenacingEnchantmentDonorId = "66e9e299c9002ea4bb65b6f300e43770";
+        internal const string AnimalGrowthBuffId = "3fca5d38053677044a7ffd9a872d3a0a";
+        internal const string BaneUndeadId = "eebb4d3f20b8caa43af1fed8f2773328";
+        internal const string BaneOutsiderChaoticId = "234177d5807909f44b8c91ed3c9bf7ac";
+        internal const string BaneOutsiderEvilId = "20ba9055c6ae1e44ca270c03feacc53b";
+        internal const string BaneOutsiderGoodId = "a876de94b916b7249a77d090cb9be4f3";
+        internal const string BaneOutsiderLawfulId = "3a6f564c8ea2d1941a45b19fa16e59f5";
+        internal const string BaneOutsiderNeutralId = "4e30e79c500e5af4b86a205cc20436f2";
         internal const string BasicFeatsId = "247a4068296e8be42890143f451b4b45";
         internal const string RootId = "2d77316c72b9ed44f888ceefc2a131f6";
+        internal const string ShamanClassId = "145f1d3d360a7ad48bd95d392c81b38e";
+        internal const string ShamanHexSelectionId = "4223fe18c75d4d14787af196a04e14e7";
+        internal const string WitchFamiliarSelectionId = "29a333b7ccad3214ea3a51943fa0d8e9";
+        internal const string WarpriestClassId = "30b5e47d47a0e37438cc5a80c96cfb99";
+        internal const string BlessingSelectionId = "6d9dcc2a59210a14891aeedb09d406aa";
+        internal const string BlessingResourceId = "d128a6332e4ea7c4a9862b9fdb358cca";
+        internal const string AtheismFeatureId = "92c0d2da0a836ce418a267093c09ca54";
 
         // Reserved by the frozen contract; native enum is 0..4 and the project's
         // Making Friends eidolon uses 604767. This value enters saves.
@@ -113,6 +142,8 @@ namespace CallOfTheWild.Wrath.Prototype
             internal string[] Features;       // phantom feature tokens at 1/7/12/17
             internal string[] SlaGuids;       // master SLA roots at 5/7/9/16 (native or provider)
             internal string[] SlaProviders;   // non-null entries resolve through the shared catalog
+            internal string[] BonusSpellGuids;     // emotion bonus spells at 2/5/8/11/14/17 (circles 1-6)
+            internal string[] BonusSpellProviders; // non-null entries resolve through CotW or shared catalog
             internal string Description;
         }
 
@@ -124,37 +155,49 @@ namespace CallOfTheWild.Wrath.Prototype
                 Features = new[] { "PowerfulStrikes", "AuraOfFury", "FerociousMien", "FuriousWail" },
                 SlaGuids = new[] { "c60969e7f264e6d4b84a1499fdcf9039", "97b991256e43bb140b263c326f690ce2", "e80a4d6c0efa5774cbd515e3e37095b0", "f09453607e683784c8fca646eec49162" },
                 SlaProviders = new string[] { null, null, null, null },
-                Description = "Phantoms with this emotional focus are filled with seething anger from events in their past lives. Skills: Persuasion and Lore (Nature). Good saves: Fortitude and Will. Strength Focus: the phantom gains +2 Strength and -2 Dexterity, and gains Strength instead of Dexterity as the spiritualist gains levels." },
+                BonusSpellGuids = new[] { null, "97b991256e43bb140b263c326f690ce2", null, "4a648b57935a59547b7a2ee86fb4f26a", "a34921035f2a6714e9be5ca76c5e34b5", "27203d62eb3d4184c9aced94f22e1806" },
+                BonusSpellProviders = new[] { "CotW:BurstOfAdrenaline", null, "CotW:HowlingAgony", null, null, null },
+                Description = "此魅影是狂怒不止的灵魂，永远在爆发的边缘酝酿着炽烈怒火。技能：沟通、学识（自然）。高豁免：强韧、意志。奖励专长：猛力攻击（随时共享给唤魂师）。蛮力：力量+2、敏捷-2，随等级提升获得力量加值而非敏捷加值。" },
             new EmotionRow { Name = "Despair", Skills = new[] { StatType.SkillPersuasion, StatType.SkillStealth },
-                Fort = true, Ref = false, Will = true, Str = 12, Dex = 14, LargeSlam = false, BaseTrait = "PowerFromDespair",
-                Features = new[] { "MiserableStrike", "AuraOfDespair", "DespairingShout", "InescapableDespair" },
+                Fort = true, Ref = false, Will = true, Str = 12, Dex = 14, LargeSlam = false, BaseTrait = "IntimidatingProwess",
+                Features = new[] { "PowerFromDespair", "MiserableStrike", "AuraOfDespair", "DespairingShout", "InescapableDespair", "DeathlyTorment" },
                 SlaGuids = new[] { "ca577309cedc4f1daf6fe5795fb2619b", "8e4e94698fa142a98cfc44ad05ff8c91", "f492622e473d34747806bdb39356eb89", "4baf4109145de4345861fe0f2209d903" },
                 SlaProviders = new string[] { null, "StrickenHeart", null, null },
-                Description = "Despair phantoms use misery as a weapon. Skills: Persuasion and Stealth. Good saves: Fortitude and Will. Power from Despair: +2 attack and damage against shaken, frightened or despairing creatures." },
+                BonusSpellGuids = new[] { "ad10bfec6d7ae8b47870e3a545cc8900", "b7731c2b4fa1c9844a092329177be4c3", "8eead52509987034ea9025d60cc05985", "4baf4109145de4345861fe0f2209d903", null, "3167d30dd3c622c46b0c0cb242061642" },
+                BonusSpellProviders = new[] { null, null, null, null, "CotW:Suffocation", null },
+                Description = "此魅影是灾厄的先兆与希望的背叛者。技能：沟通、隐匿。高豁免：强韧、意志。奖励专长：威逼（随时共享给唤魂师）。" },
             new EmotionRow { Name = "Hatred", Skills = new[] { StatType.SkillMobility, StatType.SkillPerception },
                 Fort = true, Ref = true, Will = false, Str = 12, Dex = 14, LargeSlam = false, BaseTrait = "WeaponFinesse",
-                Features = new[] { "HatedTarget", "HatefulAura", "SneakAttack", "SharedHatred" },
+                Features = new[] { "PowerFromHate", "HatedTarget", "HatefulAura", "SneakAttack", "SharedHatred", "ActualizedHate" },
                 SlaGuids = new[] { "fbdd8c455ac4cde4a9a3e18c84af9485", "e023af1af9c147549a8e7bd246967861", "989ab5c44240907489aba0a8568d0603", "f34fb78eaaec141469079af124bcfa0f" },
                 SlaProviders = new string[] { null, "InflictPainAbility", null, null },
-                Description = "Hatred phantoms are blinded by emotion and blind others with it. Skills: Mobility and Perception. Good saves: Fortitude and Reflex. Weapon Finesse as a bonus feat." },
+                BonusSpellGuids = new[] { "fbdd8c455ac4cde4a9a3e18c84af9485", null, "989ab5c44240907489aba0a8568d0603", null, null, "474ed0aa656cc38499cc9a073d113716" },
+                BonusSpellProviders = new[] { null, "InflictPainAbility", null, "CotW:DebilitatingPortent", "InflictPainMassAbility", null },
+                Description = "此魅影对所有其鄙视之物怀有沸腾的轻蔑与彻底的厌恶。技能：灵巧、察觉。高豁免：强韧、反射。奖励专长：武器娴熟（随时共享给唤魂师）。" },
             new EmotionRow { Name = "Fear", Skills = new[] { StatType.SkillPersuasion, StatType.SkillStealth },
                 Fort = false, Ref = true, Will = true, Str = 12, Dex = 14, LargeSlam = false, BaseTrait = "Stealthy",
-                Features = new[] { "HorrifyingStrike", "IncreaseFear", "FrightfulAttack", "ShelterAllies" },
+                Features = new[] { "HorrorGhost", "HorrifyingStrike", "IncreaseFear", "FrightfulAttack", "ShelterAllies", "MortalTerror" },
                 SlaGuids = new[] { "8bc64d869456b004b9db255cdd1ea734", "d81f20775f4ef87375ec494a98955282", "8a28a811ca5d20d49a863e832c31cce1", "6717dbaef00c0eb4897a1c908a75dfe5" },
                 SlaProviders = new string[] { null, "CotW:SavageMaw", null, null },
-                Description = "Fear phantoms exist to inflict terror. Skills: Persuasion and Stealth. Good saves: Reflex and Will. Stealthy as a bonus feat." },
+                BonusSpellGuids = new[] { "bd81a3931aa285a4f9844585b5d97e51", "08cb5f4c3b2695e44971bf5c45205df0", "d2aeac47450c76347aebbc02e4f463e0", "6717dbaef00c0eb4897a1c908a75dfe5", "eabf94e4edc6e714cabd96aa69f8b207", "e788b02f8d21014488067bdd3ba7b325" },
+                BonusSpellProviders = new string[] { null, null, null, null, null, null },
+                Description = "此魅影栖息于一切令理性溃散的原始恐惧之中。技能：沟通、隐匿。高豁免：反射、意志。奖励专长：藏踪匿迹（随时共享给唤魂师）。" },
             new EmotionRow { Name = "Zeal", Skills = new[] { StatType.SkillMobility, StatType.SkillLoreNature },
-                Fort = true, Ref = true, Will = false, Str = 12, Dex = 14, LargeSlam = false, BaseTrait = "Tracking",
-                Features = new[] { "RuthlessCombatant", "DeterminationAura", "Haste", "ZealsResolve" },
+                Fort = true, Ref = true, Will = false, Str = 12, Dex = 14, LargeSlam = false, BaseTrait = "Diehard",
+                Features = new[] { "ZealousJudgment", "RuthlessCombatant", "DeterminationAura", "Haste", "ZealsResolve", "PerfectGuardian" },
                 SlaGuids = new[] { "90e59f4a4ada87243b7b3535a06d0638", "f9ce1e9088de0d502a98bcce636b0615", "9d5d2d3ffdd73c648af3eb3e585b1113", "0087fc2d64b6095478bc7b8d7d512caf" },
                 SlaProviders = new string[] { null, "CotW:ForceSword", null, null },
-                Description = "Zeal phantoms burn with purpose. Skills: Mobility and Lore (Nature). Good saves: Fortitude and Reflex (code; original prose says Fortitude/Will). Tracking as a bonus feat." },
+                BonusSpellGuids = new[] { "ef768022b0785eb43a18969903c537c4", "7a5b5bf845779a941a67251539545762", "5ab0d42fb68c9e34abae4921822b9d63", "0087fc2d64b6095478bc7b8d7d512caf", "7792da00c85b9e042a0fdfc2b66ec9a8", "e15e5e7045fda2244b98c8f010adfe31" },
+                BonusSpellProviders = new string[] { null, null, null, null, null, null },
+                Description = "此魅影怀着坚定的意志与狂热的信念而战。技能：灵巧、学识（自然）。高豁免：强韧、反射。奖励专长：顽强（随时共享给唤魂师）。" },
             new EmotionRow { Name = "Kindness", Skills = new[] { StatType.SkillPersuasion, StatType.SkillLoreReligion },
-                Fort = true, Ref = false, Will = true, Str = 12, Dex = 14, LargeSlam = false, BaseTrait = "Benevolent",
-                Features = new[] { "OpeningStrike", "EthericHealing", "ExpandedAid", "ExceptionalAid" },
+                Fort = true, Ref = false, Will = true, Str = 12, Dex = 14, LargeSlam = false, BaseTrait = "HelpfulAid",
+                Features = new[] { "Benevolent", "EthericHealing", "MercifulAura", "ExpandedAid", "ExceptionalAid", "SelflessSanctuary" },
                 SlaGuids = new[] { "90e59f4a4ada87243b7b3535a06d0638", "03a9630394d10164a9410882d31572f0", "5ab0d42fb68c9e34abae4921822b9d63", "a5e23522eda32dc45801e32c05dc9f96" },
                 SlaProviders = new string[] { null, null, null, null },
-                Description = "Kindness phantoms protect and heal. Skills: Persuasion and Lore (Religion). Good saves: Fortitude and Will. Benevolent: aid another grants +2 more." },
+                BonusSpellGuids = new[] { "5590652e1c2225c4ca30c4a699ab3649", "c36c1d11771b0584f8e100b92ee5475b", "a5e23522eda32dc45801e32c05dc9f96", "41c9016596fe1de4faf67425ed691203", "d5847cad0b0e54c4d82d6c59a3cda6b0", "5da172c4c89f9eb4cbb614f3a67357d3" },
+                BonusSpellProviders = new string[] { null, null, null, null, null, null },
+                Description = "此魅影以守护与治愈为天职。技能：沟通、学识（宗教）。高豁免：强韧、意志。奖励专长：协力援护（随时共享给唤魂师）。" },
         };
 
         internal sealed class SpellRow
@@ -319,6 +362,8 @@ namespace CallOfTheWild.Wrath.Prototype
         internal static string LastSummary = "Not registered";
         internal static string[] LastMissing = Array.Empty<string>();
         internal static string[] LastUnavailable = Array.Empty<string>();
+        // Set by Build so Register can publish it into ProgressionRoot.PetClasses.
+        internal static BlueprintCharacterClass PhantomClass;
 
         private sealed class State
         {
@@ -448,10 +493,43 @@ namespace CallOfTheWild.Wrath.Prototype
             return ability;
         }
 
+        internal static void SyncPhantomFeatPool(BlueprintsCache cache)
+        {
+            if (cache == null) return;
+            var petSel = cache.Load(Spiritualist0085Ids.Id("PhantomBonusFeatSelection")) as BlueprintFeatureSelection;
+            var basic = cache.Load(BlueprintGuid.Parse(Spiritualist0085Ids.BasicFeatsId)) as BlueprintFeatureSelection;
+            if (petSel == null || basic == null) return;
+
+            var current = (BlueprintFeatureReference[])Get(petSel, "m_AllFeatures") ?? Array.Empty<BlueprintFeatureReference>();
+            var native = (BlueprintFeatureReference[])Get(basic, "m_AllFeatures") ?? Array.Empty<BlueprintFeatureReference>();
+            if (native.Length == 0) return;
+
+            var known = new HashSet<BlueprintGuid>(current.Where(r => r != null).Select(r => r.Guid));
+            var added = native.Where(r => r != null && known.Add(r.Guid)).ToArray();
+            if (added.Length == 0) return;
+
+            var merged = current.Concat(added).ToArray();
+            Set(petSel, "m_AllFeatures", merged);
+            Set(petSel, "m_Features", merged);
+
+            if (Published.TryGetValue(cache, out var state))
+            {
+                for (int i = 0; i < state.Assets.Length; i++)
+                {
+                    if (ReferenceEquals(state.Assets[i], petSel))
+                    {
+                        state.Definitions[i] = Fingerprint(petSel);
+                        break;
+                    }
+                }
+            }
+        }
+
         internal static bool Register(BlueprintsCache cache)
         {
             if (Published.TryGetValue(cache, out var state))
             {
+                SyncPhantomFeatPool(cache);
                 if (!ReferenceEquals(cache.Load(state.Root), state.Assets[0]))
                     throw new InvalidOperationException("0085 published class identity changed.");
                 for (int i = 0; i < state.Assets.Length; i++)
@@ -490,12 +568,20 @@ namespace CallOfTheWild.Wrath.Prototype
                 return false;
             }
 
+            // COTW-0085: the shared presentation table resolves guid icons
+            // through this cache while the phantom graph is built.
+            CotWPresentation0099.Cache = cache;
             var f = new Phantom0085.FactoryShim(cache);
             var unavailable = new List<string>();
             BlueprintCharacterClass root = null;
             Kingmaker.Blueprints.Root.ProgressionRoot rootProgression = null;
             BlueprintCharacterClassReference[] previousClasses = null;
             BlueprintCharacterClassReference[] publishedClasses = null;
+            BlueprintCharacterClassReference[] previousPets = null;
+            BlueprintCharacterClassReference[] publishedPets = null;
+            BlueprintFeatureSelection basicFeats = null;
+            BlueprintFeatureReference[] previousBasicAll = null;
+            BlueprintFeatureReference[] previousBasicOwn = null;
             var inserted = new List<BlueprintScriptableObject>();
             try
             {
@@ -525,8 +611,36 @@ namespace CallOfTheWild.Wrath.Prototype
                     if (!ReferenceEquals(cache.Load(a.AssetGuid), a))
                         throw new InvalidOperationException("0085 private blueprint not published: " + a.name);
 
+                basicFeats = cache.Load(BlueprintGuid.Parse(Spiritualist0085Ids.BasicFeatsId)) as BlueprintFeatureSelection;
+                var helpfulAid = cache.Load(Spiritualist0085Ids.Id("HelpfulAidFeat")) as BlueprintFeature;
+                if (basicFeats != null && helpfulAid != null)
+                {
+                    previousBasicAll = (BlueprintFeatureReference[])Get(basicFeats, "m_AllFeatures");
+                    previousBasicOwn = (BlueprintFeatureReference[])Get(basicFeats, "m_Features");
+                    if (!(previousBasicAll ?? Array.Empty<BlueprintFeatureReference>()).Any(r => r?.Guid == helpfulAid.AssetGuid))
+                        Set(basicFeats, "m_AllFeatures", (previousBasicAll ?? Array.Empty<BlueprintFeatureReference>()).Concat(new[] { Ref<BlueprintFeatureReference>(helpfulAid) }).ToArray());
+                    if (!(previousBasicOwn ?? Array.Empty<BlueprintFeatureReference>()).Any(r => r?.Guid == helpfulAid.AssetGuid))
+                        Set(basicFeats, "m_Features", (previousBasicOwn ?? Array.Empty<BlueprintFeatureReference>()).Concat(new[] { Ref<BlueprintFeatureReference>(helpfulAid) }).ToArray());
+                    SyncPhantomFeatPool(cache);
+                }
+
                 publishedClasses = previous.Concat(new[] { Ref<BlueprintCharacterClassReference>(root) }).ToArray();
                 Set(progression, "m_CharacterClasses", publishedClasses);
+
+                // CharGenClassPhaseVM builds a pet's level-up class list from
+                // ProgressionRoot.AvailablePetClasses, so the phantom class has to be
+                // listed there or the phantom can only be levelled as an animal
+                // companion. m_CharacterClasses is deliberately left alone: the
+                // phantom class must never be offered to the main character.
+                previousPets = (BlueprintCharacterClassReference[])Get(progression, "m_PetClasses");
+                var phantom = PhantomClass;
+                if (phantom != null && !(previousPets ?? Array.Empty<BlueprintCharacterClassReference>())
+                        .Any(r => r?.Guid == phantom.AssetGuid))
+                {
+                    publishedPets = (previousPets ?? Array.Empty<BlueprintCharacterClassReference>())
+                        .Concat(new[] { Ref<BlueprintCharacterClassReference>(phantom) }).ToArray();
+                    Set(progression, "m_PetClasses", publishedPets);
+                }
 
                 Published.Add(cache, new State
                 {
@@ -544,8 +658,15 @@ namespace CallOfTheWild.Wrath.Prototype
             }
             catch (Exception error)
             {
+                if (basicFeats != null)
+                {
+                    if (previousBasicAll != null) Set(basicFeats, "m_AllFeatures", previousBasicAll);
+                    if (previousBasicOwn != null) Set(basicFeats, "m_Features", previousBasicOwn);
+                }
                 if (publishedClasses != null && ReferenceEquals(Get(rootProgression, "m_CharacterClasses"), publishedClasses))
                     Set(rootProgression, "m_CharacterClasses", previousClasses);
+                if (publishedPets != null && ReferenceEquals(Get(rootProgression, "m_PetClasses"), publishedPets))
+                    Set(rootProgression, "m_PetClasses", previousPets);
                 for (int i = inserted.Count - 1; i >= 0; i--)
                     if (ReferenceEquals(cache.Load(inserted[i].AssetGuid), inserted[i]))
                         cache.RemoveCachedBlueprint(inserted[i].AssetGuid);
@@ -581,10 +702,13 @@ namespace CallOfTheWild.Wrath.Prototype
             yield return Spiritualist0085Ids.NaturalArmorGrowthId;
             yield return Spiritualist0085Ids.SkillFocusSelectionId;
             yield return Spiritualist0085Ids.PowerAttackId;
+            yield return Spiritualist0085Ids.IntimidatingProwessId;
             yield return Spiritualist0085Ids.WeaponFinesseId;
             yield return Spiritualist0085Ids.StealthyId;
+            yield return Spiritualist0085Ids.DiehardId;
             yield return Spiritualist0085Ids.SneakAttackId;
             yield return Spiritualist0085Ids.DetectMagicId;
+            yield return Spiritualist0085Ids.WeirdSpellId;
             yield return Spiritualist0085Ids.SorcererProficienciesId;
             yield return "e70ecf1ed95ca2f40b754f1adb22bbdd";
             yield return Spiritualist0085Ids.LightArmorProficiencyId;
@@ -605,8 +729,45 @@ namespace CallOfTheWild.Wrath.Prototype
             yield return Spiritualist0085Ids.MercySelectionId;
             yield return Spiritualist0085Ids.DimensionDoorId;
             yield return Spiritualist0085Ids.OutsiderTypeId;
+            yield return Spiritualist0085Ids.UndeadTypeId;
+            yield return Spiritualist0085Ids.MartialWeaponProficiencyId;
+            yield return Spiritualist0085Ids.ExoticWeaponProficiencySelectionId;
+            yield return Spiritualist0085Ids.StandardClubId;
+            yield return Spiritualist0085Ids.GhostTouchEnchantmentId;
+            yield return Spiritualist0085Ids.ViciousEnchantmentId;
+            yield return Spiritualist0085Ids.KeenEnchantmentId;
+            yield return Spiritualist0085Ids.CruelEnchantmentId;
+            yield return Spiritualist0085Ids.HeartseekerEnchantmentId;
+            yield return Spiritualist0085Ids.EnchantmentAnchorDonorId;
+            yield return Spiritualist0085Ids.MenacingEnchantmentDonorId;
+            yield return Spiritualist0085Ids.AnimalGrowthBuffId;
+            yield return Spiritualist0085Ids.BaneUndeadId;
+            yield return Spiritualist0085Ids.BaneOutsiderChaoticId;
+            yield return Spiritualist0085Ids.BaneOutsiderEvilId;
+            yield return Spiritualist0085Ids.BaneOutsiderGoodId;
+            yield return Spiritualist0085Ids.BaneOutsiderLawfulId;
+            yield return Spiritualist0085Ids.BaneOutsiderNeutralId;
             yield return Spiritualist0085Ids.BasicFeatsId;
             yield return Spiritualist0085Ids.RootId;
+            yield return Spiritualist0085Ids.ShamanClassId;
+            yield return Spiritualist0085Ids.ShamanHexSelectionId;
+            yield return Spiritualist0085Ids.WitchFamiliarSelectionId;
+            yield return Spiritualist0085Ids.WarpriestClassId;
+            yield return Spiritualist0085Ids.BlessingSelectionId;
+            yield return Spiritualist0085Ids.BlessingResourceId;
+            yield return Spiritualist0085Ids.AtheismFeatureId;
+            yield return "279447a6bf2d3544d93a0a39c3b8e91d";
+            yield return "9be3aa47a13d5654cbcb8dbd40c325f2";
+            yield return "89940cde01689fb46946b2f8cd7b66b7";
+            yield return "e788b02f8d21014488067bdd3ba7b325";
+            yield return "c36c1d11771b0584f8e100b92ee5475b";
+            yield return "a5e23522eda32dc45801e32c05dc9f96";
+            yield return "70cffb448c132fa409e49156d013b175";
+            yield return "da8ce41ac3cd74742b80984ccc3c9613"; // StandartRageBuff
+            yield return "df6a2cce8e3a9bd4592fb1968b83f730"; // RageToggleAbility
+            yield return "28710502f46848d48b3f0d6132817c4e"; // RagePowerSelection
+            yield return "f7d7eb166b3dd594fb330d085df41853"; // BarbarianClass
+            yield return "ce49c579fe0bcc647a32c96929fae982"; // GreaterRageFeature
         }
 
         // Structural fingerprint for idempotency. The shared batch definition
@@ -640,8 +801,15 @@ namespace CallOfTheWild.Wrath.Prototype
             var savesLow = f.Native<BlueprintStatProgression>(Spiritualist0085Ids.SavesLowId);
 
             // ---- Master class (Inquisitor data only; no deity dependency) ----
+            // BlueprintCharacterClass shows LocalizedName/LocalizedDescription in the
+            // class-selection UI (FactoryShim.Add only sets the base m_DisplayName),
+            // so all three must be set explicitly or the class name/description read null.
+            const string ClassDescription = "成为唤魂师并非一种召唤，而是一种异象。唤魂师是一位强大魅影的主人，她可以显形魅影为自己效命，驾驭生死、思绪与梦魇、阴影与启示之力。";
             var character = f.Add(new BlueprintCharacterClass
             {
+                LocalizedName = Text("Class", "name", "唤魂师"),
+                LocalizedDescription = Text("Class", "description", ClassDescription),
+                LocalizedDescriptionShort = Text("Class", "short", "能够显形出强大魅影伙伴的异能施法者。"),
                 SkillPoints = inquisitor.SkillPoints - 1,
                 IsArcaneCaster = false, IsDivineCaster = false, PrestigeClass = false, HideInUI = false,
                 ClassSkills = new[] { StatType.SkillPersuasion, StatType.SkillKnowledgeArcana, StatType.SkillKnowledgeWorld,
@@ -653,8 +821,7 @@ namespace CallOfTheWild.Wrath.Prototype
                 MaleEquipmentEntities = inquisitor.MaleEquipmentEntities,
                 FemaleEquipmentEntities = inquisitor.FemaleEquipmentEntities,
                 ComponentsArray = new BlueprintComponent[] { new PrerequisiteIsPet { name = "Spiritualist0085NotPet", Not = true } }
-            }, RootToken, "Spiritualist",
-                "Becoming a spiritualist is not a calling - it's a phenomenon. The spiritualist is the master of a single powerful phantom whom she can manifest to do her bidding, harnessing the powers of life and death, thought and nightmare, shadow and revelation.");
+            }, RootToken, "唤魂师", ClassDescription);
             foreach (var field in new[] { "HitDie", "m_BaseAttackBonus", "m_FortitudeSave", "m_ReflexSave", "m_WillSave", "m_StartingItems", "m_EquipmentEntities", "m_Difficulty" })
                 Set(character, field, Get(inquisitor, field));
             Set(character, "HitDie", DiceType.D8);
@@ -681,71 +848,97 @@ namespace CallOfTheWild.Wrath.Prototype
                         .Select(Ref<BlueprintAbilityReference>).ToList());
                     return entry;
                 }).ToArray())
-            }, "SpellList", "Spiritualist Spell List", "");
+            }, "SpellList", "唤魂师法术列表", "");
             var book = f.Add(new BlueprintSpellbook
             {
-                Name = Text("Spellbook", "name", "Spiritualist"),
+                Name = Text("Spellbook", "name", "唤魂师"),
                 CastingAttribute = StatType.Wisdom, Spontaneous = true,
                 SpellsPerLevel = 0, AllSpellsKnown = false, CanCopyScrolls = false,
                 CantripsType = CantripsType.Cantrips, IsArcane = false, CasterLevelModifier = 0,
                 ComponentsArray = new BlueprintComponent[] { new PsychicSpellbookMarker { name = "Spiritualist0085PsychicMarker", MaximumSpellLevel = 6 } }
-            }, "Spellbook", "Spiritualist Spellbook", "");
+            }, "Spellbook", "唤魂师法术书", "");
             foreach (var field in new[] { "m_SpellsKnown", "m_SpellsPerDay" }) Set(book, field, Get(inquisitorBook, field));
             Set(book, "m_CharacterClass", Ref<BlueprintCharacterClassReference>(character));
             Set(book, "m_SpellList", Ref<BlueprintSpellListReference>(list));
             Set(character, "m_Spellbook", Ref<BlueprintSpellbookReference>(book));
 
             // ---- Phantom class and shared progression ----
-            var phantomClass = Phantom0085.BuildPhantomClass(f, fighter, animal, druid, savesLow);
+            // The identity fact is built first: both the class gate and the animal
+            // companion exclusion reference it.
+            var phantomIdentity = Phantom0085.BuildIdentity(f);
+            var phantomClass = Phantom0085.BuildPhantomClass(f, fighter, animal, druid, savesLow, phantomIdentity);
             var phantomProgression = Phantom0085.BuildPhantomProgression(f, phantomClass);
             Set(phantomClass, "m_Progression", Ref<BlueprintProgressionReference>(phantomProgression));
+            PhantomClass = phantomClass;
+            // The phantom levels up through its own class, so the native animal
+            // companion class has to leave its class list (see Register: the class
+            // list for a pet is ProgressionRoot.AvailablePetClasses).
+            Phantom0085.ExcludeAnimalCompanionClass(animal, phantomIdentity);
+
+            // ---- Metaphysical Pool (shared by Channel Spirit, Metaphysical Arts, Spirit Spell) ----
+            var metaphysicalPool = Phantom0085.BuildMetaphysicalPool(f, character, out var poolResource);
 
             // ---- Emotion catalog: six progressions, each one native AddPet ----
             var emotionProgressions = new List<BlueprintProgression>();
-            var emotionOptions = new List<BlueprintFeature>();
             foreach (var row in Spiritualist0085Ids.Emotions)
             {
-                var progression = BuildEmotion(f, cache, character, phantomClass, row, unavailable);
+                var progression = BuildEmotion(f, cache, character, phantomClass, row, poolResource, unavailable, phantomIdentity);
                 emotionProgressions.Add(progression);
             }
 
             var selection = f.Add(new BlueprintFeatureSelection { Ranks = 1, Groups = new[] { FeatureGroup.AnimalCompanion } },
-                "EmotionalFocus", "Phantom",
-                "A spiritualist begins play with the aid of a powerful spirit entity called a phantom. The phantom forms a link with the spiritualist, who can harbor it within her consciousness or manifest it as an ectoplasmic entity. The emotional focus determines the phantom's skills, good saves and special abilities.");
+                "EmotionalFocus", "魅影",
+                "唤魂师在游戏开始时便获得一个名为“魅影”的强大灵体伙伴的协助。魅影与唤魂师建立联系，唤魂师既可将其收纳在自己的意识之中，也可将其显形为灵质实体。魅影的情感羁绊决定了它的本职技能、高豁免以及特殊能力。");
             Set(selection, "m_Features", emotionProgressions.Select(Ref<BlueprintFeatureReference>).ToArray());
             Set(selection, "m_AllFeatures", emotionProgressions.Select(Ref<BlueprintFeatureReference>).ToArray());
 
             // ---- Master abilities ----
-            var abilities = BuildMasterAbilities(f, cache, character, phantomClass, selection, emotionProgressions, unavailable);
+            var abilities = BuildMasterAbilities(f, cache, character, phantomClass, selection, emotionProgressions, metaphysicalPool, poolResource, unavailable);
 
             // ---- Proficiencies, knacks, spellcasting marker ----
             var proficiencies = BuildProficiencies(f);
-            var knacks = f.Feature("Knacks", "Knacks",
-                "A spiritualist learns a number of knacks, or 0-level psychic spells. These spells are cast like any other spell, but they are not expended when cast and may be used again.");
-            var spellcasting = f.Feature("Spellcasting", "Psychic Magic",
-                "A spiritualist casts psychic spells drawn from the spiritualist spell list. She can cast any spell she knows without preparing it ahead of time. To learn or cast a spell, a spiritualist must have a Wisdom score equal to at least 10 + the spell level. The DC for a saving throw against a spiritualist's spell equals 10 + the spell level + the spiritualist's Wisdom modifier.",
+            var knacks = f.Feature("Knacks", "灵媒戏法",
+                "唤魂师学会数个戏法，即0环异能法术。这些法术如同其他法术一样施放，但施放后不会消耗法术位，可以无限次使用。");
+            var spellcasting = f.Feature("Spellcasting", "异能施法",
+                "唤魂师从唤魂师法术列表中施放异能法术。她无需提前准备即可施放任何已知法术。要学习或施放法术，唤魂师必须拥有至少等于“10+法术环阶”的感知属性。对抗唤魂师法术的豁免DC等于“10+法术环阶+唤魂师的感知调整值”。",
                 Facts(knacks));
 
             var detectMagic = f.Native<BlueprintFeature>(Spiritualist0085Ids.DetectMagicId);
             var ray = f.Native<BlueprintFeature>(Spiritualist0085Ids.RayCalculateId);
             var touch = f.Native<BlueprintFeature>(Spiritualist0085Ids.TouchCalculateId);
 
-            var progression20 = f.Progression("Progression", "Spiritualist", "Spiritualist class progression.",
+            var progression20 = f.Progression("Progression", "唤魂师", "唤魂师职业进阶。",
                 new[]
                 {
-                    Entry(1, proficiencies, spellcasting, detectMagic, knacks, selection, abilities.EthericTether, abilities.SharedConsciousness, abilities.MastersAlignment, ray, touch),
-                    Entry(2), Entry(3, abilities.BondedManifestation), Entry(4, abilities.SpiritualInference),
-                    Entry(5), Entry(6, abilities.PhantomRecall), Entry(7), Entry(8), Entry(9),
-                    Entry(10, abilities.FusedConsciousness), Entry(11), Entry(12, abilities.GreaterSpiritualInference),
-                    Entry(13), Entry(14, abilities.SpiritualBond), Entry(15), Entry(16), Entry(17, abilities.DualBond),
-                    Entry(18), Entry(19), Entry(20, abilities.PotentPhantom)
+                    Entry(1, proficiencies, spellcasting, detectMagic, knacks, selection, abilities.PhantomForm, abilities.MetaphysicalPool, abilities.ChannelSpirit, abilities.EthericTether, abilities.SharedConsciousness, abilities.MastersAlignment, ray, touch),
+                    Entry(2),
+                    Entry(3, abilities.BondedManifestation, abilities.DeliverTouchSpells, abilities.MetaphysicalArts),
+                    Entry(4),
+                    Entry(5),
+                    Entry(6, abilities.PhantomRecall, abilities.MetaphysicalArts),
+                    Entry(7),
+                    Entry(8),
+                    Entry(9, abilities.MetaphysicalArts),
+                    Entry(10, abilities.FusedConsciousness),
+                    Entry(11),
+                    Entry(12, abilities.MetaphysicalArts),
+                    Entry(13),
+                    Entry(14, abilities.SpiritualBond),
+                    Entry(15, abilities.MetaphysicalArts),
+                    Entry(16),
+                    Entry(17),
+                    Entry(18, abilities.MetaphysicalArts),
+                    Entry(19),
+                    Entry(20, abilities.SupremeMetaphysicalArt)
                 },
                 new[]
                 {
-                    Group(abilities.EthericTether, abilities.SpiritualInference, abilities.PhantomRecall, abilities.SpiritualBond, abilities.GreaterSpiritualInference, abilities.PotentPhantom),
-                    Group(abilities.SharedConsciousness, abilities.BondedManifestation, abilities.FusedConsciousness, abilities.DualBond)
+                    Group(abilities.PhantomForm, abilities.MetaphysicalPool, abilities.ChannelSpirit, abilities.EthericTether, abilities.PhantomRecall, abilities.SpiritualBond, abilities.SupremeMetaphysicalArt),
+                    Group(abilities.SharedConsciousness, abilities.BondedManifestation, abilities.FusedConsciousness),
+                    Group(abilities.MetaphysicalArts)
                 });
             Set(progression20, "m_Classes", new[] { new BlueprintProgression.ClassWithLevel { m_Class = Ref<BlueprintCharacterClassReference>(character) } });
+            Set(progression20, "m_Icon", character.Icon);
             Set(progression20, "m_UIDeterminatorsGroup", new BlueprintFeatureBaseReference[]
             {
                 Ref<BlueprintFeatureBaseReference>(proficiencies), Ref<BlueprintFeatureBaseReference>(spellcasting),
@@ -762,122 +955,240 @@ namespace CallOfTheWild.Wrath.Prototype
             var light = f.Native<BlueprintFeature>(Spiritualist0085Ids.LightArmorProficiencyId);
             var scythe = f.Native<BlueprintFeature>(Spiritualist0085Ids.ScytheProficiencyId);
             var kukri = f.Native<BlueprintFeature>(Spiritualist0085Ids.KukriProficiencyId);
-            return f.Feature("Proficiencies", "Spiritualist Proficiencies",
-                "A spiritualist is proficient with all simple weapons, kukris and scythes, as well as with light armor.",
+            return f.Feature("Proficiencies", "唤魂师擅长",
+                "唤魂师擅长所有简单武器、反曲刀（库克里弯刀）与镰刀，并擅长轻型护甲。",
                 Facts(simple, light, scythe, kukri));
         }
 
         private sealed class MasterAbilities
         {
             internal BlueprintFeature EthericTether, SpiritualBond, SharedConsciousness, FusedConsciousness,
-                BondedManifestation, DualBond, SpiritualInference, GreaterSpiritualInference,
-                PhantomRecall, PotentPhantom, MastersAlignment;
+                BondedManifestation, DualBond, PhantomRecall, MastersAlignment, MetaphysicalPool, ChannelSpirit,
+                PhantomForm, DeliverTouchSpells;
+            internal BlueprintFeatureSelection MetaphysicalArts, SupremeMetaphysicalArt;
         }
 
         private static MasterAbilities BuildMasterAbilities(Phantom0085.FactoryShim f, BlueprintsCache cache,
             BlueprintCharacterClass character, BlueprintCharacterClass phantomClass,
-            BlueprintFeatureSelection selection, List<BlueprintProgression> emotions, List<string> unavailable)
+            BlueprintFeatureSelection selection, List<BlueprintProgression> emotions,
+            BlueprintFeature metaphysicalPool, BlueprintAbilityResource poolResource, List<string> unavailable)
         {
             var result = new MasterAbilities();
-            var phantomArray = new[] { phantomClass };
-            var spiritualistArray = new[] { character };
-            var bothArray = new[] { phantomClass, character };
 
-            // Masters alignment: phantom mirrors the master's alignment.
+            // Masters alignment: phantom mirrors the master's alignment sync.
             result.MastersAlignment = f.Feature("MastersAlignment", "", "",
                 new Phantom0085AlignmentSync { name = "Spiritualist0085AlignmentSync" });
             result.MastersAlignment.HideInUI = true;
             result.MastersAlignment.HideInCharacterSheetAndLevelUp = true;
 
-            // Shared Consciousness: confined-only Skill Focus + mind-affecting saves.
-            result.SharedConsciousness = f.Feature("SharedConsciousness", "Shared Consciousness",
-                "While a phantom is confined in a spiritualist's consciousness (but not while it's fully manifested or banished), it grants the spiritualist Skill Focus in two skills determined by the phantom's emotional focus, unless she already has Skill Focus in those skills. It also grants a +4 bonus on saving throws against all mind-affecting effects; at 12th level, this bonus increases to +8.");
+            // Confined Time-Stop buff, single Phantom Form switch & Deliver Touch Spells toggle on master bar.
+            Phantom0085.BuildConfinedBuff(f);
+            result.PhantomForm = Phantom0085.BuildPhantomForm(f, phantomClass, f.Find<BlueprintFeature>("PhantomNaturalArmor"));
+            result.DeliverTouchSpells = Phantom0085.BuildDeliverTouchSpells(f);
+
+            // Metaphysical Pool & Channel Spirit.
+            result.MetaphysicalPool = metaphysicalPool;
+            result.ChannelSpirit = Phantom0085.BuildChannelSpirit(f, character, poolResource);
+
+            // Shared Consciousness: confined-only emotion skill bonus (1/2 level, min 1) + mind-affecting saves (+2/+4).
+            result.SharedConsciousness = f.Feature("SharedConsciousness", "共享意识",
+                "1级时，当魅影居于唤魂师意识内时（但不在完全显形或被放逐到灵界位面时），它赋予唤魂师两项技能（由魅影的情感羁绊决定）的加值，数额等于其等级的一半（最低1）。它还赋予对抗所有影响心灵效果的豁免+2加值；该加值在12级时提升为+4。");
+            CotWPresentation0099.ApplyIconSpec(result.SharedConsciousness, "guid:b48674cef2bff5e478a007cf57d8345b");
             // Fused Consciousness: persistent grant from level 10.
-            result.FusedConsciousness = f.Feature("FusedConsciousness", "Fused Consciousness",
-                "At 10th level, a spiritualist always gains the benefits of Shared Consciousness, even when her phantom is manifested.");
+            result.FusedConsciousness = f.Feature("FusedConsciousness", "意识融合",
+                "10级时，即使魅影完全显形，唤魂师依然获得由魅影的情感羁绊提供的技能加值与对抗影响心灵效果的豁免加值。");
+            CotWPresentation0099.ApplyIconSpec(result.FusedConsciousness, "guid:b48674cef2bff5e478a007cf57d8345b");
             Phantom0085.BuildConsciousnessGrants(f, character, phantomClass, selection, emotions, result.SharedConsciousness, result.FusedConsciousness);
 
             // Etheric Tether / Spiritual Bond: mutually exclusive free toggles.
-            result.EthericTether = Phantom0085.BuildTetherToggle(f, character, "EthericTether", "Etheric Tether",
-                "Whenever her manifested phantom takes enough damage to send it back to the Ethereal Plane, as a reaction to the damage, the spiritualist can sacrifice any number of her hit points without using an action. Each hit point sacrificed in this way prevents 1 point of damage dealt to the phantom. This can prevent the phantom from being sent back to the Ethereal Plane.",
+            result.EthericTether = Phantom0085.BuildTetherToggle(f, character, "EthericTether", "灵能羁绊",
+                "每当完全显形的魅影受到足以将其放逐回灵界位面的伤害时，作为对该伤害的反应，唤魂师可以不消耗动作牺牲任意数量的生命值。每以此法牺牲1点生命值，便能抵消魅影所受的1点伤害，从而避免魅影被放逐回灵界位面。",
                 spiritualBond: false);
-            result.SpiritualBond = Phantom0085.BuildTetherToggle(f, character, "SpiritualBond", "Spiritual Bond",
-                "At 14th level, a spiritualist's life force becomes intrinsically linked with the phantom's spiritual essence. As long as the phantom has 1 or more hit points, when the spiritualist takes damage that would reduce her to fewer than 0 hit points, those points of damage are transferred to the phantom instead. This transfer stops after the phantom takes all the points of damage or the phantom is reduced to a negative amount of hit points equal to its Constitution score. This ability affects only effects that deal hit point damage.",
+            result.SpiritualBond = Phantom0085.BuildTetherToggle(f, character, "SpiritualBond", "灵魂联结",
+                "14级时，唤魂师的生命力与魅影的灵体本质紧密相连。只要魅影还有至少1点生命值，当唤魂师受到足以使其生命值降至0点以下的伤害时，超出的伤害会转而由魅影承受。该转移持续至魅影承受所有伤害，或魅影的生命值降至等于其体质值的负数为止。此能力仅对造成生命值伤害的效果生效。",
                 spiritualBond: true);
 
             // Bonded Manifestation / Dual Bond.
             result.BondedManifestation = Phantom0085.BuildBondedManifestation(f, character, phantomClass, selection, out var dualBond);
             result.DualBond = dualBond;
 
-            // Spiritual Inference / Greater.
-            result.SpiritualInference = Phantom0085.BuildInference(f, character, phantomClass, greater: false);
-            result.GreaterSpiritualInference = Phantom0085.BuildInference(f, character, phantomClass, greater: true);
+            // Metaphysical Arts (3/6/9/12/15/18): Spiritual Interference, Greater Spiritual Interference, Spirit Spell, Dual Bond,
+            // Baneful Manifestation, Grim Reaper, Phantom Feat, Possess Object, Size Increase, Weapon of Afterlife,
+            // Shaman Hex, Familiar, Divine Blessing, Improved Divine Blessing.
+            var spiritualInterference = Phantom0085.BuildSpiritualInterference(f, character, poolResource);
+            var greaterSpiritualInterference = Phantom0085.BuildGreaterSpiritualInterference(f, character, spiritualInterference);
+            var spiritSpell = Phantom0085.BuildSpiritSpell(f, character);
+            var banefulManifestation = Phantom0085.BuildBanefulManifestation(f);
+            var grimReaper = Phantom0085.BuildGrimReaper(f);
+            var phantomFeat = Phantom0085.BuildPhantomFeat(f);
+            var possessObject = Phantom0085.BuildPossessObject(f, character);
+            var sizeIncrease = Phantom0085.BuildSizeIncrease(f, character);
+            var weaponOfAfterlife = Phantom0085.BuildWeaponOfAfterlife(f);
+            var shamanHex = Phantom0085.BuildShamanHex(f, character);
+            var familiar = Phantom0085.BuildMetaphysicalFamiliar(f);
+            var divineBlessing = Phantom0085.BuildDivineBlessing(f, character, poolResource, out var improvedDivineBlessing);
+            result.MetaphysicalArts = Phantom0085.BuildMetaphysicalArts(
+                f,
+                spiritualInterference,
+                greaterSpiritualInterference,
+                spiritSpell,
+                dualBond,
+                banefulManifestation,
+                grimReaper,
+                phantomFeat,
+                possessObject,
+                sizeIncrease,
+                weaponOfAfterlife,
+                shamanHex,
+                familiar,
+                divineBlessing,
+                improvedDivineBlessing);
 
             // Phantom Recall.
             result.PhantomRecall = Phantom0085.BuildRecall(f, character);
 
-            // Potent Phantom: second emotion's four capabilities on the same phantom.
-            result.PotentPhantom = Phantom0085.BuildPotentPhantom(f, character, phantomClass, emotions);
+            // Supreme Metaphysical Art (20): Potent Phantom or Internalized Emotion.
+            result.SupremeMetaphysicalArt = Phantom0085.BuildSupremeMetaphysicalArt(f, character, phantomClass, emotions);
 
-            // Confine / Manifest ride on the emotional focus selection.
-            var confine = Phantom0085.BuildConfine(f, character);
-            var manifest = Phantom0085.BuildManifest(f, character);
+            // 显形 / 解消魅影（合并为单个状态切换按钮）。
+            var manifestOrConfine = Phantom0085.BuildManifestOrConfine(f, character);
             var selectionAdd = selection.GetComponent<AddFacts>() ?? new AddFacts { name = "Spiritualist0085SelectionFacts" };
             if (selection.GetComponent<AddFacts>() == null)
                 selection.ComponentsArray = selection.ComponentsArray.Concat(new BlueprintComponent[] { selectionAdd }).ToArray();
-            Set(selectionAdd, "m_Facts", new[] { Ref<BlueprintUnitFactReference>(confine), Ref<BlueprintUnitFactReference>(manifest) });
+            Set(selectionAdd, "m_Facts", new[] { Ref<BlueprintUnitFactReference>(manifestOrConfine) });
             return result;
         }
 
         private static BlueprintProgression BuildEmotion(Phantom0085.FactoryShim f, BlueprintsCache cache,
             BlueprintCharacterClass character, BlueprintCharacterClass phantomClass,
-            Spiritualist0085Ids.EmotionRow row, List<string> unavailable)
+            Spiritualist0085Ids.EmotionRow row, BlueprintAbilityResource poolResource, List<string> unavailable, BlueprintFeature identity)
         {
-            var phantomArray = new[] { phantomClass };
-            var bothArray = new[] { phantomClass, character };
             var unit = Phantom0085.BuildUnit(f, cache, phantomClass, row);
             var archetype = Phantom0085.BuildArchetype(f, phantomClass, row);
-            Phantom0085.AttachArchetype(unit, archetype, row.Skills);
+            Phantom0085.AttachArchetype(f, unit, archetype, row, identity);
 
-            // Master-side SLA features at 5/7/9/16 with per-emotion resources.
-            var slaFeatures = new BlueprintFeature[4];
+            // Spirit Spell (Metaphysical Art) SLAs at 1/7/9/16 costing 2 points from Metaphysical Pool.
             for (int i = 0; i < 4; i++)
             {
                 var root = ResolveSla(cache, row.SlaGuids[i], row.SlaProviders[i], unavailable, row.Name);
-                int start = i == 3 ? 16 : 5 + i * 2;
-                var resource = Resource(f, row.Name + "Sla" + i + "Resource", character, 0, start, 4);
-                var sla = Phantom0085.ConvertToSpellLike(f, root, row.Name + "Sla" + i, character, StatType.Wisdom, resource);
-                var feature = f.Feature(row.Name + "Sla" + i + "Feature", "Emotional Power: " + Phantom0085.NameOf(root),
-                    "A spiritualist gains spell-like abilities tied to her phantom's emotional focus: one at 5th level, a second at 7th, a third at 9th and a fourth at 16th. Each can be used once per day, plus one additional time per day for every 4 spiritualist levels beyond the level at which it was gained. The save DC equals 10 + 1/2 spiritualist class level + Wisdom modifier.",
-                    Facts(sla), Phantom0085.Grant(resource));
-                slaFeatures[i] = feature;
+                Phantom0085.ConvertToSpellLike(f, root, row.Name + "SpiritSpell" + i, character, StatType.Wisdom, poolResource, resourceCost: 2);
+            }
+
+            // Bonus Spells from emotional focus at 2/5/8/11/14/17 (circles 1-6).
+            var bonusSpellLevels = new[] { 2, 5, 8, 11, 14, 17 };
+            var bonusFeatures = new BlueprintFeature[6];
+            for (int i = 0; i < 6; i++)
+            {
+                var spell = ResolveSla(cache, row.BonusSpellGuids[i], row.BonusSpellProviders[i], unavailable, row.Name + "Bonus" + (i + 1));
+                if (spell == null) continue;
+                var addKnown = new AddKnownSpell { name = "Spiritualist0085BonusSpell" + row.Name + (i + 1), SpellLevel = i + 1 };
+                Set(addKnown, "m_CharacterClass", Ref<BlueprintCharacterClassReference>(character));
+                Set(addKnown, "m_Spell", Ref<BlueprintAbilityReference>(spell));
+                var spellName = spell.Name ?? spell.name;
+                var bonusFeature = f.Feature(row.Name + "BonusSpell" + (i + 1), "专攻法术：" + spellName,
+                    "在" + bonusSpellLevels[i] + "级时，唤魂师从她的魅影的情感羁绊中自动学会此额外法术（" + (i + 1) + "环）。",
+                    addKnown);
+                bonusFeature.ReapplyOnLevelUp = true;
+                Set(bonusFeature, "m_DisplayName", Get(spell, "m_DisplayName"));
+                Set(bonusFeature, "m_Icon", Get(spell, "m_Icon"));
+                bonusFeatures[i] = bonusFeature;
             }
 
             // The private grant follows the companion owned by native AddPet.
             var petFeatures = Phantom0085.BuildEmotionFeatures(f, cache, character, phantomClass, row);
             var grants = petFeatures.Select(p => Phantom0085.GrantToPet(f, row.Name + "Grant" + p.name, p)).ToArray();
-            var level12 = new List<BlueprintFeatureBase> { grants[2] };
-            if (row.Name == "Kindness")
-                level12.AddRange(Enumerable.Repeat(Phantom0085.BuildKindnessMercySelection(f), 4));
 
-            var progression = f.Progression(row.Name + "Emotion", "Emotion Focus: " + row.Name, row.Description,
-                new[]
+            List<LevelEntry> entriesList;
+            if (row.Name == "Anger")
+            {
+                // Legendary Spiritualist Anger: 1 (StrengthFocus + SpiritRage), 4 (PowerfulStrike), 8 (AuraOfFury),
+                // 12 (FerociousMien), 16 (ExpandedFury + 4 RagePowers), 20 (FuriousWail).
+                var ragePowerSel = Phantom0085.BuildAngerRagePowerSelection(f, character, phantomClass, forMaster: false);
+                entriesList = new List<LevelEntry>
                 {
-                    Entry(1, grants[0]), Entry(5, slaFeatures[0]), Entry(7, grants[1], slaFeatures[1]),
-                    Entry(9, slaFeatures[2]), Entry(12, level12.ToArray()), Entry(16, slaFeatures[3]), Entry(17, grants[3])
-                },
-                new[] { Group(grants), Group(slaFeatures) });
+                    Entry(1, grants[0], grants[1]),
+                    Entry(4, grants[2]),
+                    Entry(8, grants[3]),
+                    Entry(12, grants[4]),
+                    Entry(16, grants[5], ragePowerSel, ragePowerSel, ragePowerSel, ragePowerSel),
+                    Entry(20, grants[6])
+                };
+            }
+            else if (row.Name == "Despair" || row.Name == "Hatred" || row.Name == "Zeal" || row.Name == "Fear")
+            {
+                // Legendary Spiritualist Despair / Hatred / Zeal / Fear: 1/4/8/12/16/20 cadence.
+                entriesList = new List<LevelEntry>
+                {
+                    Entry(1, grants[0]),
+                    Entry(4, grants[1]),
+                    Entry(8, grants[2]),
+                    Entry(12, grants[3]),
+                    Entry(16, grants[4]),
+                    Entry(20, grants[5])
+                };
+            }
+            else if (row.Name == "Kindness")
+            {
+                // Legendary Spiritualist Kindness: 1/4/8/12(+4 mercies)/16/20 cadence.
+                var mercy = Phantom0085.BuildKindnessMercySelection(f);
+                entriesList = new List<LevelEntry>
+                {
+                    Entry(1, grants[0]),
+                    Entry(4, grants[1]),
+                    Entry(8, grants[2]),
+                    Entry(12, grants[3], mercy, mercy, mercy, mercy),
+                    Entry(16, grants[4]),
+                    Entry(20, grants[5])
+                };
+            }
+            else
+            {
+                entriesList = new List<LevelEntry>
+                {
+                    Entry(1, grants[0]),
+                    Entry(7, grants[1]),
+                    Entry(12, grants[2]),
+                    Entry(17, grants[3])
+                };
+            }
+            for (int i = 0; i < 6; i++)
+            {
+                if (bonusFeatures[i] == null) continue;
+                var existing = entriesList.FirstOrDefault(e => e.Level == bonusSpellLevels[i]);
+                if (existing != null)
+                {
+                    var list = ((List<BlueprintFeatureBaseReference>)Get(existing, "m_Features")).ToList();
+                    list.Add(Ref<BlueprintFeatureBaseReference>(bonusFeatures[i]));
+                    Set(existing, "m_Features", list);
+                }
+                else
+                {
+                    entriesList.Add(Entry(bonusSpellLevels[i], bonusFeatures[i]));
+                }
+            }
+            entriesList = entriesList.OrderBy(e => e.Level).ToList();
+            var groups = new List<UIGroup> { Group(grants) };
+            var bonusGroup = bonusFeatures.Where(x => x != null).ToArray();
+            if (bonusGroup.Length > 0) groups.Add(Group(bonusGroup));
+
+            var progression = f.Progression(row.Name + "Emotion", "情感羁绊：" + Phantom0085.EmotionCn(row.Name), row.Description,
+                entriesList.ToArray(),
+                groups.ToArray());
             Set(progression, "m_Classes", new[] { new BlueprintProgression.ClassWithLevel { m_Class = Ref<BlueprintCharacterClassReference>(character) } });
             progression.IsClassFeature = true;
             progression.ReapplyOnLevelUp = true;
+            CotWPresentation0099.ApplyIconSpec(progression, Phantom0085.EmotionIcon[row.Name]);
 
             // One native AddPet per emotion; context level branch reads the
-            // committed Spiritualist level, force auto-levelup, destroy on remove.
+            // committed Spiritualist level, destroy on remove. Auto-levelup stays
+            // off on purpose: PhantomRuntime0085.PetLevelOverride banks experience
+            // for the phantom so the level-up screen lets the player spend its
+            // feat picks and skill ranks, exactly like an animal companion.
             var addPet = new AddPet { name = "Spiritualist0085AddPet" + row.Name, Type = Spiritualist0085Ids.PhantomPetType };
             Set(addPet, "m_Pet", Ref<BlueprintUnitReference>(unit));
             Set(addPet, "m_UseContextValueLevel", true);
             Set(addPet, "m_LevelContextValue", new ContextValue { ValueType = ContextValueType.Rank, ValueRank = AbilityRankType.Default });
-            Set(addPet, "m_ForceAutoLevelup", true);
+            Set(addPet, "m_ForceAutoLevelup", false);
             Set(addPet, "m_DestroyPetOnDeactivate", true);
             Set(addPet, "m_LevelRank", null);
             Set(addPet, "m_UpgradeFeature", null);

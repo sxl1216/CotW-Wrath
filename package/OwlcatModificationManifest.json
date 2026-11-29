@@ -1,6 +1,6 @@
 {
   "UniqueName": "CallOfTheWildWrathPrototype",
-  "Version": "0.14.104",
+  "Version": "0.14.105",
   "DisplayName": "Call of the Wild — Wrath Prototype (TEST)",
   "Description": "CotW with bundled Medium Class: shared Psychic casting and Logical Spell, 126 migrated spell roots (Ghostbane Dirge pair retained with a known issue), Ferocity/Faith/Pageantry, nine basic phrenic amplifications, level-19 selection and Phrenic Mastery, Medium spirits and optional spell links. Disable the old standalone Medium Class installation. The bundled Medium module retains its UMM framework, ModMenu and Tabletop Tweaks Core dependencies. Includes the Occultist and Spiritualist base classes in this TEST preview. Spirit Guide is an Oracle archetype and requires its complete external spell-provider set. Cryptid Scholar is an Investigator archetype requiring Homebrew-Archetypes. Speaker for the Past is a Shaman archetype requiring Sands of Time from TabletopTweaks-Base.",
   "Author": "Local migration prototype; original rule implementation by Holic75",

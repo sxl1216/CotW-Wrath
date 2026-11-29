@@ -27,7 +27,7 @@ namespace CallOfTheWild.Wrath.Prototype {
    "57614b50e8d86b24395931fffc5e409b","9054d3988d491d944ac144e27b6bc318","706e61781d692a042b35941f14bc41c5",
    "734a29b693e9ec346ba2951b27987e33","09478937695300944a179530664e42ec"
   }.Select(BlueprintGuid.Parse));
-  internal static bool Supported(PetType type)=>type==PetType.AnimalCompanion||type==PetType.NightHag||type==PetType.MythicSkeletalChampion||type==PetType.AzataHavocDragon;
+  internal static bool Supported(PetType type)=>type==PetType.AnimalCompanion||type==PetType.NightHag||type==PetType.MythicSkeletalChampion||type==PetType.AzataHavocDragon||type==Spiritualist0085Ids.PhantomPetType;
   internal static bool Active(Feature f)=>f!=null&&!f.IsTemporary&&f.IsActive&&f.IsTurnedOn&&!f.IsDisposed;
   // A selected companion inherits its selection's actual feature source. Rank
   // sources additionally cover multiclass pet progression and domain grants.
@@ -66,6 +66,14 @@ namespace CallOfTheWild.Wrath.Prototype {
    return false;
   }
   static bool ClassAllowed(UnitEntityData owner,BlueprintCharacterClass cls,PetType? wanted){
+   // Spiritualist Share Spells is intrinsic to its bound phantom. It does not
+   // depend on the generic AddPet source-chain heuristics used for multiclass
+   // animal companions, because the private emotional-focus progression owns the
+   // AddPet while the spellbook belongs to Spiritualist0085Class.
+   if((!wanted.HasValue||wanted.Value==Spiritualist0085Ids.PhantomPetType)&&
+      cls?.AssetGuid==Spiritualist0085Ids.Id(Spiritualist0085.RootToken)&&
+      owner.Get<UnitPartPhantom0085>()?.BoundPet(owner)?.Get<UnitPartPet>()?.Type==Spiritualist0085Ids.PhantomPetType)
+      return true;
    var facts=owner.Facts.List;
    for(int i=0;i<facts.Count;i++)if(facts[i] is Feature f&&Active(f)){
     var components=f.Blueprint.ComponentsArray;

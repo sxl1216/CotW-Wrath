@@ -119,6 +119,7 @@ namespace CallOfTheWild.Wrath.Prototype
                 catch (Exception exception) { modification.Logger.Error("Wall AoE preview install failed: " + exception); }
                 BlueprintRegistration.PublishedGraphChecksRelaxed = true;
                 WriteDiagnostics(state.PendingCount == 0 ? "Initial registration complete." : "Initial registration completed with pending modules; later ready/settings callbacks can retry them.");
+                GameLocalizationDumper.TryDump(modification);
                 TryMenu();
             } catch (Exception exception) {
                 // Keep committed successes. If traversal itself was interrupted,
@@ -181,6 +182,7 @@ namespace CallOfTheWild.Wrath.Prototype
             }); }
             catch (Exception exception) { modification.Logger.Error("Optional integration retry failed: " + exception); }
             finally { Volatile.Write(ref registrationInProgress, 0); }
+            GameLocalizationDumper.TryDump(modification);
         }
 
         private static void TryMenu()

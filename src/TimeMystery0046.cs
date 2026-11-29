@@ -1,4 +1,4 @@
-// COTW-0046 Oracle Time Mystery & Ancestors Mystery Completion.
+﻿// COTW-0046 Oracle Time Mystery & Ancestors Mystery Completion.
 // Conforms to native Wrath Oracle Mystery conventions (Groups, AddSpellsToDescription,
 // AddFeaturesFromSelectionToDescription, OracleRevelationSelection, SecondMystery,
 // Enlightened Philosopher / Divine Herbalist / Magic Deceiver / Hermit support).
@@ -59,6 +59,19 @@ namespace CallOfTheWild.Wrath.Prototype
         internal const string HermitMysterySelectionId = "bc86ea452bef22a45989c6fa644bd2eb";
         internal const string SecondMysteryHermitId = "324476155d5c4968babfecda37bcc87c";
         internal const string OracleAncestorsMysteryId = "9936554e9372dab4a874c1dd165fb6f8";
+        // TTT-Base "Extra Revelation" feat selection. Its CreateExtraSelectionFeat
+        // snapshots OracleRevelationSelection.m_AllFeatures at creation time, so our
+        // late-appended Time revelations are absent unless we mirror them here.
+        internal const string ExtraRevelationSelectionId = "0a68ce40e26d4b769d450586a4996b23";
+        // TabletopTweaks-Base "alternate capstone" content. OracleFinalRevelationSelection
+        // is built from OracleMysterySelection.AllFeatures at TTT load time
+        // (NewContent/AlternateCapstones/Oracle.cs) and DiverseMysteriesRevelationSelection
+        // is a CreateCopy of OracleRevelationSelection. Both snapshot the native lists
+        // before this module appends Time, so the Time final revelation and the Time
+        // revelations have to be mirrored in afterwards. GUIDs come from
+        // TabletopTweaks-Base/Config/Blueprints.json.
+        internal const string TttFinalRevelationSelectionId = "c4952889-6788-41fd-9504-d7afe07ff494";
+        internal const string TttDiverseMysteriesSelectionId = "f1489039-4178-40f3-bffe-5cee9a6d141b";
         internal const string EpAncestorsMysteryId = "36e136a4cc77a434083a12a72678a9ba";
         internal const string DhAncestorsMysteryId = "2af1112188727bf469ec50c5575b6c52";
         internal const string OracleRevelationSpiritWalkId = "87bdea524911cfa4dacfe7243abe8b51";
@@ -118,38 +131,46 @@ namespace CallOfTheWild.Wrath.Prototype
 
         internal static Rev[] TimeRevelations() => new[] {
             new Rev { Token="AgingTouchOracleRevelation0046", Name="Aging Touch", Min=0,
-                Text="As a standard action, touch a creature to wither it with the weight of years. Undead are unaffected; constructs take direct damage instead of ability damage.",
+                Text="Your touch ages living creatures and objects. As a melee touch attack, you can deal 1 point of Strength damage for every two oracle levels you possess to living creatures. Against constructs, you can deal 1d6 points of damage per oracle level. You can use this ability once per day, plus one additional time per day for every five oracle levels you possess.",
+                IconId="5bf3315ce1ed4d94e8805706820ef64d", // touch of fatigue (original CotW)
                 ResToken="AgingTouchOracleRevelationResource0046", Res=ResCfg.Div(5,5,1,1),
                 Action=UnitCommand.CommandType.Standard, Range=AbilityRange.Touch, Duration=1 },
             new Rev { Token="RewindTimeOracleRevelation0046", Name="Rewind Time", Min=7,
-                Text="As a swift action, gain the ability to reroll one failed d20 check within the next round, taking the better result. Limited uses per day.",
+                Text="Once per day, you can reroll any one failed d20. At 11th level, and every four levels thereafter, you can use this ability an additional time per day. You must be at least 7th level to select this revelation.",
+                IconId="3bc40c9cbf9a0db4b8b43d8eedf2e6ec", // native reroll buff (original CotW donor)
                 ResToken="RewindTimeOracleRevelationResource0046", Res=ResCfg.Gated(7,4),
                 Action=UnitCommand.CommandType.Swift, Range=AbilityRange.Personal, Personal=true, Duration=1 },
             new Rev { Token="SpeedOrSlowTimeOracleRevelation0046", Name="Speed or Slow Time", Min=7,
-                Text="As a standard action, either hasten yourself and your allies or slow your enemies. This is a supernatural ability.",
+                Text="As a standard action, you can speed up or slow down time, as either the haste or slow spell. You can use this ability once per day, plus one additional time per day at 12th level and 17th level. You must be at least 7th level before selecting this revelation.",
+                IconId="486eaff58293f6441a5c2759c4872f98", // haste (original CotW wrapper icon)
                 ResToken="SpeedOrSlowTimeOracleRevelationResource0046", Res=ResCfg.Gated(7,5),
                 Action=UnitCommand.CommandType.Standard, Range=AbilityRange.Close, Duration=1 },
             new Rev { Token="TemporalCelerityOracleRevelation0046", Name="Temporal Celerity", Min=0,
-                Text="Roll initiative twice and take the better result. At 7th level you may act in a surprise round, and at 11th level you roll initiative three times.",
+                Text="Whenever you roll for initiative, you can roll twice and take either result. At 7th level, you can always act in the surprise round, but if you fail to notice the ambush, you act last, regardless of your initiative result (you act in the normal order in following rounds). At 11th level, you can roll for initiative three times and take any one of the results.",
+                IconId="797f25d709f559546b29e7bcb181cc74", // improved initiative (original CotW)
                 Passive=true, Action=UnitCommand.CommandType.Free, Range=AbilityRange.Personal, Personal=true },
             new Rev { Token="TimeFlickerOracleRevelation0046", Name="Time Flicker", Min=3,
-                Text="As a standard action, blur your outline for one minute. At 7th oracle level you may instead maintain a displacement effect, spending one minute of the same daily pool per round as a standard action.",
+                Text="As a standard action, you can flicker in and out of time, gaining concealment (as the blur spell). You can use this ability for 1 minute per oracle level that you possess per day. This duration does not need to be consecutive, but it must be spent in 1-minute increments. At 7th level, each time you activate this ability, you can treat it as the displacement spell, though each round spent this way counts as 1 minute of your normal time flicker duration. You must be at least 3rd level to select this revelation.",
+                IconId="dd3ad347240624d46a11a092b4dd4674", // blur buff (original CotW donor)
                 ResToken="TimeFlickerOracleRevelationResource0046", Res=ResCfg.Level(1),
                 Action=UnitCommand.CommandType.Standard, Range=AbilityRange.Personal, Personal=true, Duration=1, Rate=DurationRate.Minutes,
                 ApplyIds=new[]{ SpeakerForThePast0046.BlurBuffId },
                 GrantLevel=7, GrantToken="TimeFlickerOracleDisplacementFeature0046", GrantName="Time Flicker: Displacement", GrantBuffId=SpeakerForThePast0046.DisplacementBuffId },
             new Rev { Token="TimeHopOracleRevelation0046", Name="Time Hop", Min=7,
-                Text="As a move action, step through a moment of time to teleport yourself, or spend two uses to bring allies with you.",
+                Text="As a move action, you can teleport up to 50 feet per 3 oracle levels, as the dimension door spell. This movement does not provoke attacks of opportunity. You must have line of sight to your destination to use this ability. You can bring other willing creatures with you, but you must expend 2 uses of this ability. You must be at least 7th level before selecting this revelation.",
+                IconId="5bdc37e4acfa209408334326076a43bc", // dimension door (original CotW donor)
                 ResToken="TimeHopOracleRevelationResource0046", Res=ResCfg.Div(3,3),
                 Action=UnitCommand.CommandType.Move, Range=AbilityRange.Personal, Personal=true, Duration=1 },
             new Rev { Token="TimeSightOracleRevelation0046", Name="Time Sight", Min=11,
-                Text="As a standard action, see things as they truly are for one minute. At 18th oracle level the effect also grants foresight.",
+                Text="You can peer through the mists of time to see things as they truly are, as if using the true seeing spell.\nAt 18th level, this functions like foresight. You can use this ability for a number of minutes per day equal to your oracle level, but these minutes do not need to be consecutive. You must be at least 11th level to select this revelation.",
+                IconId="09b4b69169304474296484c74aa12027", // true seeing buff (original CotW donor)
                 ResToken="TimeSightOracleRevelationResource0046", Res=ResCfg.Level(1),
                 Action=UnitCommand.CommandType.Standard, Range=AbilityRange.Personal, Personal=true, Duration=1, Rate=DurationRate.Minutes,
                 ApplyIds=new[]{ SpeakerForThePast0046.TrueSeeingBuffId },
                 GrantLevel=18, GrantToken="TimeSightOracleForesightFeature0046", GrantName="Time Sight: Foresight", GrantBuffId=SpeakerForThePast0046.ForesightBuffId },
-            new Rev { Token="EraseFromTimeOracleRevelation0046", Name="Erase from Time", Min=0,
-                Text="As a standard action, touch a creature and erase it from time. A successful Fortitude save negates the effect; the target is suspended and its other effects are paused.",
+            new Rev { Token="EraseFromTimeOracleRevelation0046", Name="Erase From Time", Min=0,
+                Text="As a melee touch attack, you can temporarily remove a creature from time altogether. The target creature must make a Fortitude save or vanish completely for a number of rounds equal to 1/2 your oracle level (minimum 1 round). No magic or divinations can detect the creature during this time, as it exists outside of time and space-in effect, the creature ceases to exist for the duration of this ability. At the end of the duration, the creature reappears unharmed in the space it last occupied (or the nearest possible space, if the original space is now occupied). You can use this ability once per day, plus one additional time per day at 11th level.",
+                IconId="70e55e5b0ac84af78c084eb6cf47ae06", // native Time Stop: original CotW uses TimeStop.png
                 ResToken="EraseFromTimeOracleRevelationResource0046", Res=ResCfg.Gated(11,100,1,1),
                 Action=UnitCommand.CommandType.Standard, Range=AbilityRange.Touch, Duration=1 },
         };
@@ -158,7 +179,8 @@ namespace CallOfTheWild.Wrath.Prototype
             Token = AncestralWeaponToken,
             Name = "Ancestral Weapon",
             Min = 0,
-            Text = "As a standard action, grant your primary weapon the ghost touch property for one minute.",
+            Text = "The weapon you hold gains ghost touch weapon property. You can use this ability for a number of minutes per day equal to your oracle level. This duration does not need to be consecutive, but it must be used in 1-minute increments. The weapon loses ghost touch property if it leaves your grasp.",
+            IconPng="ForceSword", // CotW Ancestors.cs:355/366 uses NewSpells.force_sword.Icon
             ResToken = "AncestralWeaponOracleRevelationResource0046",
             Res = ResCfg.Level(1),
             Action = UnitCommand.CommandType.Standard,
@@ -169,12 +191,15 @@ namespace CallOfTheWild.Wrath.Prototype
         };
 
         // C01 2.7 strictly isolates native Oracle mysteries, selections and prerequisites.
-        static readonly bool OracleExpansionEnabled = false;
+        // 2026-11-18: enabled at the user's request for in-game testing. This adds the
+        // Time Mystery (and completes Ancestors) to the native Oracle selections with
+        // an atomic publish + full rollback on failure; no native mystery is edited in place.
+        static readonly bool OracleExpansionEnabled = true;
 
         internal static BlueprintFeature BuildSpeakerRevelation(PsychicAssets f, RevelationBinding0046 bind,
             Rev spec, Dictionary<string, BlueprintUnitFact> leaf)
         {
-            var donor = leaf[SpeakerForThePast0046.IconDonorId];
+            var donor = SpeakerForThePast0046.IconDonorFor(spec, leaf);
             string stem = spec.Token.EndsWith("OracleRevelation0046", StringComparison.Ordinal)
                 ? spec.Token.Substring(0, spec.Token.Length - "OracleRevelation0046".Length)
                 : spec.Token;
@@ -182,6 +207,8 @@ namespace CallOfTheWild.Wrath.Prototype
                 Token = stem + "ShamanRevelationFeature0046",
                 Name = spec.Name,
                 Text = spec.Text,
+                IconId = spec.IconId,
+                IconPng = spec.IconPng,
                 Min = spec.Min,
                 ResToken = stem + "ShamanRevelationResource0046",
                 Res = spec.Res,
@@ -218,7 +245,7 @@ namespace CallOfTheWild.Wrath.Prototype
             feat.IsClassFeature = true;
             feat.HideInUI = false;
             feat.HideInCharacterSheetAndLevelUp = false;
-            RevelationBridge0046.Icon(feat, donor);
+            SpeakerForThePast0046.ApplyIcon(feat, mapped, donor);
             return feat;
         }
 
@@ -300,7 +327,10 @@ namespace CallOfTheWild.Wrath.Prototype
             }
 
             var f = new PsychicAssets(cache);
-            var iconDonor = leaf[SpeakerForThePast0046.IconDonorId];
+            // Time Mystery's own identity is Time Stop, not the shared Haste donor
+            // used by the Speaker/Ancestors bridge. Use the native Time Stop ability
+            // as the icon source for the mystery, its final revelation and variants.
+            var iconDonor = leaf[SpeakerForThePast0046.TimeStopIconId];
 
             // 1. Time Mystery bonus spells feature (level 2..18 spells).
             var spellsFeature = BuildSpellsFeature(f, oracle, SpellsToken, "Time Mystery Spells", TimeMysteryText, spells);
@@ -340,7 +370,16 @@ namespace CallOfTheWild.Wrath.Prototype
             RevelationBridge0046.Icon(finalRevelation, iconDonor);
 
             // 3. Main Time Mystery feature (matching OracleAncestorsMysteryFeature schema).
-            var level20Grant = ClassLevelGrant(oracle, 20, finalRevelation, arcanist, magicDeceiver);
+            // With TabletopTweaks-Base installed the final revelation must be *chosen*
+            // from OracleFinalRevelationSelection (alternate capstone). Granting it at
+            // oracle 20 as well both auto-awarded it and made the capstone option
+            // unselectable, because BlueprintFeatureSelection rejects a feature the
+            // unit already owns. Only fall back to the automatic grant when TTT's
+            // selection is absent, so the capstone is not lost on a vanilla install.
+            var tttFinalSelection = cache.Load(BlueprintGuid.Parse(TttFinalRevelationSelectionId)) as BlueprintFeatureSelection;
+            BlueprintComponent level20Grant = tttFinalSelection == null
+                ? ClassLevelGrant(oracle, 20, finalRevelation, arcanist, magicDeceiver)
+                : null;
             var level2Grant = ClassLevelGrant(oracle, 2, spellsFeature, null, null);
             var revealDesc = new AddFeaturesFromSelectionToDescription {
                 name = "TimeOracleRevelationsDesc",
@@ -348,12 +387,14 @@ namespace CallOfTheWild.Wrath.Prototype
             };
             Set(revealDesc, "m_FeatureSelection", Ref<BlueprintFeatureSelectionReference>(revelationSelection));
 
-            var mysteryFeature = f.Feature(RootToken, "Time", TimeMysteryText,
-                level20Grant, level2Grant,
-                SkillComp(StatType.SkillMobility),
-                SkillComp(StatType.SkillPerception),
-                SkillComp(StatType.SkillUseMagicDevice),
-                revealDesc);
+            var mysteryComps = new List<BlueprintComponent>();
+            if (level20Grant != null) mysteryComps.Add(level20Grant);
+            mysteryComps.Add(level2Grant);
+            mysteryComps.Add(SkillComp(StatType.SkillMobility));
+            mysteryComps.Add(SkillComp(StatType.SkillPerception));
+            mysteryComps.Add(SkillComp(StatType.SkillUseMagicDevice));
+            mysteryComps.Add(revealDesc);
+            var mysteryFeature = f.Feature(RootToken, "Time", TimeMysteryText, mysteryComps.ToArray());
             mysteryFeature.Groups = new[] { FeatureGroup.OracleMystery };
             mysteryFeature.IsClassFeature = true;
             mysteryFeature.HideInCharacterSheetAndLevelUp = false;
@@ -381,9 +422,10 @@ namespace CallOfTheWild.Wrath.Prototype
             BlueprintFeature dhMystery = null;
             if (dhSelection != null)
             {
-                dhMystery = f.Feature(DhMysteryToken, "Time", TimeMysteryText,
-                    ClassLevelGrant(oracle, 20, finalRevelation, null, null),
-                    ClassLevelGrant(oracle, 2, spellsFeature, null, null));
+                var dhComps = new List<BlueprintComponent>();
+                if (level20Grant != null) dhComps.Add(ClassLevelGrant(oracle, 20, finalRevelation, null, null));
+                dhComps.Add(ClassLevelGrant(oracle, 2, spellsFeature, null, null));
+                dhMystery = f.Feature(DhMysteryToken, "Time", TimeMysteryText, dhComps.ToArray());
                 dhMystery.Groups = new[] { FeatureGroup.DivineHerbalistMystery };
                 dhMystery.IsClassFeature = true;
                 dhMystery.HideInCharacterSheetAndLevelUp = false;
@@ -429,6 +471,14 @@ namespace CallOfTheWild.Wrath.Prototype
                     AddMysteryPrereqs(spiritWalk, ancestorsList, undoStack);
                     AppendSelection(revelationSelection, new[] { spiritWalk }, undoStack);
                 }
+                // TTT-Base's Extra Revelation selection snapshotted the native
+                // revelation list before our Time revelations existed. Mirror the
+                // same additions so the feat can offer them too.
+                SyncExtraRevelation(cache, allPublishedRevelations, spiritWalk, undoStack);
+                // Same snapshot problem for TTT-Base's alternate capstones: the
+                // 20th-level final revelation selection is built from the mystery
+                // list, and Diverse Mysteries is a copy of the revelation list.
+                SyncTttCapstoneSelections(cache, finalRevelation, allPublishedRevelations, undoStack);
             }
 
             void Undo()
@@ -438,8 +488,54 @@ namespace CallOfTheWild.Wrath.Prototype
             }
 
             SpellBatch01447.Publish(ModuleName, f, Connect, Undo, () => { });
+            LogTimeRevelationGraph(f);
             GateReport = "published: Oracle Time Mystery (9 spells, 8 revelations) + Ancestors (Spirit Walk + Ancestral Weapon) / " + ProviderReport;
             return true;
+        }
+
+        // Diagnostic only: dumps the built component/action graph of the four
+        // reported "no effect" revelations. Runs at registration (no gameplay
+        // needed) so a single log capture distinguishes "graph built wrong"
+        // from "graph built right but runtime/UI does not execute it".
+        static void LogTimeRevelationGraph(PsychicAssets f)
+        {
+            string[] prefixes = {
+                "AgingTouchOracleRevelation0046Ability",
+                "EraseFromTimeOracleRevelation0046Ability",
+                "SpeedOrSlowTimeOracleRevelation0046Ability",
+                "TimeHopOracleRevelation0046Ability"
+            };
+            foreach (var kv in f.Assets)
+            {
+                if (!(kv.Value is BlueprintAbility a)) continue;
+                if (!prefixes.Any(p => kv.Key == p || kv.Key.StartsWith(p, StringComparison.Ordinal))) continue;
+                var sb = new System.Text.StringBuilder();
+                sb.Append("0046 graph diag: ").Append(kv.Key).Append(" type=").Append(a.Type)
+                  .Append(" range=").Append(a.Range).Append(" action=").Append(a.ActionType)
+                  .Append(" self=").Append(a.CanTargetSelf).Append(" enemies=").Append(a.CanTargetEnemies)
+                  .Append(" comps=[");
+                foreach (var c in a.ComponentsArray ?? Array.Empty<BlueprintComponent>())
+                {
+                    if (c == null) { sb.Append("null,"); continue; }
+                    sb.Append(c.GetType().Name);
+                    // Dump the first-level action list of RunAction-style components.
+                    var actField = HarmonyLib.AccessTools.Field(c.GetType(), "Actions") ??
+                                   HarmonyLib.AccessTools.Field(c.GetType(), "m_Actions");
+                    var actions = actField?.GetValue(c);
+                    var listField = actions?.GetType() == null ? null : HarmonyLib.AccessTools.Field(actions.GetType(), "Actions") ??
+                                    HarmonyLib.AccessTools.Field(actions.GetType(), "m_Actions");
+                    var arr = listField?.GetValue(actions) as System.Collections.IEnumerable;
+                    if (arr != null)
+                    {
+                        sb.Append("(");
+                        foreach (var act in arr) sb.Append(act?.GetType().Name ?? "null").Append(",");
+                        sb.Append(")");
+                    }
+                    sb.Append(",");
+                }
+                sb.Append("]");
+                ModEntry.LogSpellDiagnostic(sb.ToString());
+            }
         }
 
         static BlueprintFeature BuildSpellsFeature(PsychicAssets f, BlueprintCharacterClass oracle,
@@ -470,7 +566,7 @@ namespace CallOfTheWild.Wrath.Prototype
         static BlueprintFeature BuildOracleRevelation(PsychicAssets f, RevelationBinding0046 bind,
             Rev spec, BlueprintFeature[] mysteryPrereqs, Dictionary<string, BlueprintUnitFact> leaf)
         {
-            var donor = leaf[SpeakerForThePast0046.IconDonorId];
+            var donor = SpeakerForThePast0046.IconDonorFor(spec, leaf);
             var components = new List<BlueprintComponent>();
 
             var prereqList = new PrerequisiteFeaturesFromList {
@@ -501,7 +597,7 @@ namespace CallOfTheWild.Wrath.Prototype
             feature.Ranks = 1;
             feature.IsClassFeature = true;
             feature.HideInCharacterSheetAndLevelUp = true;
-            RevelationBridge0046.Icon(feature, donor);
+            SpeakerForThePast0046.ApplyIcon(feature, spec, donor);
             return feature;
         }
 
@@ -546,6 +642,66 @@ namespace CallOfTheWild.Wrath.Prototype
                 var missingFeat = additions.Where(a => a != null && !featBefore.Any(r => r != null && r.Guid == a.AssetGuid)).ToArray();
                 if (missingFeat.Length > 0)
                     Set(selection, "m_Features", featBefore.Concat(missingFeat.Select(Ref<BlueprintFeatureReference>)).ToArray());
+            }
+        }
+
+        // TTT-Base builds its Extra Revelation feat by copying
+        // OracleRevelationSelection.m_Features/m_AllFeatures into a private
+        // selection at load time (FeatTools.CreateExtraSelectionFeat). Because
+        // that snapshot predates our Time revelations, we append the same facts
+        // here. Idempotent, tolerant of the mod being absent, and fully undone
+        // on failure. We update BOTH the guard list (m_Features) and the full
+        // list (m_AllFeatures) so the selection UI offers the revelations.
+        static void SyncExtraRevelation(BlueprintsCache cache, BlueprintFeature[] additions, BlueprintFeature spiritWalk,
+            List<Action> undo)
+        {
+            var selection = cache.Load(BlueprintGuid.Parse(ExtraRevelationSelectionId)) as BlueprintFeatureSelection;
+            if (selection == null) return;
+            var extra = additions.Concat(spiritWalk == null ? Array.Empty<BlueprintFeature>() : new[] { spiritWalk }).ToArray();
+            if (extra.Length == 0) return;
+
+            var allBefore = (BlueprintFeatureReference[])Get(selection, "m_AllFeatures") ?? Array.Empty<BlueprintFeatureReference>();
+            var featBefore = (BlueprintFeatureReference[])Get(selection, "m_Features") ?? Array.Empty<BlueprintFeatureReference>();
+            var missingAll = extra.Where(a => a != null && !allBefore.Any(r => r != null && r.Guid == a.AssetGuid)).ToArray();
+            var missingFeat = extra.Where(a => a != null && !featBefore.Any(r => r != null && r.Guid == a.AssetGuid)).ToArray();
+            if (missingAll.Length == 0 && missingFeat.Length == 0) return;
+
+            var snapAll = allBefore.ToArray();
+            var snapFeat = featBefore.ToArray();
+            undo.Add(() => { Set(selection, "m_AllFeatures", snapAll); Set(selection, "m_Features", snapFeat); });
+            if (missingAll.Length > 0)
+                Set(selection, "m_AllFeatures", allBefore.Concat(missingAll.Select(Ref<BlueprintFeatureReference>)).ToArray());
+            if (missingFeat.Length > 0)
+                Set(selection, "m_Features", featBefore.Concat(missingFeat.Select(Ref<BlueprintFeatureReference>)).ToArray());
+            ModEntry.LogSpellDiagnostic("0046 Extra Revelation: mirrored " + missingAll.Length + " all / " +
+                missingFeat.Length + " guard Time revelations into " + selection.name);
+        }
+
+        // TabletopTweaks-Base snapshots the native Oracle selections when it builds
+        // its alternate capstones, so our late-appended Time content is absent:
+        //   * OracleFinalRevelationSelection is filled from
+        //     OracleMysterySelection.AllFeatures -> GetComponent<AddFeatureOnClassLevel>(Level==20).Feature,
+        //     which predates the Time mystery, so the Time final revelation is missing;
+        //   * DiverseMysteriesRevelationSelection is a CreateCopy of
+        //     OracleRevelationSelection, so the Time revelations are missing too.
+        // Append them idempotently; both selections are optional (TTT may be absent
+        // or may load after us, in which case it picks the content up itself).
+        static void SyncTttCapstoneSelections(BlueprintsCache cache, BlueprintFeature finalRevelation,
+            BlueprintFeature[] revelations, List<Action> undo)
+        {
+            var finalSelection = cache.Load(BlueprintGuid.Parse(TttFinalRevelationSelectionId)) as BlueprintFeatureSelection;
+            if (finalSelection != null && finalRevelation != null)
+            {
+                AppendSelection(finalSelection, new[] { finalRevelation }, undo);
+                ModEntry.LogSpellDiagnostic("0046 TTT capstone: mirrored " + finalRevelation.name +
+                    " into " + finalSelection.name);
+            }
+            var diverseSelection = cache.Load(BlueprintGuid.Parse(TttDiverseMysteriesSelectionId)) as BlueprintFeatureSelection;
+            if (diverseSelection != null && revelations != null && revelations.Length > 0)
+            {
+                AppendSelection(diverseSelection, revelations, undo);
+                ModEntry.LogSpellDiagnostic("0046 TTT capstone: mirrored " + revelations.Length +
+                    " Time revelations into " + diverseSelection.name);
             }
         }
 

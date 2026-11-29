@@ -9,6 +9,7 @@ using Kingmaker.Blueprints.Classes;
 using Kingmaker.Blueprints.Classes.Spells;
 using Kingmaker.Blueprints.JsonSystem;
 using Kingmaker.ElementsSystem;
+using Kingmaker.Localization;
 using Kingmaker.UnitLogic.Abilities.Blueprints;
 using Kingmaker.UnitLogic.Abilities.Components;
 using Kingmaker.UnitLogic.Buffs.Blueprints;
@@ -85,6 +86,18 @@ namespace CallOfTheWild.Wrath.Prototype
             .Where(e=>e.SpellLevel>=1&&e.SpellLevel<=9).SelectMany(e=>e.Spells.Select(s=>Tuple.Create(e.SpellLevel,s)))
             .Where(p=>p.Item2!=null&&p.Item2.Type==AbilityType.Spell).GroupBy(p=>p.Item1+":"+p.Item2.AssetGuid).Select(g=>g.First())
             .OrderBy(p=>p.Item1).ThenBy(p=>p.Item2.AssetGuid.ToString(),StringComparer.Ordinal);
+        // Reuse a donor fact's native localized text WITHOUT sharing the live
+        // LocalizedString instance. Sharing that instance across the hundreds of
+        // recall options makes the ability-variants menu re-enter localization
+        // resolution when it expands and hangs the main thread. Copying only the
+        // key keeps an independent instance per option while still following the
+        // donor's localization (and language changes). Null falls back to the
+        // authored "Recall: ..." text that f.Buff/f.Ability already installed.
+        static LocalizedString Borrow(object fact, string field)
+        {
+            var ls = Get(fact, field) as LocalizedString;
+            return ls == null || string.IsNullOrEmpty(ls.Key) ? null : new LocalizedString { Key = ls.Key };
+        }
         static Dictionary<int,List<BlueprintAbility>> BuildSpells(PsychicAssets f,State state,Tuple<int,BlueprintAbility>[] spells)
         {
             var variants=Enumerable.Range(1,9).ToDictionary(i=>i,i=>new List<BlueprintAbility>());
@@ -96,14 +109,26 @@ namespace CallOfTheWild.Wrath.Prototype
                 var source=f.Buff(token+"Known","Recalled: "+spell.Name,RecallText,known,
                     new AmnesiaSource01464{Resource=Ref<BlueprintAbilityResourceReference>(state.Resources[circle-1])});
                 SetEnum(source,"m_Flags","RemoveOnRest, StayOnDeath");SpellBatch01447.Icon(source,spell);
+                // Same as the option ability below: reuse the donor spell's native
+                // localized name/description (and icon above) via an independent
+                // LocalizedString that copies only the key, so this temporary buff
+                // needs no authored key and shares no live string instance.
+                var sourceName = Borrow(spell, "m_DisplayName");
+                if (sourceName != null) Set(source, "m_DisplayName", sourceName);
+                var sourceDesc = Borrow(spell, "m_Description");
+                if (sourceDesc != null) Set(source, "m_Description", sourceDesc);
                 var gate=new AmnesiaRecallGate01464{Circle=circle,Spell=Ref<BlueprintAbilityReference>(spell),Cooldown=Ref<BlueprintBuffReference>(state.Cooldown)};
                 var action=new RecallAmnesiaSpell01464{Circle=circle,Spell=Ref<BlueprintAbilityReference>(spell),Known=Ref<BlueprintBuffReference>(source),Resource=Ref<BlueprintAbilityResourceReference>(state.Resources[circle-1]),Cooldown=Ref<BlueprintBuffReference>(state.Cooldown),Forbidden=Ref<BlueprintBuffReference>(state.Forbidden)};
                 var ability=f.Ability(token,"Recall: "+spell.Name,spell.Description+"\n\n"+RecallText,AbilityType.Extraordinary,UnitCommand.CommandType.Swift,AbilityRange.Personal,
                     gate,ArchetypeBatch01445.Cost(state.Resources[circle-1]),Run(action));
-                // The parent explains Recollection; each option uses the donor's
-                // native localized fields, including later language changes.
-                Set(ability,"m_DisplayName",Get(spell,"m_DisplayName"));
-                Set(ability,"m_Description",Get(spell,"m_Description"));
+                // The parent explains Recollection; each option copies the donor's
+                // native localization keys into independent instances, so the text
+                // follows later language changes without aliasing the donor's live
+                // LocalizedString (which hangs the variants menu on expansion).
+                var abilityName = Borrow(spell, "m_DisplayName");
+                if (abilityName != null) Set(ability, "m_DisplayName", abilityName);
+                var abilityDesc = Borrow(spell, "m_Description");
+                if (abilityDesc != null) Set(ability, "m_Description", abilityDesc);
                 SpellBatch01447.Icon(ability,spell);Set(ability,"m_Parent",Ref<BlueprintAbilityReference>(state.Menus[circle-1]));variants[circle].Add(ability);
             }
             return variants;

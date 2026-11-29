@@ -500,11 +500,16 @@ namespace CallOfTheWild.Wrath.Prototype
 
             // --- Smite Impudence --------------------------------------------
             // Wrath's smite buff sits on the smitten creature and lends its
-            // bonuses only to the unit that applied it (CheckCaster), so the
-            // donor needs no trimming: attack, damage and DR bypass are exactly
-            // what tabletop smite impudence grants.
+            // bonuses only to the unit that applied it (CheckCaster). Attack,
+            // damage and DR bypass are exactly what tabletop smite impudence
+            // grants; the donor's AC half is stripped below because this
+            // archetype grants temporary hit points instead.
             var impudenceBuff = f.Clone(smiteBuff, SmiteBuffToken, "Smite Impudence", SmiteText);
             Set(impudenceBuff, "m_Icon", smiteBuff.Icon);
+            // MCE's antipaladin smite donor also grants a deflection bonus to AC
+            // against the smitten target. Smite Impudence replaces that with
+            // temporary hit points (hpBuff below), so drop the donor's AC half.
+            StripTargetAc(impudenceBuff);
             // MCE's buff carries the attack bonus under an out-of-enum descriptor
             // value, which the engine treats as a non-stacking modifier: two
             // copies then keep only the higher one instead of adding up. The
@@ -714,6 +719,11 @@ namespace CallOfTheWild.Wrath.Prototype
             // asset id: whatever that buff spawns, this one spawns too.
             var smiteFx = impudenceBuff.FxOnStart;
             Set(gloryBuff, "FxOnStart", smiteFx == null ? new PrefabLink() : new PrefabLink { AssetId = smiteFx.AssetId });
+            // The native Aura of Justice donor also lends part of its AC bonus to
+            // the friends of its applier. Smite Impudence grants temporary hit
+            // points in place of any smite AC, so strip it from the shared smite
+            // too. impudenceBuff2 below clones this cleaned buff.
+            StripTargetAc(gloryBuff);
             // Personal Champion doubles the shared smite as well: the second
             // copy stacks because the native buff's attack bonus is untyped.
             var gloryBuff2 = f.Clone(gloryBuff, GloryBuff2Token,
@@ -1197,10 +1207,10 @@ namespace CallOfTheWild.Wrath.Prototype
         }
 
         // The Aura of Justice buff reaches friends of its applier only, so the
-        // caster of the aura is the one unit it skips. Every offensive and
-        // defensive half of the shared smite has to include him as well; the AC
-        // component protects the defender from the marked creature, which is what
-        // an ally wants and what the insinuator wants too.
+        // caster of the aura is the one unit it skips. Every offensive half of
+        // the shared smite has to include him as well. The donor's defensive AC
+        // half is removed by StripTargetAc: Smite Impudence grants temporary hit
+        // points in place of any smite AC bonus, so there is no AC to share.
         private static void ShareWithCaster(BlueprintBuff buff)
         {
             foreach (var component in buff.ComponentsArray ?? Array.Empty<BlueprintComponent>())
@@ -1216,11 +1226,19 @@ namespace CallOfTheWild.Wrath.Prototype
                     case Kingmaker.Designers.Mechanics.Buffs.IgnoreTargetDR ignore:
                         ignore.CheckCaster = true;
                         break;
-                    case Kingmaker.Designers.Mechanics.Buffs.ACBonusAgainstTarget armor:
-                        armor.CheckCaster = true;
-                        break;
                 }
             }
+        }
+
+        // Both smite donors (MCE's antipaladin smite and Owlcat's Aura of Justice)
+        // carry an ACBonusAgainstTarget component. Smite Impudence replaces that
+        // defensive half with temporary hit points equal to the antipaladin level
+        // (hpBuff), so remove the AC component from every smite buff clone.
+        private static void StripTargetAc(BlueprintBuff buff)
+        {
+            buff.ComponentsArray = (buff.ComponentsArray ?? Array.Empty<BlueprintComponent>())
+                .Where(c => !(c is Kingmaker.Designers.Mechanics.Buffs.ACBonusAgainstTarget))
+                .ToArray();
         }
 
         private static ContextActionApplyBuff ApplyPermanent(BlueprintBuff buff, bool toCaster)
