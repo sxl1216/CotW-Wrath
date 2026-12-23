@@ -212,7 +212,7 @@ namespace CallOfTheWild.Wrath.Prototype
             Set(BookSelection, "m_AllFeatures", Array.Empty<BlueprintFeatureReference>());
             Set(BookSelection, "m_Features", Array.Empty<BlueprintFeatureReference>());
             Set(BookSelection, "m_DisplayName", Text(T("BookSelection"), "name", "选择奥术施法职业"));
-            Set(BookSelection, "m_Description", Text(T("BookSelection"), "description", "选择进阶本职业前已有的奥术施法职业。超凡之弦施放自身法术与该职业法术时，两者的施法者等级叠加计算。"));
+            Set(BookSelection, "m_Description", Text(T("BookSelection"), "description", "选择进阶本职业前已有的奥术施法职业。超凡之弦施放自身法术与该职业法术时，两者的{g|Encyclopedia:Caster_Level}施法者等级{/g}叠加计算。"));
 
             var features = SublimeChordPerformances.Build(f, cache, Class, Book);
             var level1 = new BlueprintFeatureBase[] { casting, BookSelection, features.Knowledge, features.Performance };
@@ -295,7 +295,7 @@ namespace CallOfTheWild.Wrath.Prototype
             var feature = f.Add(new BlueprintFeature { Ranks = 1, IsClassFeature = true,
                 ComponentsArray = new BlueprintComponent[] { link, prereq } },
                 token, "奥术施法职业：" + (ownerClass?.Name ?? book.name),
-                "把超凡之弦等级叠加到该职业的施法者等级，并让该职业法术与超凡之弦法术共享叠加后的施法者等级；不增加该职业的法术位或可知法术。");
+                "把超凡之弦等级叠加到该职业的{g|Encyclopedia:Caster_Level}施法者等级{/g}，并让该职业法术与超凡之弦法术共享叠加后的{g|Encyclopedia:Caster_Level}施法者等级{/g}；不增加该职业的法术位或可知法术。");
             // Every picker entry shares the "Book/<guid>" token shape, so the
             // acronym fallback cannot tell them apart. The class icon is both
             // distinct and meaningful here, and it is the native resource.

@@ -70,6 +70,10 @@ namespace CallOfTheWild.Wrath.Prototype
             if(f.Assets.Values.Select(a=>a.AssetGuid).Distinct().Count()!=f.Assets.Count) throw new InvalidOperationException("Duplicate Psychic extension identity.");
             var existing=f.Assets.Values.Select(a=>cache.Load(a.AssetGuid)).ToArray();
             var nativeFogAreas=PsychicWeatherSpells.NativeFogAreaIds.Select(id=>f.Native<Kingmaker.UnitLogic.Abilities.Blueprints.BlueprintAbilityAreaEffect>(id)).ToArray();
+            var nativeAcidFogAbilities=PsychicWeatherSpells.NativeAcidFogAbilityIds.Select(id=>f.Native<BlueprintAbility>(id)).ToArray();
+            var nativeAcidFogBuffs=PsychicWeatherSpells.NativeAcidFogBuffIds.Select(id=>f.Native<Kingmaker.UnitLogic.Buffs.Blueprints.BlueprintBuff>(id)).ToArray();
+            var acidFogDesc=Text("AcidFog","description",PsychicWeatherSpells.AcidFogDescription);
+            var acidFogBuffDesc=Text("AcidFogBuff","description",PsychicWeatherSpells.AcidFogBuffDescription);
             // A reloaded cache keeps the previously published instance, so patches must
             // reference that canonical object rather than this build's staged copy.
             T Canonical<T>(T staged) where T : BlueprintScriptableObject => cache.Load(staged.AssetGuid) as T ?? staged;
@@ -77,9 +81,21 @@ namespace CallOfTheWild.Wrath.Prototype
             var shadowArea=Canonical(f.Find<Kingmaker.UnitLogic.Abilities.Blueprints.BlueprintAbilityAreaEffect>("ShadowyMistFogArea"));
             var shadowBuff=f.Native<Kingmaker.UnitLogic.Buffs.Blueprints.BlueprintBuff>(PsychicWeatherSpells.ShadowyMistBuffId);
             var oldNativeFogComponents=nativeFogAreas.Select(area=>area.ComponentsArray).ToArray();
+            var oldAcidFogAbilityDescriptions=nativeAcidFogAbilities.Select(ability=>Get(ability,"m_Description")).ToArray();
+            var oldAcidFogBuffComponents=nativeAcidFogBuffs.Select(buff=>buff.ComponentsArray).ToArray();
+            var oldAcidFogBuffDescriptions=nativeAcidFogBuffs.Select(buff=>Get(buff,"m_Description")).ToArray();
             var oldShadowComponents=shadowBuff.ComponentsArray;
+            Func<BlueprintComponent,bool> isLegacyAcidFogComponent=c=>
+                (c is Kingmaker.Designers.Mechanics.Facts.ACBonusAgainstAttacks ac && ac.AgainstRangedOnly && ac.NotTouch && ac.ArmorClassBonus==8) ||
+                (c is Kingmaker.Designers.Mechanics.Facts.WeaponParametersAttackBonus atk && !atk.Ranged && atk.AttackBonus==-2) ||
+                (c is Kingmaker.Designers.Mechanics.Facts.WeaponParametersDamageBonus dmg && !dmg.Ranged && dmg.DamageBonus==-2);
             // GetComponents can return null on freshly loaded native areas; ComponentsArray is always materialized here.
             Func<bool> nativeFogInstalled=()=>nativeFogAreas.All(area=>area.ComponentsArray.OfType<Kingmaker.UnitLogic.Abilities.Components.AreaEffects.AbilityAreaEffectBuff>().Count(c=>c.Buff==nativeFog)==1) &&
+                nativeAcidFogAbilities.All(ability=>(Get(ability,"m_Description") as Kingmaker.Localization.LocalizedString)?.Key==acidFogDesc.Key) &&
+                nativeAcidFogBuffs.All(buff=>!buff.ComponentsArray.Any(isLegacyAcidFogComponent) &&
+                    (Get(buff,"m_Description") as Kingmaker.Localization.LocalizedString)?.Key==acidFogBuffDesc.Key &&
+                    buff.ComponentsArray.OfType<PsychicSolidFogPenalty>().Count()==1 &&
+                    buff.ComponentsArray.OfType<PsychicWeatherMiss>().Count(c=>c.Incoming && c.Outgoing)==1) &&
                 shadowBuff.ComponentsArray.OfType<Kingmaker.UnitLogic.Buffs.Components.AddAreaEffect>().Count(c=>c.AreaEffect==shadowArea)==1;
             // Reinstalling is idempotent: our previous owners are dropped from the snapshot first, so a
             // reloaded cache keeps exactly one source-owned patch per native area.
@@ -88,12 +104,27 @@ namespace CallOfTheWild.Wrath.Prototype
                     var owner=PsychicWeatherSpells.Owned(nativeFog);owner.name="CotWNativeFogAreaOwner_"+nativeFogAreas[i].AssetGuid;
                     nativeFogAreas[i].ComponentsArray=oldNativeFogComponents[i].Where(c=>c.name!=owner.name).Concat(new BlueprintComponent[]{owner}).ToArray();
                 }
+                for(int i=0;i<nativeAcidFogAbilities.Length;i++)Set(nativeAcidFogAbilities[i],"m_Description",acidFogDesc);
+                for(int i=0;i<nativeAcidFogBuffs.Length;i++){
+                    var buff=nativeAcidFogBuffs[i];
+                    var penaltyName="CotWAcidFogMeleePenalty_"+buff.AssetGuid;
+                    var missName="CotWAcidFogRangedBlock_"+buff.AssetGuid;
+                    buff.ComponentsArray=oldAcidFogBuffComponents[i]
+                        .Where(c=>c.name!=penaltyName && c.name!=missName && !isLegacyAcidFogComponent(c))
+                        .Concat(new BlueprintComponent[]{
+                            new PsychicSolidFogPenalty {name=penaltyName},
+                            new PsychicWeatherMiss {name=missName,Incoming=true,Outgoing=true}
+                        }).ToArray();
+                    Set(buff,"m_Description",acidFogBuffDesc);
+                }
                 var emitter=new Kingmaker.UnitLogic.Buffs.Components.AddAreaEffect {name="CotWShadowyMistFogEmitter"};Set(emitter,"m_AreaEffect",Ref<BlueprintAbilityAreaEffectReference>(shadowArea));
                 shadowBuff.ComponentsArray=oldShadowComponents.Where(c=>c.name!="CotWShadowyMistFogEmitter").Concat(new BlueprintComponent[]{emitter}).ToArray();
                 if(!nativeFogInstalled())throw new InvalidOperationException("Native Fog Cloud concealment patches failed.");
             };
             Action restoreNativeFog=()=>{
                 for(int i=0;i<nativeFogAreas.Length;i++)nativeFogAreas[i].ComponentsArray=oldNativeFogComponents[i];
+                for(int i=0;i<nativeAcidFogAbilities.Length;i++)Set(nativeAcidFogAbilities[i],"m_Description",oldAcidFogAbilityDescriptions[i]);
+                for(int i=0;i<nativeAcidFogBuffs.Length;i++){nativeAcidFogBuffs[i].ComponentsArray=oldAcidFogBuffComponents[i];Set(nativeAcidFogBuffs[i],"m_Description",oldAcidFogBuffDescriptions[i]);}
                 shadowBuff.ComponentsArray=oldShadowComponents;
             };
             int index=0;

@@ -72,7 +72,7 @@ namespace CallOfTheWild.Wrath.Prototype
 
         private const string QuiescentDescription =
             "从2级开始，织奥之梭可将符合奥法之锦条件的奥术法术（环级不超过织奥之梭等级）提前储存进奥法之锦中，2级起每升1级额外解锁1个奥法之图槽位（最多4个）。\n" +
-            "点击槽位的「储存下一个法术」后正常施法即可消耗法术位并将法术存入；以一个移动动作可释放单个槽位或「释放全部储存法术」，瞬间通过奥法之锦施放给范围内的盟友。";
+            "点击槽位的「储存下一个法术」后正常施法即可消耗法术位并将法术存入；以一个{g|Encyclopedia:Move_Action}移动动作{/g}可释放单个槽位或「释放全部储存法术」，瞬间通过奥法之锦施放给范围内的盟友。";
 
         private const string EnlargedTapestryDescription =
             "5级起，通过奥法之锦（含奥法之图释放）施展法术时，施法距离提升一档：接触变为近程（30尺），近程变为中程（40尺），中程变为远程（50尺）；远程与固定距离法术不受影响。";
@@ -302,7 +302,7 @@ namespace CallOfTheWild.Wrath.Prototype
             selection.Groups = new[] { FeatureGroup.ReplaceSpellbook };
             Set(selection, "m_DisplayName", Text(T("SpellbookSelection"), "name", "选择奥术施法职业"));
             Set(selection, "m_Description", Text(T("SpellbookSelection"), "description",
-                "选择进阶本职业前已有的奥术施法职业。除1级外，每级织奥之梭都会使该职业的施法者等级、每日法术位与可知法术如同提升1级该职业一般增长。"));
+                "选择进阶本职业前已有的奥术施法职业。除1级外，每级织奥之梭都会使该职业的{g|Encyclopedia:Caster_Level}施法者等级{/g}、每日法术位与可知法术如同提升1级该职业一般增长。"));
             var templateRefs = new[] { Ref<BlueprintFeatureReference>(wizardTemplate) };
             Set(selection, "m_AllFeatures", templateRefs);
             Set(selection, "m_Features", templateRefs);

@@ -21,6 +21,9 @@ namespace CallOfTheWild.Wrath.Prototype
             .Where(f => f.FieldType == typeof(string) && !f.IsInitOnly)
             .ToArray();
 
+        private static readonly FieldInfo DurationField = typeof(Kingmaker.UI.MVVM._VM.Tooltip.Templates.TooltipTemplateAbility)
+            .GetField("m_Duration", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+
         private static void Postfix(object __instance)
         {
             if (__instance == null) return;
@@ -28,6 +31,13 @@ namespace CallOfTheWild.Wrath.Prototype
             {
                 if ((string)field.GetValue(__instance) == "<null>")
                     field.SetValue(__instance, string.Empty);
+            }
+
+            if (DurationField != null)
+            {
+                var duration = ((string)DurationField.GetValue(__instance))?.Trim();
+                if (string.Equals(duration, "Instantaneous", StringComparison.OrdinalIgnoreCase) || duration == "立即")
+                    DurationField.SetValue(__instance, string.Empty);
             }
         }
     }

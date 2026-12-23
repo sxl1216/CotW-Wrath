@@ -1,5 +1,33 @@
 # 当前交接：从简继续
 
+## 当前主要目标（2026-12-03 交接）
+
+- **当前主要开发目标**：**移植寻他者（Pathfinder）的「域能 / 魔域体系（Spheres of Power）」**，当前正处于 **完善原生 UI** 阶段（本轮源码未打包、未 commit、未 push）。
+- **已实现模块（功能已可运行，Release 编译 0 警告 0 错误）**：
+  - `src/SpheresCore.cs`：魔力池（Spell Pool）、魔道源流（Casting Tradition，含优势与通用缺陷）、通用工作台配方与注册表（`SphereAbilityRecipe`、`ISphereWorkbenchProvider`、`SphereTalentRegistry`、`SphereWorkbenchRegistry`）、`SpheresSpellbook`（0~10 环自定义法术位登录、移除与编辑，已修复 `GetAvailableForCastSpellCount`/`GetSpellsPerDay` 导致 1~10 环无法施放的问题）、以及 `MagicTalentSelection` / `ExtraMagicTalentSelection`（升级与专长界面选魔域天赋）。
+  - `src/SphereDestruction.cs`：破坏魔域（Destruction）基础能力、10 项破坏天赋与 `DestructionWorkbenchProvider`。
+  - `src/Incanter.cs`：咒术使（Incanter）基础职业、5 个专精及升级表（1 级额外 2 项 + 每级 1 项 + 奇数级额外 1 项魔域天赋）。
+  - `src/SpheresUI.cs`：仿 `VisualAdjustments2` 嵌入 `ServiceWindowsPCView` 顶部服务栏的「魔域 (P)」原生标签页（快捷键 `P`，`SpellbookPCView` 保留快捷入口），含「总览与准备 / 魔道源流 / 能力工作台」三子页及仿原版超魔风格的「能力自定义弹窗」（支持拖拽/点击天赋入槽、额外 SP 强化开关、名称与 0~10 环位设置、图标边框样式选择）。
+  - 同期新增职业（未提交）：`src/Chameleon.cs`（模仿士 10 级进阶职业，已修复 `MergeSpellLists` 强转异常）、`src/WarHulk.cs`（战争巨人 10 级进阶职业）。
+
+### 当前 UI 状况与待解决的问题（交给后续接手者）
+
+1. **现状（已解决的问题）**：
+   - 功能链路已跑通：点击能力「自定义 / 编辑」可正常弹出模态窗体，拖拽/点击天赋、额外 SP 开关、边框选择及登录法术书均可用；
+   - 已修复早期版本的透明透底、小按钮克隆 `SmartItemButton` 发黑、以及 `FeatureSelectorView` 剥离 `VirtualListVertical` 后的布局塌陷挤压问题。
+2. **遗留问题 1：文字发糊**：
+   - 实机反馈部分文字（尤其是卡片正文、按钮与弹窗文字）渲染明显发糊。
+   - **根因定位**：`SpheresTemplateResolver` 从顶栏菜单按钮（`ServiceWindowMenuPCView/Top/Spellbook`）抓取了 `font` 与 `fontSharedMaterial`；顶栏按钮材质带有特定的 SDF 描边/缩放参数，配合 `enableAutoSizing` 与非整数尺寸容器后会导致正文文字模糊。
+   - **建议修法**：改为从游戏正文/卡片预制体（如 `CharGenFeatureSelectorItemPCView` 内的 `m_FeatureNameText` / `Description` 或 `Spellbook` 正文）提取干净的 `TMP_FontAsset` 与默认材质，关闭不必要的 `enableAutoSizing`，保证字号与 Canvas 缩放对齐。
+3. **遗留问题 2：视觉样式仍不够贴合原版游戏**：
+   - 当前为解决透底与黑按钮，在 `BuildModalShell`、`CreateNativeCardItem` 和 `CreateNativeButton` 中回退到了纯色 `Image + Outline` 拼接方案，虽可读但质感偏简陋，缺少原版羊皮纸纹理、木纹/青铜雕花边框、原版按钮立体底图与分割线。
+   - **参考对比**：`D:\clew\work\VisualAdjustments2-master\VisualAdjustments2\UI\UIPatches.cs` 之所以能高度贴合原版，是因为它完整保留了 `FeatureSelectorView` 的 `VirtualListVertical` + MVVM 绑定，并直接克隆带完整背景贴图的窗体容器（如 `CharacterVisualSettingsView/WindowContainer`）。
+   - **建议修法**：接手后可从原生 `SpellbookPCView`（含 `SpellbookMetamagicMixerPCView`）、`CharacterInfoPCView` 或 `ChargenPCView` 中提取真实带背景贴图与切片边框的容器预制体，替换手写纯色 `Image + Outline`。
+
+---
+
+## 此前交接与基线记录
+
 - **2026-11-19 版本号 0.14.105**（未打包、未 commit、未 push）：本轮全是缺陷修复与呈现补齐，无新迁移项——Time 最终启示改为只在替代巅峰里可选、Time Flicker/Time Sight 开关化并按游戏内每分钟扣 1 点、Rewind Time 收成单能力、神圣超魔改自由动作、永恒之歌补时间停止特效、创生圣言改用 Dictum 图标、Occultist/Spiritualist 呈现层 T1–T3 接线。细节见 CURRENT_RELEASE.md 顶部条目。
 
 - **COTW-0070 Cryptid Scholar** — [0.14.73 Cryptid Scholar TEST](https://github.com/shenzhoudadi/CotW-Wrath/releases/tag/v0.14.73-Cryptid-Scholar-TEST)已交付，4/4附件下载一致。D3复查通过，244条本项定向及D3复跑5/5。真实HA、实机、存读档和重训未测。[交接](../work-packages/COTW-0070/README.md) · [验证](../work-packages/COTW-0070/RELEASE-VERIFY.md)。

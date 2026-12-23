@@ -219,6 +219,16 @@ namespace CallOfTheWild.Wrath.Prototype
             RegisterModule(AbjurantChampion.ModuleName, () => AbjurantChampion.Register(cache), report);
             RegisterModule(LyricSongFeats.ModuleName, () => LyricSongFeats.Register(cache), report);
             RegisterModule(FlumefireRage.ModuleName, () => FlumefireRage.Register(cache), report);
+            RegisterModule(SpheresCore.ModuleName, () => SpheresCore.Register(cache), report);
+            RegisterModule(SphereConcentration.ModuleName, () => SphereConcentration.Register(cache), report);
+            RegisterModule(SphereDestruction.ModuleName, () => SphereDestruction.Register(cache), report);
+            RegisterModule(SphereEnhancement.ModuleName, () => SphereEnhancement.Register(cache), report);
+            RegisterModule(Incanter.ModuleName, () => Incanter.Register(cache), report);
+            RegisterModule(Chameleon.ModuleName, () => Chameleon.Register(cache), report);
+            RegisterModule(WarHulk.ModuleName, () => WarHulk.Register(cache), report);
+            RegisterModule(Twinweave.ModuleName, () => Twinweave.Register(cache), report);
+            RegisterModule(HalruaanElder.ModuleName, () => HalruaanElder.Register(cache), report);
+            RegisterModule(RedWizard.ModuleName, () => RedWizard.Register(cache), report);
             // Universal spellbook recognition for the native prestige pickers.
             // Runs after Sublime Chord so its own book exists and is excluded as
             // a prestige book. The ModMenu toggle gates the whole pass.
@@ -332,15 +342,6 @@ namespace CallOfTheWild.Wrath.Prototype
             SpeakerForThePast0046.Reconcile(cache);
             RegisterAvailableModule(TimeMystery0046.ModuleName, () => TimeMystery0046.Register(cache), report);
             RegisterAvailableModule(Spiritualist0085.ModuleName, () => Spiritualist0085.Register(cache), report);
-            // Occultist's donors (spell-tier abilities and native tables) can be
-            // absent from the cache during the early BlueprintsCache.Init pass.
-            // Retry it on the same late providers pass as the other class modules;
-            // RegisterShared is idempotent (it verifies and refreshes an already
-            // published class instead of duplicating it).
-            RegisterAvailableModule(Occultist0099Startup.ModuleName, () => {
-                Occultist0099Startup.Register(cache);
-                return true;
-            }, report);
             RegisterModule("Esoteric Knight psychic compatibility", () => EsotericKnightPsychicCompat.Reconcile(cache), report);
         }
 

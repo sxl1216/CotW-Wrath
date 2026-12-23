@@ -134,8 +134,8 @@ namespace MediumClass.Medium.NewComponents.AbilitySpecific
 
         internal static int MediumLevel(UnitDescriptor unit)
         {
-            if (unit?.Progression == null) return 0;
-            var medium = BlueprintCore.Utils.BlueprintTool.Get<BlueprintCharacterClass>(Guids.Medium);
+            if (unit?.Progression == null || !Main.Enabled) return 0;
+            var medium = ResourcesLibrary.TryGetBlueprint<BlueprintCharacterClass>(BlueprintGuid.Parse(Guids.Medium));
             return medium != null ? unit.Progression.GetClassLevel(medium) : 0;
         }
 

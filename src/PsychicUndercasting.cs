@@ -20,7 +20,7 @@ namespace CallOfTheWild.Wrath.Prototype
         // it to permanent. No parallel list of permanent learned spells is serialized.
         [ThreadStatic] private static HashSet<Spellbook> reconciling;
         internal static bool IsUndercastBook(BlueprintSpellbook book)
-            => PsychicCasting.IsPsychic(book) && !Occultist0099NativeScope.IsPrivateBook(book);
+            => PsychicCasting.IsPsychic(book);
         internal static bool Owned(BlueprintAbility ability) => ability != null &&
             ability.name != null && ability.name.StartsWith("CotWWrathPsychic", StringComparison.Ordinal) &&
             ability.GetComponent<PsychicUndercastFamily>() != null;

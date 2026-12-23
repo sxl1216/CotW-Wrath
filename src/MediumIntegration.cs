@@ -47,7 +47,11 @@ namespace CallOfTheWild.Wrath.Prototype
             if (!prepared || preparationError != null)
                 throw new InvalidOperationException("Bundled Medium could not start. It needs the existing UMM framework, ModMenu and Tabletop Tweaks Core dependencies; inspect the inner exception.", preparationError);
             if (!PsychicCasting.RuntimePatchesAvailable || cache.Load(BlueprintGuid.Parse(PsychicClass.LogicalId)) == null)
+            {
+                if (!PsychicCasting.RuntimePatchesAvailable)
+                    entry?.GetMethod("UnpatchIntegrated")?.Invoke(null, null);
                 throw new InvalidOperationException("Medium requires successful shared Psychic casting registration.");
+            }
             entry.GetMethod("ConfigureIntegrated").Invoke(null, null);
             BindSharedCasting(cache);
             configured = true;

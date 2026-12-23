@@ -108,7 +108,6 @@ namespace CallOfTheWild.Wrath.Prototype
                     BlueprintRegistration.RegisterInitial(cache, state, ReportModule);
                     state.Run(MediumIntegration.ModuleName, () => MediumIntegration.Register(cache), ReportModule);
                     state.Run(WayOfTheShieldIntegration.ModuleName, () => WayOfTheShieldIntegration.Register(cache), ReportModule);
-                    state.Run(Occultist0099Startup.ModuleName, () => Occultist0099Startup.Register(cache), ReportModule);
                     state.InitialDispatchCompleted = true;
                 } else if (state.PendingCount != 0) BlueprintRegistration.RetryInitial(state, ReportModule);
                 registrationCompleted = true;
@@ -117,6 +116,8 @@ namespace CallOfTheWild.Wrath.Prototype
                 // transaction, and must never abort registration.
                 try { AreaPreview0293.Install(message => modification.Logger.Log(message)); }
                 catch (Exception exception) { modification.Logger.Error("Wall AoE preview install failed: " + exception); }
+                try { SpheresUI.Install(message => modification.Logger.Log(message)); }
+                catch (Exception exception) { modification.Logger.Error("Spheres UI install failed: " + exception); }
                 BlueprintRegistration.PublishedGraphChecksRelaxed = true;
                 WriteDiagnostics(state.PendingCount == 0 ? "Initial registration complete." : "Initial registration completed with pending modules; later ready/settings callbacks can retry them.");
                 GameLocalizationDumper.TryDump(modification);

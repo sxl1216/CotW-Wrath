@@ -39,8 +39,15 @@ namespace CallOfTheWild.Wrath.Prototype
             var versatileResource=Resource(f,T("VersatileResource"),wizard,false);var auraResource=Resource(f,T("AuraResource"),wizard,true);
             var baseFeature=f.Clone(original,T("VersatileFeature"),"Focused School — Admixture","Evokers revel in the raw power of magic, and can use it to create and destroy with shocking ease.\nIntense Spells: Whenever you cast an evocation spell that deals hit point damage, add 1/2 your wizard level to the damage (minimum +1). This bonus only applies once to a spell, not once per missile or ray, and cannot be split between multiple missiles or rays. This damage is of the same type as the spell. At 20th level, whenever you cast an evocation spell, you can roll twice to penetrate a creature's spell resistance and take the better result.\nVersatile Evocation: "+ArcaneText01446.Versatile+"\nElemental Manipulation: "+ArcaneText01446.Manipulation);
             // Retain the real native school spell slots and Intense Spells, but
-            // replace Force Missile. Never copy by component index.
-            baseFeature.ComponentsArray=baseFeature.ComponentsArray.Where(c=>!(c is AddFacts)).Concat(new BlueprintComponent[]{Grant(versatileResource)}).ToArray();
+            // replace Force Missile and surface Intense Spells as its own UI
+            // entry so it appears in the school feature list without stacking.
+            var intenseComponent=baseFeature.ComponentsArray.OfType<IntenseSpells>().Single();
+            const string intenseText="Whenever you cast an evocation spell that deals hit point damage, add 1/2 your wizard level to the damage (minimum +1). This bonus only applies once to a spell, not once per missile or ray, and cannot be split between multiple missiles or rays. This damage is of the same type as the spell.";
+            var intenseFeature=f.Feature(T("IntenseSpellsFeature"),"Intense Spells",intenseText,intenseComponent);
+            intenseFeature.IsClassFeature=true;
+            intenseComponent.OwnerBlueprint=intenseFeature;
+            ArcaneBatch01446.Icon(intenseFeature,original);
+            baseFeature.ComponentsArray=baseFeature.ComponentsArray.Where(c=>!(c is AddFacts)&&!(c is IntenseSpells)).Concat(new BlueprintComponent[]{Grant(versatileResource)}).ToArray();
             var auraFeature=f.Feature(T("AuraFeature"),"Elemental Manipulation",ArcaneText01446.Manipulation,Grant(auraResource));
             for(int i=0;i<4;i++) {
                 var icon=f.Native<BlueprintUnitFact>(Icons[i]);
@@ -56,7 +63,7 @@ namespace CallOfTheWild.Wrath.Prototype
             }
             ArcaneBatch01446.Icon(baseFeature,f.Native<BlueprintUnitFact>(Icons[2]));ArcaneBatch01446.Icon(auraFeature,f.Native<BlueprintUnitFact>("cdb106d53c65bbc4086183d54c3b97c7"));
             var root=f.Clone(source,RootToken,"Focused School — Admixture","");Set(root,"m_Description",Get(baseFeature,"m_Description"));
-            root.LevelEntries=source.LevelEntries.Select(e=>Entry(e.Level,e.Level==1?e.Features.Select(bp=>bp==original?baseFeature:bp).ToArray():e.Level==8?new BlueprintFeatureBase[]{auraFeature}:e.Features.ToArray())).ToArray();
+            root.LevelEntries=source.LevelEntries.Select(e=>Entry(e.Level,e.Level==1?e.Features.SelectMany(bp=>bp==original?new BlueprintFeatureBase[]{baseFeature,intenseFeature}:new[]{bp}).ToArray():e.Level==8?new BlueprintFeatureBase[]{auraFeature}:e.Features.ToArray())).ToArray();
             root.UIGroups=(source.UIGroups??Array.Empty<UIGroup>()).Select(g=>{if(g==null)return null;var copy=new UIGroup();Set(copy,"m_Features",g.Features.Select(x=>Ref<BlueprintFeatureBaseReference>(x)).ToList());return copy;}).ToArray();
             foreach(string field in new[]{"m_UIDeterminatorsGroup","m_Classes","m_Archetypes"})Set(root,field,CopyData(Get(source,field)));
             var no=new PrerequisiteNoFeature{name="$Admixture01446Opposition",OwnerBlueprint=opposition};Set(no,"m_Feature",Ref<BlueprintFeatureReference>(root));

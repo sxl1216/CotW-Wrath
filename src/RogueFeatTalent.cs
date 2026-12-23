@@ -36,25 +36,37 @@ namespace CallOfTheWild.Wrath.Prototype
             Migration01426.Commit(f, pools, talent);
         }
         static void SetChoices(BlueprintsCache cache, BlueprintFeatureSelection source, BlueprintFeatureSelection target) {
-            var refs = ((BlueprintFeatureReference[])Get(source, "m_AllFeatures") ?? Array.Empty<BlueprintFeatureReference>())
-                .Where(r => r != null && r.Guid != Id(Token)).GroupBy(r => r.Guid).Select(g => g.First()).ToArray();
-            if (refs.Length == 0) throw new InvalidOperationException("Advanced talent Feat requires a valid ordinary feat selection.");
+            var rawRefs = (BlueprintFeatureReference[])Get(source, "m_AllFeatures") ?? Array.Empty<BlueprintFeatureReference>();
+            var seenGuids = new HashSet<BlueprintGuid>();
+            var uniqueRefs = new List<BlueprintFeatureReference>(rawRefs.Length);
+            for (int i = 0; i < rawRefs.Length; i++) {
+                var r = rawRefs[i];
+                if (r != null && r.Guid != Id(Token) && seenGuids.Add(r.Guid)) uniqueRefs.Add(r);
+            }
+            if (uniqueRefs.Count == 0) throw new InvalidOperationException("Advanced talent Feat requires a valid ordinary feat selection.");
             var skipped = new List<string>();
-            refs = refs.Where(r => {
-                var unresolved = new List<string>();
-                bool unsafeBranch = ReturnsToTalent(r.Get(), new HashSet<BlueprintGuid>(), unresolved);
+            var memo = new Dictionary<BlueprintGuid, bool>();
+            var filtered = new List<BlueprintFeatureReference>(uniqueRefs.Count);
+            var visited = new HashSet<BlueprintGuid>();
+            var unresolved = new List<string>();
+            for (int i = 0; i < uniqueRefs.Count; i++) {
+                var r = uniqueRefs[i];
+                visited.Clear();
+                unresolved.Clear();
+                bool unsafeBranch = ReturnsToTalent(r.Get(), visited, unresolved, memo);
                 if (unresolved.Count != 0) skipped.Add(r.Guid + ": " + string.Join(", ", unresolved.Distinct()));
-                return !unsafeBranch;
-            }).ToArray();
-            if (refs.Length == 0) throw new InvalidOperationException("Advanced talent Feat has no non-recursive ordinary choices.");
-            Set(target, "m_Features", refs.ToArray()); Set(target, "m_AllFeatures", refs.ToArray());
+                if (!unsafeBranch) filtered.Add(r);
+            }
+            if (filtered.Count == 0) throw new InvalidOperationException("Advanced talent Feat has no non-recursive ordinary choices.");
+            var refs = filtered.ToArray();
+            Set(target, "m_Features", refs); Set(target, "m_AllFeatures", refs.ToArray());
             var current = diagnostics.GetValue(cache, _ => new ChoiceDiagnostics()); var next = skipped.OrderBy(x => x).ToArray();
             if (!current.Skipped.SequenceEqual(next)) {
                 current.Skipped = next;
                 ModEntry.LogSpellDiagnostic(ModuleName + ": " + (next.Length == 0 ? "All ordinary selection branches resolve." : "Deferred unresolved ordinary selection branches: " + string.Join("; ", next)));
             }
         }
-        static bool ReturnsToTalent(BlueprintFeature feature, HashSet<BlueprintGuid> visited, List<string> unresolved) {
+        static bool ReturnsToTalent(BlueprintFeature feature, HashSet<BlueprintGuid> visited, List<string> unresolved, Dictionary<BlueprintGuid, bool> memo) {
             // A late optional selection can contain references whose provider has
             // not published its children yet. Defer that entire branch instead
             // of either admitting an unproven recursive path or failing Feat.
@@ -62,19 +74,24 @@ namespace CallOfTheWild.Wrath.Prototype
             if (feature.AssetGuid == Id(Token) || PoolIds.Contains(feature.AssetGuid.ToString()) ||
                 new[] { ReapingStalker.TttExtraId, "739de36c402e4560b586cf79d00e3cbb", "04586da4ae28422da09e40d8241d36dc" }.Contains(feature.AssetGuid.ToString())) return true;
             if (!(feature is BlueprintFeatureSelection selection)) return false;
+            if (memo.TryGetValue(feature.AssetGuid, out bool cached)) return cached;
             if (!visited.Add(feature.AssetGuid)) return true;
+            int unresolvedBefore = unresolved.Count;
             var children = (BlueprintFeatureReference[])Get(selection, "m_AllFeatures") ?? Array.Empty<BlueprintFeatureReference>();
             bool result = children.Length == 0;
             if (result) unresolved.Add(feature.AssetGuid + " empty selection");
-            foreach (var reference in children) {
+            for (int i = 0; i < children.Length; i++) {
+                var reference = children[i];
                 if (reference == null) { unresolved.Add(feature.AssetGuid + " null child"); result = true; }
                 else {
                     var child = reference.Get();
                     if (child == null) { unresolved.Add(reference.Guid + " unresolved child"); result = true; }
-                    else if (ReturnsToTalent(child, visited, unresolved)) result = true;
+                    else if (ReturnsToTalent(child, visited, unresolved, memo)) result = true;
                 }
             }
-            visited.Remove(feature.AssetGuid); return result;
+            visited.Remove(feature.AssetGuid);
+            if (unresolved.Count == unresolvedBefore && !result) memo[feature.AssetGuid] = false;
+            return result;
         }
         internal static void Optional(BlueprintsCache cache) {
             var talent = cache.Load(Id(Token)) as BlueprintFeatureSelection;

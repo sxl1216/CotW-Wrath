@@ -71,8 +71,7 @@ namespace CallOfTheWild.Wrath.Prototype
             =>context?.AbilityBlueprint?.StickyTouch!=null ||
               (effect is AbilityEffectRunAction run && run.Actions?.Actions?.Length>0 && run.Actions.Actions.All(a=>a is ContextActionSpawnAreaEffect));
         private static bool BlocksDelivery(UnitEntityData target, MechanicsContext context, AreaEffectEntityData area = null)
-            => Blocks(target, context, area) || (target?.Get<Occultist0099FocusPart>() != null &&
-                Occultist0099GlobeOfNegation.TryBlock(target, context, area == null ? (TimeSpan?)null : (TimeSpan)CreationTime.GetValue(area)));
+            => Blocks(target, context, area);
 
         [HarmonyPatch(typeof(AbilityExecutionProcess),"DoApplyEffect")]
         internal static class DeliveryPatch

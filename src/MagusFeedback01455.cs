@@ -16,7 +16,7 @@ namespace CallOfTheWild.Wrath.Prototype
         internal static void Bind(AbilityData converted,Ability source)
         {
             if(converted==null||source==null||!ReferenceEquals(converted.Blueprint,source.Blueprint)||!ReferenceEquals(converted.Caster,source.Owner)||
-                (converted.Blueprint.GetComponent<SkirnirStoreSpell01454>()==null&&converted.Blueprint.GetComponent<Occultist0099AegisStoreSpell>()==null))
+                converted.Blueprint.GetComponent<SkirnirStoreSpell01454>()==null)
                 throw new System.InvalidOperationException("Storage source identity mismatch.");
             OwnedFact.SetValue(converted,source);
         }

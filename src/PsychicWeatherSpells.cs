@@ -66,8 +66,22 @@ namespace CallOfTheWild.Wrath.Prototype
             var a=f.Add(new BlueprintAbilityAreaEffect {Shape=shape,Size=new Feet(size),AffectEnemies=true,AggroEnemies=true,SpellResistance=sr,Fx=fx,ComponentsArray=components},token+"Area",title,text);SetEnum(a,"m_TargetType","Any");Set(a,"m_TickRoundAfterSpawn",false);return a;
         }
         internal const string StinkingCloudAreaId="aa2e0a0fe89693f4e9205fd52c5ba3e5";
+        internal const string AcidFogAreaId="f4dc3f53090627945b83f16ebf3146a6";
+        internal const string AcidFogAreaPlantId="9ef5507ef1cb415c8412d3c85557aa0e";
+        internal static readonly string[] NativeAcidFogAbilityIds={
+            "dbf99b00cd35d0a4491c6cc9e771b487",
+            "aa981b11acdb475ca79a4ba717d731e7"
+        };
+        internal static readonly string[] NativeAcidFogBuffIds={
+            "af76754540cacca45bfb1f0074bf3013",
+            "210c9fabf893411f8ec9e27422d46faa"
+        };
+        internal const string AcidFogDescription="Acid fog creates a billowing mass of highly acidic, misty vapors like the solid fog spell. Creatures inside have concealment (20% miss chance) against attacks within 5 feet and total concealment (50%) beyond 5 feet. Their own attacks suffer the same concealment. Blindsight and abilities that ignore fog concealment work normally. Creatures moving through acid fog move at half their normal speed and take a -2 penalty on all melee attack and melee damage rolls. Ordinary ranged weapon attacks into or out of the fog automatically miss; rays are unaffected by this blocking effect. Overlapping solid fog and acid fog effects do not stack their melee penalties. Each round on your turn, starting when you cast the spell, the fog deals 2d6 points of acid damage to each creature and object within it.";
+        internal const string AcidFogBuffDescription="Creatures inside have concealment (20% miss chance) against attacks within 5 feet and total concealment (50%) beyond 5 feet. Their own attacks suffer the same concealment. Blindsight and abilities that ignore fog concealment work normally. Creatures moving through acid fog move at half their normal speed and take a -2 penalty on all melee attack and melee damage rolls. Ordinary ranged weapon attacks into or out of the fog automatically miss; rays are unaffected by this blocking effect. Overlapping solid fog and acid fog effects do not stack their melee penalties. Each round, the fog deals 2d6 points of acid damage to each creature and object within it.";
         internal static readonly string[] NativeFogAreaIds={
             StinkingCloudAreaId,
+            AcidFogAreaId,
+            AcidFogAreaPlantId,
             "053c8fd966bbcb94bb8db6582d990650",
             "b342e42d2ed58484c8dff9150d18f4e4",
             "ba09d51375db5f34790184443416d84b",

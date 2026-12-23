@@ -99,22 +99,22 @@ namespace CallOfTheWild.Wrath.Prototype
             "虔心祈者免疫所有疾病，包括魔法疾病，比如腐尸症和兽化症。";
 
         private const string SlipperyMindDescription =
-            "从2级开始，虔心祈者得到这一特异能力。此能力可以帮助她挣脱企图操控或驱使她的魔法效果。虔心祈者如果遭到惑控系法术效果的影响进行豁免检定时可双骰取高。";
+            "从2级开始，虔心祈者得到这一特异能力。此能力可以帮助她挣脱企图操控或驱使她的魔法效果。虔心祈者如果遭到惑控系法术效果的影响进行{g|Encyclopedia:Saving_Throw}豁免检定{/g}时可双骰取高。";
 
         private const string DivineWholenessDescription =
-            "从3级开始，除了已拥有的其它医疗能力之外，虔心祈者还能获得自我疗伤能力。她每天最多可以医疗4倍于虔心祈者职业等级的生命值，且可以分几次使用这一能力。以一个迅捷动作激活，自动为自己回复至满血并消耗对应点数（受限于剩余点数）；满血或剩余点数为0时无法使用。";
+            "从3级开始，除了已拥有的其它医疗能力之外，虔心祈者还能获得自我疗伤能力。她每天最多可以医疗4倍于虔心祈者职业等级的{g|Encyclopedia:HP}生命值{/g}，且可以分几次使用这一能力。以一个{g|Encyclopedia:Swift_Action}迅捷动作{/g}激活，自动为自己回复至满血并消耗对应点数（受限于剩余点数）；满血或剩余点数为0时无法使用。";
 
         private const string DivineBodyDescription =
             "从5级开始，虔心祈者对所有种类的毒素免疫。";
 
         private const string DivineSoulDescription =
-            "从7级开始，虔心祈者得到等于15+职业等级的法术抗力。要成功对虔心祈者施法，施法者必须进行1d20+施法者等级的检定来克服虔心祈者的法术抗力。";
+            "从7级开始，虔心祈者得到等于15+职业等级的{g|Encyclopedia:Spell_Resistance}法术抗力{/g}。要成功对虔心祈者施法，施法者必须进行1d20+{g|Encyclopedia:Caster_Level}施法者等级{/g}的检定来克服虔心祈者的{g|Encyclopedia:Spell_Resistance}法术抗力{/g}。";
 
         private const string EternalBodyDescription =
             "从9级开始，虔心祈者不会因为年龄增长造成属性减值，也不会因魔法效果而衰老。但之前已经造成的属性减值仍然存在。因阅历获得的加值仍可累计，虔心祈者仍会因衰老而死亡。";
 
         private const string MysticUnionDescription =
-            "从10级开始，虔心祈者成为魔法生物，从此，她在决定法术和魔法效果时被视为本地异界生物，而非类人生物。此外，虔心祈者获得伤害减免10/魔法。";
+            "从10级开始，虔心祈者成为魔法生物，从此，她在决定法术和魔法效果时被视为本地异界生物，而非类人生物。此外，虔心祈者获得{g|Encyclopedia:Damage_Reduction}伤害减免{/g}10/魔法。";
 
         internal static string T(string token) => "Contemplative" + token;
 
@@ -122,6 +122,10 @@ namespace CallOfTheWild.Wrath.Prototype
         private static BlueprintFeatureSelection DomainSelection;
         private static BlueprintsCache Cache;
         private static readonly HashSet<BlueprintGuid> AdaptedDomains = new HashSet<BlueprintGuid>();
+        private static readonly ConditionalWeakTable<BlueprintProgression, BlueprintComponent[]> CachedDomainComponents =
+            new ConditionalWeakTable<BlueprintProgression, BlueprintComponent[]>();
+        private static string LastDomainSelectionSignature;
+        private static BlueprintProgression[] CachedDomainProgressions;
         private static readonly ConditionalWeakTable<UnitEntityData, StrongBox<int>> PendingWholenessHeal =
             new ConditionalWeakTable<UnitEntityData, StrongBox<int>>();
 
@@ -372,7 +376,7 @@ namespace CallOfTheWild.Wrath.Prototype
             selection.Groups = new[] { FeatureGroup.ReplaceSpellbook };
             Set(selection, "m_DisplayName", Text(T("SpellbookSelection"), "name", "选择神术施法职业"));
             Set(selection, "m_Description", Text(T("SpellbookSelection"), "description",
-                "选择进阶本职业前已有的神术施法职业。每级虔心祈者都会使该职业的施法者等级、每日法术位与可知法术如同提升1级该职业一般增长。"));
+                "选择进阶本职业前已有的神术施法职业。每级虔心祈者都会使该职业的{g|Encyclopedia:Caster_Level}施法者等级{/g}、每日法术位与可知法术如同提升1级该职业一般增长。"));
             var templateRefs = new[] { Ref<BlueprintFeatureReference>(clericTemplate) };
             Set(selection, "m_AllFeatures", templateRefs);
             Set(selection, "m_Features", templateRefs);
@@ -595,14 +599,43 @@ namespace CallOfTheWild.Wrath.Prototype
 
         private static IEnumerable<BlueprintProgression> DiscoverDomainProgressions(PsychicAssets f)
         {
-            var seen = new HashSet<BlueprintGuid>();
-            foreach (var id in DomainSelectionIds)
+            var selections = new BlueprintFeatureSelection[DomainSelectionIds.Length];
+            var refArrays = new BlueprintFeatureReference[DomainSelectionIds.Length][];
+            var sigBuilder = new System.Text.StringBuilder(128);
+            for (int i = 0; i < DomainSelectionIds.Length; i++)
             {
-                if (!(f.Cache.Load(BlueprintGuid.Parse(id)) is BlueprintFeatureSelection selection)) continue;
-                foreach (var feature in selection.AllFeatures.ToArray())
-                    if (feature is BlueprintProgression progression && seen.Add(progression.AssetGuid))
-                        yield return progression;
+                var sel = f.Cache.Load(BlueprintGuid.Parse(DomainSelectionIds[i])) as BlueprintFeatureSelection;
+                selections[i] = sel;
+                if (sel == null) { sigBuilder.Append("0;"); continue; }
+                var arr = (BlueprintFeatureReference[])Get(sel, "m_AllFeatures") ?? Array.Empty<BlueprintFeatureReference>();
+                refArrays[i] = arr;
+                sigBuilder.Append(arr.Length).Append(':');
+                if (arr.Length > 0 && arr[arr.Length - 1] != null)
+                    sigBuilder.Append(arr[arr.Length - 1].Guid);
+                sigBuilder.Append(';');
             }
+            string sig = sigBuilder.ToString();
+            if (CachedDomainProgressions != null && sig == LastDomainSelectionSignature)
+                return CachedDomainProgressions;
+
+            var seen = new HashSet<BlueprintGuid>();
+            var list = new List<BlueprintProgression>();
+            for (int i = 0; i < selections.Length; i++)
+            {
+                var arr = refArrays[i];
+                if (arr == null) continue;
+                for (int j = 0; j < arr.Length; j++)
+                {
+                    var r = arr[j];
+                    if (r == null) continue;
+                    var feature = r.Get();
+                    if (feature is BlueprintProgression progression && seen.Add(progression.AssetGuid))
+                        list.Add(progression);
+                }
+            }
+            CachedDomainProgressions = list.ToArray();
+            LastDomainSelectionSignature = sig;
+            return CachedDomainProgressions;
         }
 
         private static void AdaptDomainProgression(BlueprintProgression domain, BlueprintCharacterClass targetClass)
@@ -618,7 +651,7 @@ namespace CallOfTheWild.Wrath.Prototype
                     }
                 }).ToArray());
 
-            var components = DomainComponents(domain).ToArray();
+            var components = DomainComponents(domain);
             foreach (var rank in components.OfType<ContextRankConfig>())
                 AppendUniqueRef<BlueprintCharacterClassReference>(rank, "m_Class", targetClass);
             foreach (var onLevel in components.OfType<AddFeatureOnClassLevel>())
@@ -682,26 +715,35 @@ namespace CallOfTheWild.Wrath.Prototype
                         queue.Enqueue(sticky.TouchDeliveryAbility);
                     if (component is AbilityEffectRunAction run)
                     {
-                        foreach (var apply in PsychicRemainingDisciplines01458.Graph(run.Actions).OfType<ContextActionApplyBuff>())
+                        foreach (var action in PsychicRemainingDisciplines01458.Graph(run.Actions))
                         {
-                            var buff = (Get(apply, "m_Buff") as BlueprintBuffReference)?.Get();
-                            if (buff != null) queue.Enqueue(buff);
-                        }
-                        foreach (var spawn in PsychicRemainingDisciplines01458.Graph(run.Actions).OfType<ContextActionSpawnAreaEffect>())
-                        {
-                            if (spawn.AreaEffect != null) queue.Enqueue(spawn.AreaEffect);
+                            if (action is ContextActionApplyBuff apply)
+                            {
+                                var buff = (Get(apply, "m_Buff") as BlueprintBuffReference)?.Get();
+                                if (buff != null) queue.Enqueue(buff);
+                            }
+                            else if (action is ContextActionSpawnAreaEffect spawn && spawn.AreaEffect != null)
+                            {
+                                queue.Enqueue(spawn.AreaEffect);
+                            }
                         }
                     }
                 }
             }
         }
 
-        private static IEnumerable<BlueprintComponent> DomainComponents(BlueprintProgression domain)
+        private static BlueprintComponent[] DomainComponents(BlueprintProgression domain)
         {
+            if (CachedDomainComponents.TryGetValue(domain, out var cached))
+                return cached;
             var seen = new HashSet<BlueprintComponent>();
+            var list = new List<BlueprintComponent>();
             foreach (var fact in DomainFacts(domain))
                 foreach (var component in fact.ComponentsArray ?? Array.Empty<BlueprintComponent>())
-                    if (component != null && seen.Add(component)) yield return component;
+                    if (component != null && seen.Add(component)) list.Add(component);
+            cached = list.ToArray();
+            CachedDomainComponents.Add(domain, cached);
+            return cached;
         }
 
         private static IEnumerable<BlueprintAbilityResource> DomainResources(IEnumerable<BlueprintComponent> components)

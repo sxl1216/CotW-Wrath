@@ -56,8 +56,19 @@ namespace MediumClass
             // CotW calls this after its shared psychic blueprints have registered.
             integratedHandler.AfterBlueprintCacheInit();
             integratedHandler.AfterBlueprintCachePatches();
-            if (InitializationFailed) throw new InvalidOperationException("Medium blueprint registration failed. See the first MediumClass exception.");
+            if (InitializationFailed) {
+                UnpatchIntegrated();
+                throw new InvalidOperationException("Medium blueprint registration failed. See the first MediumClass exception.");
+            }
             Enabled = true;
+        }
+
+        public static void UnpatchIntegrated()
+        {
+            if (!Integrated) return;
+            Enabled = false;
+            try { new Harmony("CallOfTheWildWrathPrototype.Medium").UnpatchAll("CallOfTheWildWrathPrototype.Medium"); }
+            catch { }
         }
 
         private static bool LegacyLoad(UnityModManager.ModEntry modEntry)

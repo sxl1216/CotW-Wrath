@@ -1,0 +1,1084 @@
+{
+  "strings": [
+    {
+      "Key": "Empty",
+      "Value": ""
+    },
+    {
+      "Key": "ModifierDescriptor_SoftCover",
+      "Value": "软掩蔽"
+    },
+    {
+      "Key": "ModifierDescriptor_NonProficientArmor_name",
+      "Value": "不擅长所穿护甲"
+    },
+    {
+      "Key": "ModifierDescriptor_NonProficientShield_name",
+      "Value": "不擅长所持盾牌"
+    },
+    {
+      "Key": "BonusType_Backstab_name",
+      "Value": "背刺"
+    },
+    {
+      "Key": "Flanking_can_not_be_flanked",
+      "Value": "无法被夹击"
+    },
+    {
+      "Key": "Flanking_distracts",
+      "Value": "{trueFlanker}牵制了{target}"
+    },
+    {
+      "Key": "Flanking_With_a_masterful_feat_of_teamwork",
+      "Value": "凭借精湛的团队配合"
+    },
+    {
+      "Key": "Flanking_improvedOutflank",
+      "Value": "凭借出神入化的团队配合"
+    },
+    {
+      "Key": "Flanking_from_another_flank",
+      "Value": "同时{source}从另一侧翼发动攻击。两者之间的夹角为{angle}。"
+    },
+    {
+      "Key": "Flanking_angle_of_attacks",
+      "Value": "{source}与{flanker}之间的攻击夹角仅为{angle}，小于所需的{requirement}，不足以牵制{target}"
+    },
+    {
+      "Key": "Flanking_and",
+      "Value": "且"
+    },
+    {
+      "Key": "Flanking_is_only",
+      "Value": "仅为"
+    },
+    {
+      "Key": "Flanking_less_than",
+      "Value": "小于"
+    },
+    {
+      "Key": "Flanking_not_enough_to_distract",
+      "Value": "{source}与{flanker}之间的攻击夹角仅为{angle}，小于所需的{requirement}，不足以牵制{target}"
+    },
+    {
+      "Key": "Flanking_not_flanking_attack",
+      "Value": "本次攻击未构成夹击。"
+    },
+    {
+      "Key": "Flanking_soloTactics",
+      "Value": "{outflanker}展现出对<b>独行战术</b>的精通，<b>独自</b>对目标构成夹击。"
+    },
+    {
+      "Key": "Flanking_but",
+      "Value": "\n但"
+    },
+    {
+      "Key": "Flanking_outsandingTeamwork",
+      "Value": "即便他们拥有出色的团队配合。"
+    },
+    {
+      "Key": "BucklerParry_DisplayName",
+      "Value": "小圆盾格挡"
+    },
+    {
+      "Key": "BucklerParry_Description",
+      "Value": "你可以使用小圆盾格挡来袭的近战{g|Encyclopedia:Attack}攻击{/g}（若拥有“轻盾格挡”专长，也可使用轻盾）。在你的回合开始时开启此能力，并发动一次主手近战攻击，即可激活本回合的格挡。\n每次格挡都会进行一次盾击{g|Encyclopedia:Attack}攻击检定{/g}；若结果严格高于来袭的攻击检定，则该次攻击失手。你每回合可进行的格挡次数等于你盾手可发动的攻击次数，已消耗的格挡次数直到你的下个回合才会恢复。\n在格挡期间，你无法使用“持盾防御”或进行常规盾击，且你的主手攻击会承受双武器战斗减值。只要掷出了格挡检定，无论成功或失败都会消耗1次格挡次数；若来袭攻击在未触发格挡检定的情况下便已失手，则不会消耗次数。若拥有“高等双武器战斗”与“神话小圆盾格挡”，在计算其他副手额外攻击加值前，通常每回合最多可格挡6次。"
+    },
+    {
+      "Key": "BucklerParry_DynamicDescription",
+      "Value": "剩余格挡次数"
+    },
+    {
+      "Key": "BucklerParry_ShortDescription",
+      "Value": "使用小圆盾（或轻盾）格挡来袭的近战{g|Encyclopedia:Attack}攻击{/g}。开启能力并发动主手近战攻击即可激活本回合格挡，每次格挡以盾击攻击检定对抗敌方攻击检定。格挡期间无法使用“持盾防御”或常规盾击，且主手承受双武器战斗减值。"
+    },
+    {
+      "Key": "TowerShieldEnchantment_Description",
+      "Value": "在大多数情况下，塔盾能为你的{g|Encyclopedia:Armor_Class}防御等级（AC）{/g}提供所示的盾牌{g|Encyclopedia:Bonus}加值{/g}。以一个{g|Encyclopedia:Standard_Actions}标准动作{/g}，你可以用塔盾为自己提供全掩蔽，直至你的下个回合开始。以此方式使用塔盾时，针对你的攻击会将其视为一堵坚固的墙体：来自盾牌朝向的攻击会受到全掩蔽阻挡，而来自其他方向的攻击则无掩蔽。但塔盾无法抵挡指定目标的{g|Encyclopedia:Spell}法术{/g}；施法者仍可直接以你所持的塔盾为目标来对你施法。你无法用塔盾进行盾击，也无法用持盾手做其他任何事情。\n在战斗中使用塔盾时，由于盾牌的累赘，你在{g|Encyclopedia:Attack}攻击检定{/g}上承受-2{g|Encyclopedia:Penalty}减值{/g}。"
+    },
+    {
+      "Key": "TowerShieldDefense_DisplayName",
+      "Value": "塔盾防御姿态"
+    },
+    {
+      "Key": "TowerShieldDefense_Description",
+      "Value": "以一个{g|Encyclopedia:Standard_Actions}标准动作{/g}，你可以躲在塔盾之后。以此方式使用塔盾时，针对你的攻击会将其视为一堵坚固的墙体：来自盾牌朝向的攻击会受到全掩蔽阻挡，而来自其他方向的攻击则无掩蔽。但塔盾无法抵挡指定目标的{g|Encyclopedia:Spell}法术{/g}；施法者仍可直接以你所持的塔盾为目标来对你施法。你无法用塔盾进行盾击，也无法用持盾手做其他任何事情。"
+    },
+    {
+      "Key": "TowerShieldDefense_ShortDescription",
+      "Value": "躲在塔盾之后，针对来自该方向的攻击获得全掩蔽；但无法抵挡指定目标的{g|Encyclopedia:Spell}法术{/g}。"
+    },
+    {
+      "Key": "OneHandedBuff_DisplayName",
+      "Value": "单手握持武器"
+    },
+    {
+      "Key": "OneHandedBuff_Description",
+      "Value": ""
+    },
+    {
+      "Key": "OneHandedBuff_ShortDescription",
+      "Value": ""
+    },
+    {
+      "Key": "OneHandedAbility_DisplayName",
+      "Value": "单手握持武器"
+    },
+    {
+      "Key": "OneHandedAbility_Description",
+      "Value": "在条件允许时，你可以选择以单手而非双手握持武器。"
+    },
+    {
+      "Key": "OneHandedAbility_ShortDescription",
+      "Value": ""
+    },
+    {
+      "Key": "OneHandedFeature_DisplayName",
+      "Value": "单手握持切换特性"
+    },
+    {
+      "Key": "OneHandedFeature_Description",
+      "Value": "在条件允许时，你可以选择以单手而非双手握持武器。"
+    },
+    {
+      "Key": "OneHandedFeature_ShortDescription",
+      "Value": ""
+    },
+    {
+      "Key": "Buckler1h_Name",
+      "Value": "小圆盾"
+    },
+    {
+      "Key": "Buckler_Description",
+      "Value": "这种小巧的金属盾牌用皮带绑在前臂上，可以与双手武器一同装备。当你使用双手近战武器发动攻击时，{g|Encyclopedia:Attack}攻击检定{/g}承受-1{g|Encyclopedia:Penalty}减值{/g}；弓与弩不会承受此攻击减值。若你在攻击时确实以双手握持武器（包括使用弓或弩射击），则会失去小圆盾提供的{g|Encyclopedia:Armor_Class}AC{/g}加值，直至你的下个回合。“无碍持盾”专长可免除此AC损失与-1近战攻击减值。只有拥有“强击流”专长时，才能用小圆盾进行盾击；该盾击遵循常规的“精通盾击”规则。"
+    },
+    {
+      "Key": "ShieldBraceFeature_DisplayName",
+      "Value": "盾牌支撑"
+    },
+    {
+      "Key": "ShieldBraceFeature_Description",
+      "Value": "<i>你已经掌握了如何用盾牌的稳定性来平衡长柄武器的重量。</i>\n<b>效果：</b>在使用你擅长的轻盾、重盾或塔盾的同时，你可以单手使用符合你{g|Encyclopedia:Size}体型{/g}的长柄武器或矛类武器组中的双手武器。盾牌的{g|Encyclopedia:Armor_Check_Penalty}防具检定减值{/g}（若有）将作用于使用该武器进行的{g|Encyclopedia:Attack}攻击检定{/g}。\n<b>注意：</b>本专长的效果在骑乘战斗中不生效。"
+    },
+    {
+      "Key": "ShieldBraceFeature_ShortDescription",
+      "Value": "在使用擅长的轻盾、重盾或塔盾时，你可以使用长柄武器或矛类武器组中的双手武器，但盾牌的防具检定减值会作用于攻击检定。骑乘战斗时不生效。"
+    },
+    {
+      "Key": "ShieldWallRenewed_Description",
+      "Value": "<i>你与身旁的战友共同筑起坚不可摧的防线。</i>\n当你装备盾牌，且与同样拥有此{g|Encyclopedia:Feat}专长{/g}、装备盾牌且朝向与你一致的盟友相邻时，你的盾牌提供的{g|Encyclopedia:Armor_Class}AC{/g}{g|Encyclopedia:Bonus}加值{/g}会依据盟友所持盾牌类型而提升：\n若盟友使用小圆盾或轻盾，你的盾牌加值+1。\n若盟友使用重盾，你的盾牌加值+2。\n若盟友使用塔盾，你的盾牌加值+3。\n\n<b>注意：</b>此能力的效果最多可叠加两次——你可以同时从站在你左侧和右侧的盟友处获得加值。"
+    },
+    {
+      "Key": "ShieldWallRenewed_ShortDescription",
+      "Value": "当你与同样拥有此{g|Encyclopedia:Feat}专长{/g}、装备盾牌且朝向一致的盟友相邻时，依据盟友的盾牌类型提升你的盾牌{g|Encyclopedia:Armor_Class}AC{/g}{g|Encyclopedia:Bonus}加值{/g}：小圆盾或轻盾+1，重盾+2，塔盾+3。可同时从左右两侧的盟友处叠加获得。"
+    },
+    {
+      "Key": "UnhinderingShieldFeature_DisplayName",
+      "Value": "无碍持盾"
+    },
+    {
+      "Key": "NewBucklerProficiencyFeature_DisplayName",
+      "Value": "擅长小圆盾"
+    },
+    {
+      "Key": "NewBucklerProficiencyFeature_Description",
+      "Value": "你获得小圆盾的擅长。"
+    },
+    {
+      "Key": "LightShieldParryFeature_DisplayName",
+      "Value": "轻盾格挡"
+    },
+    {
+      "Key": "LightShieldParryFeature_Description",
+      "Value": "你学会了如何使用轻盾格挡来袭的攻击。"
+    },
+    {
+      "Key": "UnhinderingShieldFeature_Description",
+      "Value": "<i>你早已习惯了带着盾牌战斗。</i>\n<b>效果：</b>即使你将装备小圆盾的手用于其他用途，你依然能获得小圆盾的{g|Encyclopedia:Armor_Class}AC{/g}加值。装备小圆盾时，你的持盾手在施法、挥舞武器或使用任何需要空手或与盾牌交互的能力（如游荡剑客的“精准打击”技艺或“武器娴熟”专长）时，均视为空手。\n<b>特殊：</b>拥有此专长的武僧在计算其AC加值、快速移动或疾风连击时，不被视为正在使用盾牌。"
+    },
+    {
+      "Key": "UnhinderingShieldFeature_ShortDescription",
+      "Value": "即使将装备小圆盾的手用于其他用途，依然能获得小圆盾的{g|Encyclopedia:Armor_Class}AC{/g}加值，且持盾手视为空手。"
+    },
+    {
+      "Key": "UpsettingShieldStyle_DisplayName",
+      "Value": "强击流"
+    },
+    {
+      "Key": "UpsettingShieldStyle_Description",
+      "Value": "<i>你可以用盾牌敲击敌人的武器，打乱其攻势。</i>\n<b>效果：</b>你可以将小圆盾视为轻盾来进行盾击，且能配合任何通常适用于轻盾的{g|Encyclopedia:Feat}专长{/g}或能力。在使用此流派期间，每当你用小圆盾盾击成功对敌人造成{g|Encyclopedia:Damage}伤害{/g}时，该敌人在对你进行的全部{g|Encyclopedia:Attack}攻击检定{/g}上承受-2{g|Encyclopedia:Penalty}减值{/g}，直至你的下个回合开始。"
+    },
+    {
+      "Key": "UpsettingShieldStyle_ShortDescription",
+      "Value": "可将小圆盾视为轻盾进行盾击。使用此流派并用小圆盾盾击造成{g|Encyclopedia:Damage}伤害{/g}后，目标对你进行的攻击检定承受-2减值，直至你下回合开始。"
+    },
+    {
+      "Key": "UpsettingStrike_DisplayName",
+      "Value": "强击·返"
+    },
+    {
+      "Key": "UpsettingStrike_Description",
+      "Value": "<i>你能趁敌人阵脚大乱时反客为主。</i>\n<b>效果：</b>当你处于“强击流”姿态时，若因该流派承受对你的攻击减值的敌人对你发动近战{g|Encyclopedia:Attack}攻击{/g}，且未命中你的{g|Encyclopedia:Armor_Class}AC{/g}达5点或更多，则该敌人会引发你的一次{g|Encyclopedia:Attack_Of_Opportunity}借机攻击{/g}。\n每{g|Encyclopedia:Combat_Round}轮{/g}你以此方式对同一名敌人最多只能发动一次借机攻击。"
+    },
+    {
+      "Key": "UpsettingStrike_ShortDescription",
+      "Value": "处于“强击流”时，受此流派减值影响的敌人对你近战攻击失手且差值达5点或以上时，引发你的一次{g|Encyclopedia:Attack_Of_Opportunity}借机攻击{/g}（每名敌人每轮限一次）。"
+    },
+    {
+      "Key": "UpsettingVengeance_DisplayName",
+      "Value": "强击·绝"
+    },
+    {
+      "Key": "UpsettingVengeance_Description",
+      "Value": "<i>你会惩罚那些攻势受挫的敌人。</i>\n<b>效果：</b>处于“强击流”姿态时，你用小圆盾盾击施加的减值将作用于该敌人对任何目标的{g|Encyclopedia:Attack}攻击{/g}。若受此减值影响且与你相邻的敌人对任何目标发动近战攻击，且未命中目标{g|Encyclopedia:Armor_Class}AC{/g}达5点或更多，则该敌人会引发你的一次{g|Encyclopedia:Attack_Of_Opportunity}借机攻击{/g}。每{g|Encyclopedia:Combat_Round}轮{/g}你对每名敌人最多只能发动一次此类借机攻击（与“强击·返”共享次数上限）。"
+    },
+    {
+      "Key": "UpsettingVengeance_ShortDescription",
+      "Value": "处于“强击流”时，小圆盾盾击施加的攻击减值作用于敌人对所有目标的攻击。相邻的受减值敌人近战攻击任何目标失手且差值达5点或以上时，引发你的{g|Encyclopedia:Attack_Of_Opportunity}借机攻击{/g}（与“强击·返”共享每轮每敌一次限制）。"
+    },
+    {
+      "Key": "UpsettingShieldEffect_DisplayName",
+      "Value": "强击流"
+    },
+    {
+      "Key": "UpsettingShieldEffect_Description",
+      "Value": "你被“强击流”的小圆盾盾击打乱了架势。直到施加此效果的对手下个回合开始前，你对其进行的{g|Encyclopedia:Attack}攻击检定{/g}承受-2{g|Encyclopedia:Penalty}减值{/g}。"
+    },
+    {
+      "Key": "UpsettingShieldEffect_ShortDescription",
+      "Value": "直到施加者下回合开始前，你对其进行的{g|Encyclopedia:Attack}攻击检定{/g}承受-2减值。"
+    },
+    {
+      "Key": "UpsettingStrikeEffect_DisplayName",
+      "Value": "强击·返"
+    },
+    {
+      "Key": "UpsettingStrikeEffect_Description",
+      "Value": "你被“强击流”的小圆盾盾击打乱了架势。直到施加此效果的对手下个回合开始前，你对其进行的{g|Encyclopedia:Attack}攻击检定{/g}承受-2{g|Encyclopedia:Penalty}减值{/g}。若你对该对手发动近战攻击且未命中其{g|Encyclopedia:Armor_Class}AC{/g}达5点或更多，则会引发其一次{g|Encyclopedia:Attack_Of_Opportunity}借机攻击{/g}（每轮最多一次）。"
+    },
+    {
+      "Key": "UpsettingStrikeEffectt_ShortDescription",
+      "Value": "直到施加者下回合开始前，你对其攻击检定承受-2减值；若你近战攻击该对手且失手差值达5点或以上，将引发其借机攻击（每轮最多一次）。"
+    },
+    {
+      "Key": "UpsettingVengeanceEffect_DisplayName",
+      "Value": "强击·绝"
+    },
+    {
+      "Key": "UpsettingVengeaceEffect_Description",
+      "Value": "你被“强击流”的小圆盾盾击打乱了架势。直到施加此效果的对手下个回合开始前，你对任何目标进行的{g|Encyclopedia:Attack}攻击检定{/g}承受-2{g|Encyclopedia:Penalty}减值{/g}。若你与施加者相邻，且对任何目标发动近战攻击时未命中其{g|Encyclopedia:Armor_Class}AC{/g}达5点或更多，则会引发施加者的一次{g|Encyclopedia:Attack_Of_Opportunity}借机攻击{/g}（每轮最多一次，与“强击·返”共享）。"
+    },
+    {
+      "Key": "UpsettingVengeanceEffect_ShortDescription",
+      "Value": "直到施加者下回合开始前，你对任何目标的攻击检定承受-2减值；若与施加者相邻时近战攻击任何目标失手差值达5点或以上，将引发其借机攻击（每轮最多一次，与“强击·返”共享）。"
+    },
+    {
+      "Key": "ImmediateRepositioningFeature_DisplayName",
+      "Value": "瞬间换防"
+    },
+    {
+      "Key": "ImmediateRepositioningFeature_Description",
+      "Value": "13级时，塔盾专精战士可以以一个{g|Encyclopedia:Swift_Action}迅捷动作{/g}调整塔盾的朝向，但无法以此能力打断正在进行的攻击。\n此能力取代武器训练 3。"
+    },
+    {
+      "Key": "ImmediateRepositioningFeature_ShortDescription",
+      "Value": "以一个{g|Encyclopedia:Swift_Action}迅捷动作{/g}调整塔盾朝向，但无法用来打断攻击。"
+    },
+    {
+      "Key": "PhalanxFormationFeature_DisplayName",
+      "Value": "方阵阵型"
+    },
+    {
+      "Key": "PhalanxFormationFeature_Description",
+      "Value": "<b>效果：</b>当你使用你擅长的{g|Encyclopedia:Reach}长触及{/g}武器时，盟友不会为你攻击的目标提供软掩蔽。\n<b>正常情况：</b>越过其他生物（即便是盟友）攻击目标时，目标可能会获得针对你的软掩蔽。"
+    },
+    {
+      "Key": "PhalanxFormationFeature_ShortDescription",
+      "Value": "使用擅长的长触及武器时，盟友不会为敌人提供软掩蔽。"
+    },
+    {
+      "Key": "ImprovedPreciseShot_Description",
+      "Value": "<i>你的远程攻击能无视全掩蔽和全隐蔽之外的一切阻碍。</i>\n<b>效果：</b>你的{g|Encyclopedia:RangedAttack}远程攻击{/g}忽略目标因非全掩蔽获得的{g|Encyclopedia:Armor_Class}AC{/g}加值，以及因非全{g|Encyclopedia:Concealment}隐蔽{/g}获得的失手率。全掩蔽与全隐蔽依然对你有效。"
+    },
+    {
+      "Key": "ImprovedOutflankFeature_DisplayName",
+      "Value": "精通包抄"
+    },
+    {
+      "Key": "ImprovedOutflankFeature_Description",
+      "Value": "<i>你能轻而易举地找到敌人防御中的破绽。</i>\n<b>效果：</b>每当你与一名同样拥有此{g|Encyclopedia:Feat}专长{/g}的盟友同时威胁同一名敌人时，只要你们之间的夹角至少为60度，即视为你们正在{g|Encyclopedia:Flanking}夹击{/g}该敌人。\n<b>正常情况：</b>你与盟友之间的位置夹角至少需要达到110度才能夹击对手。"
+    },
+    {
+      "Key": "ImprovedOutflankFeature_ShortDescription",
+      "Value": "与同样拥有此{g|Encyclopedia:Feat}专长{/g}的盟友同时威胁同一敌人时，夹角只需达到60度即可构成{g|Encyclopedia:Flanking}夹击{/g}。"
+    },
+    {
+      "Key": "FriendlyFireManeuversFeature_DisplayName",
+      "Value": "掩护射击"
+    },
+    {
+      "Key": "FriendlyFireManeuversFeature_Description",
+      "Value": "<i>你与队友能够预判彼此的远程攻击并相互避让。</i>\n<b>效果：</b>同样拥有此{g|Encyclopedia:Feat}专长{/g}的盟友不会为敌人提供软掩蔽，使你即使在正常情况下这些盟友会为敌人提供软掩蔽时，依然能对该敌人发动{g|Encyclopedia:Attack_Of_Opportunity}借机攻击{/g}。若同样拥有此专长的盟友施放了一个覆盖你所在区域的、允许进行{g|Encyclopedia:Saving_Throw}反射豁免检定{/g}以规避效果的{g|Encyclopedia:Spell}法术{/g}（例如火球术），你在该次豁免检定上获得+4闪避{g|Encyclopedia:Bonus}加值{/g}。"
+    },
+    {
+      "Key": "FriendlyFireManeuversFeature_ShortDescription",
+      "Value": "同样拥有此{g|Encyclopedia:Feat}专长{/g}的盟友不会为敌人提供软掩蔽；若此类盟友施放允许{g|Encyclopedia:Saving_Throw}反射豁免检定{/g}的区域法术波及你，你在该豁免上获得+4闪避加值。"
+    },
+    {
+      "Key": "ShieldedDefenseActivatableAbility_DisplayName",
+      "Value": "持盾防御"
+    },
+    {
+      "Key": "ShieldedDefenseActivatableAbility_Description",
+      "Value": "在防御式攻击期间，你可以选择主动用盾牌进行格挡防御，而不是只让它挂在手臂上。开启后直至本回合结束，你的盾牌对{g|Encyclopedia:Armor_Class}AC{/g}的{g|Encyclopedia:Bonus}加值{/g}提高+1，但你在所有攻击上承受如同双武器战斗般的{g|Encyclopedia:Penalty}减值{/g}。若使用轻盾，你的{g|Encyclopedia:BAB}基础攻击加值{/g}达到6以及之后每达到6点时，此加值额外+1；若使用重盾或塔盾，则基础攻击加值达到4以及之后每达到4点时额外+1。\n然而，每当你受到一次攻击（即使未命中），该加值就会降低1点。若你处于{g|Encyclopedia:Flat_Footed}措手不及{/g}状态，或因任何原因无法将敏捷用于防御，也无法从此能力中获益。\n<b>注意：</b>若选择使用“持盾防御”，本回合将无法进行盾击。"
+    },
+    {
+      "Key": "ShieldedDefenseActivatableAbility_ShortDescription",
+      "Value": "防御式攻击时以承受双武器战斗减值为代价，提升盾牌AC加值：轻盾为1+每6点BAB+1，重盾/塔盾为1+每4点BAB+1。每次受击（无论是否命中）加值减1，且无法与盾击共用。"
+    },
+    {
+      "Key": "ShieldedDefenseEffectBuff_DynamicDecription",
+      "Value": "当前提供的AC加值"
+    },
+    {
+      "Key": "SacredShieldArchetype_DisplayName",
+      "Value": "神圣盾卫"
+    },
+    {
+      "Key": "SacredShieldArchetype_Description",
+      "Value": "直面邪恶时，神圣盾卫首先举起的并非兵刃，而是值得信赖的盾牌。凭借坚定信仰，她能够庇护他人免受伤害。"
+    },
+    {
+      "Key": "HolyShield4Feature_DisplayName",
+      "Value": "神圣盾牌"
+    },
+    {
+      "Key": "HolyShield4Feature_Description",
+      "Value": "4级起，神圣盾卫可以将信仰之力注入所装备的盾牌中以庇护附近的盟友。5尺内的盟友获得等同于圣武士所装备盾牌之盾牌{g|Encyclopedia:Bonus}加值{/g}（包含其增强加值及适用的盾牌专攻加值）的盾牌{g|Encyclopedia:Armor_Class}AC{/g}加值。此加值不与已有的盾牌加值叠加，圣武士自身也不会重复获得该加值。圣武士自身会如同光亮术般散发光芒。11级时庇护半径扩大至10尺且光芒增强为昼明术效果；20级时半径扩大至20尺。此能力消耗2次圣疗使用次数，持续时间为3{g|Encyclopedia:Combat_Round}轮{/g}加上圣武士的魅力加值（至少为0）。卸下受影响的盾牌将提前终止此效果。\n此能力取代引导正能量。"
+    },
+    {
+      "Key": "HolyShield4Feature_ShortDescription",
+      "Value": "消耗2次圣疗，使5尺内盟友获得等同于你所装备盾牌的盾牌AC加值（含增强与盾牌专攻，不与已有盾牌加值叠加），持续3轮+魅力加值，并散发光亮。11级扩大至10尺（昼明术），20级扩大至20尺。"
+    },
+    {
+      "Key": "HolyShield11Feature_Description",
+      "Value": "11级时，“神圣盾牌”能力所提供的庇护范围扩大至10尺内的所有盟友，散发的光芒增强为昼明术效果。"
+    },
+    {
+      "Key": "HolyShield11Feature_ShortDescription",
+      "Value": "“神圣盾牌”的庇护范围扩大至10尺内所有盟友，光芒增强为昼明术效果。"
+    },
+    {
+      "Key": "HolyShield20Feature_Description",
+      "Value": "20级时，“神圣盾牌”能力所提供的庇护范围扩大至20尺内的所有盟友。"
+    },
+    {
+      "Key": "HolyShield20Feature_ShortDescription",
+      "Value": "“神圣盾牌”的庇护范围扩大至20尺内所有盟友。"
+    },
+    {
+      "Key": "HolyShieldEnchantment_Description",
+      "Value": "神圣盾卫已将信仰之力注入这面盾牌。附近的所有盟友获得等同于该盾牌所提供盾牌加值（包含盾牌增强加值）的盾牌加值。除非另有说明，否则此加值不与任何已有盾牌加值叠加。庇护灵光的半径取决于神圣盾卫的圣武士等级。若卸下盾牌，效果将随之消失。"
+    },
+    {
+      "Key": "HolyShieldBuff5_Description",
+      "Value": "神圣盾卫已将信仰之力注入盾牌，使之散发庇护灵光，为所有相邻盟友提供等同于神圣盾卫自身盾牌加值（含增强加值）的盾牌{g|Encyclopedia:Armor_Class}AC{/g}{g|Encyclopedia:Bonus}加值{/g}。此加值不与已有的盾牌加值叠加。圣武士自身会如同光亮术般散发光芒。"
+    },
+    {
+      "Key": "HolyShieldBuff5_ShortDescription",
+      "Value": "庇护灵光为相邻盟友提供等同于神圣盾卫自身盾牌加值（含增强加值）的盾牌AC加值（不与已有盾牌加值叠加），圣武士自身散发如光亮术般的光芒。"
+    },
+    {
+      "Key": "HolyShieldBuff10_Description",
+      "Value": "神圣盾卫已将信仰之力注入盾牌，使之散发庇护灵光，为10尺范围内的所有盟友提供等同于神圣盾卫自身盾牌加值（含增强加值）的盾牌{g|Encyclopedia:Armor_Class}AC{/g}{g|Encyclopedia:Bonus}加值{/g}。此加值不与已有的盾牌加值叠加。圣武士自身会如同昼明术般散发光芒。"
+    },
+    {
+      "Key": "HolyShieldBuff10_ShortDescription",
+      "Value": "庇护灵光为10尺内盟友提供等同于神圣盾卫自身盾牌加值（含增强加值）的盾牌AC加值（不与已有盾牌加值叠加），圣武士自身散发如昼明术般的光芒。"
+    },
+    {
+      "Key": "HolyShieldBuff20_Description",
+      "Value": "神圣盾卫已将信仰之力注入盾牌，使之散发庇护灵光，为20尺范围内的所有盟友提供等同于神圣盾卫自身盾牌加值（含增强加值）的盾牌{g|Encyclopedia:Armor_Class}AC{/g}{g|Encyclopedia:Bonus}加值{/g}。此加值不与已有的盾牌加值叠加。圣武士自身会如同昼明术般散发光芒。"
+    },
+    {
+      "Key": "HolyShieldBuff20_ShortDescription",
+      "Value": "庇护灵光为20尺内盟友提供等同于神圣盾卫自身盾牌加值（含增强加值）的盾牌AC加值（不与已有盾牌加值叠加），圣武士自身散发如昼明术般的光芒。"
+    },
+    {
+      "Key": "HolyShieldEffectBuff_Description",
+      "Value": "你正受到神圣盾卫“神圣盾牌”灵光的庇护。其提供的盾牌{g|Encyclopedia:Armor_Class}AC{/g}加值等同于圣武士所装备盾牌的加值（含增强加值及适用的盾牌专攻加值）。已有的盾牌加值不与其叠加；增强加值与盾牌专攻也不会重复计算。"
+    },
+    {
+      "Key": "HolyShieldEffectBuff_ShortDescription",
+      "Value": "你正受到“神圣盾牌”灵光的庇护，获得等同于圣武士盾牌的盾牌AC加值（含增强与盾牌专攻，不与已有盾牌加值叠加）。"
+    },
+    {
+      "Key": "ShieldSmiteAllyBuff_Displayname",
+      "Value": "善良堡垒"
+    },
+    {
+      "Key": "ShieldSmiteAllyBuff_Description",
+      "Value": "由“善良堡垒”标记的目标所造成的{g|Encyclopedia:HP}生命值{/g}{g|Encyclopedia:Damage}伤害{/g}减半。"
+    },
+    {
+      "Key": "ShieldSmiteAllyBuffPerfect_Displayname",
+      "Value": "善良堡垒·完美"
+    },
+    {
+      "Key": "ShieldSmiteAllyBuffPerfect_Description",
+      "Value": "由“善良堡垒”标记的目标所造成的{g|Encyclopedia:HP}生命值{/g}{g|Encyclopedia:Damage}伤害{/g}减半。你同时获得{g|Encyclopedia:Regeneration}再生{/g}10，任何非该标记目标造成的伤害均可克服此再生。"
+    },
+    {
+      "Key": "ShieldSmiteBuff_DisplayName",
+      "Value": "制裁邪恶（善良堡垒）"
+    },
+    {
+      "Key": "BastionOfGoodFeature_DisplayName",
+      "Value": "善良堡垒"
+    },
+    {
+      "Key": "BastionOfGoodFeature_Description",
+      "Value": "1级起，神圣盾卫可以呼唤善良之力来保护自己与盟友免受邪恶侵害。此能力的作用方式类似“制裁邪恶”，但不会提供针对目标的攻击或伤害加值。10尺内的盟友受到该标记目标造成的{g|Encyclopedia:HP}生命值{/g}{g|Encyclopedia:Damage}伤害{/g}减半。圣武士自身承受全额伤害，但对抗该目标时获得等于其魅力加值（至少为0）+1、且每4个圣武士等级额外+1的偏斜{g|Encyclopedia:Armor_Class}AC{/g}加值（等级部分在1级为+1，4级为+2，20级最高+6；魅力加值另计）。若对非邪恶生物使用，则直接浪费该次使用次数且无任何效果。提升“制裁邪恶”每日使用次数的效果同样会提升“善良堡垒”的每日使用次数。\n此能力取代制裁邪恶。"
+    },
+    {
+      "Key": "BastionOfGoodFeature_ShortDescription",
+      "Value": "类似“制裁邪恶”，但不提供攻击或伤害加值。10尺内盟友受到标记目标的生命值伤害减半；圣武士对抗该目标获得1+每4级1+魅力加值的偏斜AC加值。"
+    },
+    {
+      "Key": "BastionOfGoodImprovedFeature_DisplayName",
+      "Value": "精通善良堡垒"
+    },
+    {
+      "Key": "BastionOfGoodImprovedFeature_Description",
+      "Value": "11级时，神圣盾卫的“善良堡垒”能力的影响半径扩大至20尺。\n此能力取代圣武士的正义灵光。"
+    },
+    {
+      "Key": "BastionOfGoodImprovedFeature_ShortDescription",
+      "Value": "“善良堡垒”的影响半径扩大至20尺。"
+    },
+    {
+      "Key": "PerfectBastionFeature_Displayname",
+      "Value": "完美善良堡垒"
+    },
+    {
+      "Key": "PerfectBastionFeature_Description",
+      "Value": "20级时，神圣盾卫及其20尺内的盟友在面对“善良堡垒”的目标时获得{g|Encyclopedia:Regeneration}再生{/g}10（即任何非该目标造成的伤害均可克服此再生）。\n此能力取代圣武士的圣洁斗士能力。"
+    },
+    {
+      "Key": "PerfectBastionFeature_ShortDescription",
+      "Value": "神圣盾卫及其20尺内盟友对抗“善良堡垒”标记目标时获得再生10（非该目标造成的伤害可克服）。"
+    },
+    {
+      "Key": "ShieldSmite10Buff_Description",
+      "Value": "10尺内的盟友受到你“善良堡垒”标记目标造成的生命值伤害减半。你承受全额伤害，但对抗该目标时获得等于你魅力加值（至少为0）+1、且每4个圣武士等级额外+1的偏斜AC加值（等级部分在20级达到+6，魅力加值另计）。"
+    },
+    {
+      "Key": "ShieldSmite20Buff_Description",
+      "Value": "20尺内的盟友受到你“善良堡垒”标记目标造成的生命值伤害减半。你承受全额伤害，但对抗该目标时获得等于你魅力加值（至少为0）+1、且每4个圣武士等级额外+1的偏斜AC加值（等级部分在20级达到+6，魅力加值另计）。"
+    },
+    {
+      "Key": "ShieldSmitePerfectBuff_Description",
+      "Value": "20尺内的盟友受到你“善良堡垒”标记目标造成的生命值伤害减半。你承受全额伤害，但对抗该目标时获得等于你魅力加值（至少为0）+6（20级圣武士）的偏斜AC加值。你与受影响的盟友同时获得再生10，任何非该标记目标造成的伤害均可克服此再生。"
+    },
+    {
+      "Key": "ArrowCatching_SourceAttacks",
+      "Value": "{source}使用"
+    },
+    {
+      "Key": "ArrowCatching_ShieldOfTarget",
+      "Value": "{text}发动攻击，但弹药偏转飞向了{target}的附魔盾牌。"
+    },
+    {
+      "Key": "ShieldSacredBondFeature_DisplayName",
+      "Value": "神圣契约（盾牌）"
+    },
+    {
+      "Key": "ShieldSacredBondFeature_Description",
+      "Value": "5级时，神圣盾卫与她的盾牌缔结神圣契约，而非武器或坐骑。以一个{g|Encyclopedia:Standard_Actions}标准动作{/g}，她可以强化自己装备的盾牌，持续每圣武士等级1分钟。强化额度在5级为+1，在8/11/14/17/20级分别提升至+2/+3/+4/+5/+6。选定的附魔特性会消耗该额度；剩余点数则作为盾牌护甲与盾击武器的增强加值（与已有增强加值叠加，最高至+5）。\n各等级可选特性如下：5级解锁猛击（+1）、矢磁（+1）、轻度护命/25%（+1）；8级解锁法术抗力13（+2）、振奋（+2）；11级解锁中度护命/50%（+3）、法术抗力15（+3）；14级解锁法术抗力17（+4）；17级解锁重度护命/75%（+5）、法术抗力19（+5）、决意（+5）。非魔法盾牌必须保留至少1点额度用于增强加值；剩余额度不足的特性将被跳过。盾牌上已有的相同特性不会重复添加。卸下盾牌后强化效果结束。此能力在5级每日可用1次，9级2次，13级3次，17级4次。"
+    },
+    {
+      "Key": "ShieldSacredBondFeature_DescriptionModified",
+      "Value": "5级时，神圣盾卫与她的盾牌缔结神圣契约，而非武器或坐骑。以一个{g|Encyclopedia:Standard_Actions}标准动作{/g}，她可以强化自己装备的盾牌，持续每圣武士等级1分钟。强化额度在5级为+1，在8/11/14/17/20级分别提升至+2/+3/+4/+5/+6。选定的附魔特性会消耗该额度；剩余点数则作为盾牌护甲与盾击武器的增强加值（与已有增强加值叠加，最高至+6）。\n各等级可选特性如下：5级解锁猛击（+1）、矢磁（+1）、轻度护命/25%（+1）；8级解锁法术抗力13（+2）、振奋（+2）；11级解锁中度护命/50%（+3）、法术抗力15（+3）；14级解锁法术抗力17（+4）；17级解锁重度护命/75%（+5）、法术抗力19（+5）、决意（+5）。非魔法盾牌必须保留至少1点额度用于增强加值；剩余额度不足的特性将被跳过。盾牌上已有的相同特性不会重复添加。卸下盾牌后强化效果结束。此能力在5级每日可用1次，9级2次，13级3次，17级4次。"
+    },
+    {
+      "Key": "ShieldSacredBondFeature_ShortDescription",
+      "Value": "以标准动作强化装备的盾牌，持续每圣武士等级1分钟。额度从5级+1成长至20级+6，可用于添加猛击、矢磁、护命、法术抗力、振奋或决意特性，剩余点数转化为增强加值（非魔法盾至少保留+1）。每日使用次数在9/13/17级增加。"
+    },
+    {
+      "Key": "TemporaryEnhancement6_EnchantName",
+      "Value": "临时增强 +6"
+    },
+    {
+      "Key": "TemporaryEnhancement6_Description",
+      "Value": "使用该武器进行的{g|Encyclopedia:Attack}攻击{/g}在攻击检定和{g|Encyclopedia:Damage}伤害检定{/g}上获得额外的+6增强{g|Encyclopedia:Bonus}加值{/g}。"
+    },
+    {
+      "Key": "TemporaryArmorEnhancementBonus6_EnchantName",
+      "Value": "临时增强 +6"
+    },
+    {
+      "Key": "TemporaryArmorEnhancementBonus6_Description",
+      "Value": "这件护甲为{g|Encyclopedia:Armor_Class}AC{/g}提供额外的+6增强{g|Encyclopedia:Bonus}加值{/g}。"
+    },
+    {
+      "Key": "BashingEnchantment_EnchantName",
+      "Value": "猛击"
+    },
+    {
+      "Key": "BashingEnchantment_Description",
+      "Value": "拥有此特殊能力的盾牌专为盾击而设计。猛击盾牌造成的{g|Encyclopedia:Damage}伤害{/g}视同大两个{g|Encyclopedia:Size}体型{/g}的钝击武器（中型轻盾造成{g|Encyclopedia:Dice}1d6{/g}点伤害，中型重盾造成{g|Encyclopedia:Dice}1d8{/g}点伤害）。用于盾击时，该盾牌视同+1武器。只有轻盾和重盾能拥有此能力。"
+    },
+    {
+      "Key": "BashingBondActivatableAbility_DisplayName",
+      "Value": "神圣盾牌 - 猛击"
+    },
+    {
+      "Key": "BashingBondActivatableAbility_Description",
+      "Value": "当神圣盾卫使用“神圣契约”强化盾牌时，可消耗1点增强加值额度为盾牌添加“猛击”特性。\n拥有此特殊能力的盾牌专为盾击而设计。猛击盾牌造成的伤害视同大两个体型的钝击武器（中型轻盾造成1d6点伤害，中型重盾造成1d8点伤害）。用于盾击时，该盾牌视同+1武器。只有轻盾和重盾能拥有此能力。"
+    },
+    {
+      "Key": "ArrowCatchingActivatableAbility_DisplayName",
+      "Value": "神圣盾牌 - 矢磁"
+    },
+    {
+      "Key": "ArrowCatchingActivatableAbility_Description",
+      "Value": "当神圣盾卫使用“神圣契约”强化盾牌时，可消耗1点增强加值额度为盾牌添加“矢磁”特性。\n拥有此能力的盾牌会吸引远程武器攻击。对抗远程武器时，盾牌对AC的加值提高+2，因为弹药与投掷武器会偏转飞向它。此外，任何瞄准持盾者5尺范围内目标的弹药或投掷武器都会偏离原目标，改为以持盾者为目标。若持盾者相对于攻击者处于全掩蔽状态，则弹药或投掷武器不会偏转。增强加值高于盾牌基础AC加值的弹药与投掷武器不会偏转至持盾者（但盾牌的额外AC加值对抗这些武器依然有效）。"
+    },
+    {
+      "Key": "ArrowCatchingEffectBuff_DisplayName",
+      "Value": "矢磁（受庇护盟友）"
+    },
+    {
+      "Key": "ArrowCatchingEffectBuff_Description",
+      "Value": "身旁的盟友正在为你挡下弹药与投掷武器。若你受到投掷武器或弹药攻击，且该攻击的增强加值不高于盟友盾牌的增强加值，则该攻击会偏转至该盟友。"
+    },
+    {
+      "Key": "ArrowCatchingEffectBuff_DescriptionShort",
+      "Value": "身旁的盟友正在为你挡下弹药与投掷武器。"
+    },
+    {
+      "Key": "ArrowCatchingAoEBuff_DisplayName",
+      "Value": "矢磁（庇护者）"
+    },
+    {
+      "Key": "ArrowCatchingAoEBuff_Description",
+      "Value": "你的魔法盾牌会使以你周围5尺内盟友为目标的弹药与投掷武器偏转飞向你。"
+    },
+    {
+      "Key": "ArrowCatchingEnchantment_EnchantName",
+      "Value": "矢磁"
+    },
+    {
+      "Key": "ArrowCatchingEnchantment_Description",
+      "Value": "拥有此能力的盾牌会吸引远程武器攻击。对抗远程武器时，盾牌对{g|Encyclopedia:Armor_Class}AC{/g}的加值提高+2，因为弹药与投掷武器会偏转飞向它。此外，任何瞄准持盾者5尺范围内目标的弹药或投掷武器都会偏离原目标，改为以持盾者为目标。若持盾者相对于攻击者处于全掩蔽状态，则弹药或投掷武器不会偏转。增强加值高于盾牌基础AC加值的弹药与投掷武器不会偏转至持盾者（但盾牌的额外AC加值对抗这些武器依然有效）。"
+    },
+    {
+      "Key": "Fortification25BondActivatableAbility_DisplayName",
+      "Value": "神圣盾牌 - 护命（轻度）"
+    },
+    {
+      "Key": "Fortification25BondActivatableAbility_Description",
+      "Value": "当神圣盾卫使用“神圣契约”强化盾牌时，可消耗1点增强加值额度为盾牌添加“护命（轻度）”特性。\n这面盾牌会产生一层魔法力场，更有效地保护穿戴者的要害部位。当敌人对你确认{g|Encyclopedia:Critical}重击{/g}或命中偷袭{g|Encyclopedia:Attack}攻击{/g}时，有一定几率使此次重击或偷袭失效，改为按正常方式{g|Encyclopedia:Dice}骰取{/g}{g|Encyclopedia:Damage}伤害{/g}。轻度护命几率为25%，中度护命为50%，重度护命为75%。"
+    },
+    {
+      "Key": "Fortification50BondActivatableAbility_DisplayName",
+      "Value": "神圣盾牌 - 护命（中度）"
+    },
+    {
+      "Key": "Fortification50BondActivatableAbility_Description",
+      "Value": "当神圣盾卫使用“神圣契约”强化盾牌时，可消耗3点增强加值额度为盾牌添加“护命（中度）”特性。\n这面盾牌会产生一层魔法力场，更有效地保护穿戴者的要害部位。当敌人对你确认{g|Encyclopedia:Critical}重击{/g}或命中偷袭{g|Encyclopedia:Attack}攻击{/g}时，有一定几率使此次重击或偷袭失效，改为按正常方式{g|Encyclopedia:Dice}骰取{/g}{g|Encyclopedia:Damage}伤害{/g}。轻度护命几率为25%，中度护命为50%，重度护命为75%。"
+    },
+    {
+      "Key": "Fortification75BondActivatableAbility_DisplayName",
+      "Value": "神圣盾牌 - 护命（重度）"
+    },
+    {
+      "Key": "Fortification75BondActivatableAbility_Description",
+      "Value": "当神圣盾卫使用“神圣契约”强化盾牌时，可消耗5点增强加值额度为盾牌添加“护命（重度）”特性。\n这面盾牌会产生一层魔法力场，更有效地保护穿戴者的要害部位。当敌人对你确认{g|Encyclopedia:Critical}重击{/g}或命中偷袭{g|Encyclopedia:Attack}攻击{/g}时，有一定几率使此次重击或偷袭失效，改为按正常方式{g|Encyclopedia:Dice}骰取{/g}{g|Encyclopedia:Damage}伤害{/g}。轻度护命几率为25%，中度护命为50%，重度护命为75%。"
+    },
+    {
+      "Key": "SpellResistance13BondActivatableAbility_DisplayName",
+      "Value": "神圣盾牌 - 法术抗力（13）"
+    },
+    {
+      "Key": "SpellResistance13BondActivatableAbility_Description",
+      "Value": "当神圣盾卫使用“神圣契约”强化盾牌时，可消耗2点增强加值额度为盾牌添加“法术抗力（13）”特性。\n此特殊能力在持盾期间为穿戴者提供{g|Encyclopedia:Spell_Resistance}法术抗力{/g}。"
+    },
+    {
+      "Key": "SpellResistance15BondActivatableAbility_DisplayName",
+      "Value": "神圣盾牌 - 法术抗力（15）"
+    },
+    {
+      "Key": "SpellResistance15BondActivatableAbility_Description",
+      "Value": "当神圣盾卫使用“神圣契约”强化盾牌时，可消耗3点增强加值额度为盾牌添加“法术抗力（15）”特性。\n此特殊能力在持盾期间为穿戴者提供{g|Encyclopedia:Spell_Resistance}法术抗力{/g}。"
+    },
+    {
+      "Key": "SpellResistance17BondActivatableAbility_DisplayName",
+      "Value": "神圣盾牌 - 法术抗力（17）"
+    },
+    {
+      "Key": "SpellResistance17BondActivatableAbility_Description",
+      "Value": "当神圣盾卫使用“神圣契约”强化盾牌时，可消耗4点增强加值额度为盾牌添加“法术抗力（17）”特性。\n此特殊能力在持盾期间为穿戴者提供{g|Encyclopedia:Spell_Resistance}法术抗力{/g}。"
+    },
+    {
+      "Key": "SpellResistance19BondActivatableAbility_DisplayName",
+      "Value": "神圣盾牌 - 法术抗力（19）"
+    },
+    {
+      "Key": "SpellResistance19BondActivatableAbility_Description",
+      "Value": "当神圣盾卫使用“神圣契约”强化盾牌时，可消耗5点增强加值额度为盾牌添加“法术抗力（19）”特性。\n此特殊能力在持盾期间为穿戴者提供{g|Encyclopedia:Spell_Resistance}法术抗力{/g}。"
+    },
+    {
+      "Key": "DeterminationBuff_DisplayName",
+      "Value": "决意"
+    },
+    {
+      "Key": "DeterminationBuff_Description",
+      "Value": "若你在此效果生效期间死亡，将触发“生命之息”效果为你{g|Encyclopedia:Healing}治疗{/g}50点{g|Encyclopedia:HP}生命值{/g}，随后此保护效果消耗。每次使用“神圣契约（盾牌）”期间最多获得一次该效果。"
+    },
+    {
+      "Key": "DeterminationEnchantment_EnchantName",
+      "Value": "决意"
+    },
+    {
+      "Key": "DeterminationEnchantment_Description",
+      "Value": "若你在此效果生效期间死亡，将触发“生命之息”效果为你{g|Encyclopedia:Healing}治疗{/g}50点{g|Encyclopedia:HP}生命值{/g}，随后此保护效果消耗。每次使用“神圣契约（盾牌）”期间最多获得一次该效果。"
+    },
+    {
+      "Key": "DeterminationBondActivatableAbility_DisplayName",
+      "Value": "神圣盾牌 - 决意"
+    },
+    {
+      "Key": "DeterminationBondActivatableAbility_Description",
+      "Value": "使用“神圣契约（盾牌）”时，可消耗5点增强加值额度选择“决意”特性。若你在此效果生效期间死亡，将触发“生命之息”效果为你治疗50点生命值，随后此保护效果消耗。每次使用“神圣契约（盾牌）”期间最多获得一次该效果。"
+    },
+    {
+      "Key": "SacredBondPlus2Feature_DisplayName",
+      "Value": "神圣契约（盾牌）+2"
+    },
+    {
+      "Key": "SacredBondPlus2Feature_Description",
+      "Value": "8级圣武士时，神圣契约（盾牌）的强化额度提升至+2。同时解锁“法术抗力 13”与“振奋”特性，每项消耗2点额度。"
+    },
+    {
+      "Key": "SacredBondPlus2Feature_ShortDescription",
+      "Value": "8级圣武士时，神圣契约（盾牌）额度提升至+2，解锁法术抗力 13 与振奋（各消耗2点额度）。"
+    },
+    {
+      "Key": "SacredBondPlus3Feature_DisplayName",
+      "Value": "神圣契约（盾牌）+3"
+    },
+    {
+      "Key": "SacredBondPlus3Feature_Description",
+      "Value": "11级圣武士时，神圣契约（盾牌）的强化额度提升至+3。同时解锁“法术抗力 15”与“中度护命（50%）”特性，每项消耗3点额度。"
+    },
+    {
+      "Key": "SacredBondPlus3Feature_ShortDescription",
+      "Value": "11级圣武士时，神圣契约（盾牌）额度提升至+3，解锁法术抗力 15 与中度护命（50%）（各消耗3点额度）。"
+    },
+    {
+      "Key": "SacredBondPlus4Feature_DisplayName",
+      "Value": "神圣契约（盾牌）+4"
+    },
+    {
+      "Key": "SacredBondPlus4Feature_Description",
+      "Value": "14级圣武士时，神圣契约（盾牌）的强化额度提升至+4。同时解锁“法术抗力 17”特性，消耗4点额度。"
+    },
+    {
+      "Key": "SacredBondPlus4Feature_ShortDescription",
+      "Value": "14级圣武士时，神圣契约（盾牌）额度提升至+4，解锁法术抗力 17（消耗4点额度）。"
+    },
+    {
+      "Key": "SacredBondPlus5Feature_DisplayName",
+      "Value": "神圣契约（盾牌）+5"
+    },
+    {
+      "Key": "SacredBondPlus5Feature_Description",
+      "Value": "17级圣武士时，神圣契约（盾牌）的强化额度提升至+5。同时解锁“法术抗力 19”、“重度护命（75%）”与“决意”特性，每项消耗5点额度。"
+    },
+    {
+      "Key": "SacredBondPlus5Feature_ShortDescription",
+      "Value": "17级圣武士时，神圣契约（盾牌）额度提升至+5，解锁法术抗力 19、重度护命（75%）与决意（各消耗5点额度）。"
+    },
+    {
+      "Key": "SacredBondPlus6Feature_DisplayName",
+      "Value": "神圣契约（盾牌）+6"
+    },
+    {
+      "Key": "SacredBondPlus6Feature_Description",
+      "Value": "20级圣武士时，神圣契约（盾牌）的强化额度提升至+6。不新增可选特性。"
+    },
+    {
+      "Key": "SacredBondPlus6Feature_ShortDescription",
+      "Value": "20级圣武士时，神圣契约（盾牌）额度提升至+6。不新增可选特性。"
+    },
+    {
+      "Key": "RallyingBuff_DisplayName",
+      "Value": "振奋"
+    },
+    {
+      "Key": "RallyingBuff_Description",
+      "Value": "你在对抗恐惧效果的{g|Encyclopedia:Saving_Throw}豁免检定{/g}上获得+6士气{g|Encyclopedia:Bonus}加值{/g}。"
+    },
+    {
+      "Key": "RallyingEnchantment_EnchantName",
+      "Value": "振奋"
+    },
+    {
+      "Key": "RallyingEnchantment_Description",
+      "Value": "这件护甲或盾牌擦拭得光亮如镜，表面蕴含着能鼓舞穿戴者同伴的魔法力量。穿戴者30尺内的盟友在对抗恐惧效果的{g|Encyclopedia:Saving_Throw}豁免检定{/g}上获得+6士气{g|Encyclopedia:Bonus}加值{/g}。"
+    },
+    {
+      "Key": "RallyingBondActivatableAbility_DisplayName",
+      "Value": "振奋"
+    },
+    {
+      "Key": "RallyingBondActivatableAbility_Description",
+      "Value": "当神圣盾卫使用“神圣契约”强化盾牌时，可消耗2点增强加值额度为盾牌添加“振奋”特性。\n这件护甲或盾牌擦拭得光亮如镜，表面蕴含着能鼓舞穿戴者同伴的魔法力量。穿戴者30尺内的盟友在对抗恐惧效果的豁免检定上获得+6士气加值。"
+    },
+    {
+      "Key": "SacredShieldBondAdditionalUsesFeature_DisplayName",
+      "Value": "神圣契约（盾牌） - 额外次数"
+    },
+    {
+      "Key": "SacredShieldBondAdditionalUsesFeature_Description",
+      "Value": "5级时，神圣盾卫与她的盾牌缔结神圣契约，而非武器或坐骑。以一个{g|Encyclopedia:Standard_Actions}标准动作{/g}，神圣盾卫可以呼唤天界精魂协助强化盾牌。5级时每日可使用1次，之后每4个等级额外增加1次，17级时最多每日可用4次。"
+    },
+    {
+      "Key": "MageShield_description",
+      "Value": "护盾术创造出一面悬浮在你面前的隐形力场护盾，能够抵消所有指向你的魔法飞弹{g|Encyclopedia:Attack}攻击{/g}。该力场圆盘还会为你的{g|Encyclopedia:Armor_Class}AC{/g}提供+4未分类{g|Encyclopedia:Bonus}加值{/g}。[LONGSTART]由于属于力场效果，此加值同样适用于对抗{g|Encyclopedia:Incorporeal_Touch_Attack}虚体{/g}{g|Encyclopedia:TouchAttack}接触攻击{/g}。该护盾没有{g|Encyclopedia:Check}防具检定{/g}{g|Encyclopedia:Penalty}减值{/g}，也不会造成{g|Encyclopedia:Spell_Fail_Chance}奥术失败率{/g}。[LONGEND]"
+    },
+    {
+      "Key": "ShieldsProficiency_DescriptionWithoutBuckler",
+      "Value": "你获得轻盾与重盾的擅长，并学会在防御式攻击时更好地运用它们。"
+    },
+    {
+      "Key": "BucklerProficiency_DisplayName",
+      "Value": "擅长小圆盾"
+    },
+    {
+      "Key": "BucklerProficiencyWithParry_Description",
+      "Value": "你获得小圆盾的擅长，并学会使用小圆盾格挡来袭的攻击。"
+    },
+    {
+      "Key": "WayOfTheShield_BarbarianProficiencies_Shieldless",
+      "Value": "野蛮人擅长所有简易武器与{g|Encyclopedia:Weapon_Proficiency}军用武器{/g}、轻甲、中甲以及盾牌（塔盾与小圆盾除外）。"
+    },
+    {
+      "Key": "WayOfTheShield_CavalierProficiencies_Shieldless",
+      "Value": "骑士擅长所有简易武器与{g|Encyclopedia:Weapon_Proficiency}军用武器{/g}、所有类型护甲（轻甲、中甲、重甲）以及盾牌（塔盾与小圆盾除外）。"
+    },
+    {
+      "Key": "WayOfTheShield_ClericProficiencies_Shieldless",
+      "Value": "牧师擅长所有{g|Encyclopedia:Weapon_Proficiency}简易武器{/g}、轻甲、中甲以及盾牌（塔盾与小圆盾除外）。牧师还擅长其信仰神祇的偏好武器。"
+    },
+    {
+      "Key": "WayOfTheShield_DruidProficiencies_Shieldless",
+      "Value": "德鲁伊擅长以下武器：木棒、匕首、飞镖、长棍、弯刀、钐刀、镰刀、短矛、投石索和长矛。他们还擅长使用野性变身后的任何形态所拥有的所有{g|Encyclopedia:NaturalAttack}天生武器{/g}（爪抓、啃咬等）。德鲁伊擅长轻甲与中甲，但禁止穿着金属护甲；因此他们只能穿着布甲、皮甲或兽皮甲。德鲁伊也可以穿着经由铁木术{g|Encyclopedia:Spell}法术{/g}转化、视同钢铁的木制护甲。德鲁伊擅长盾牌（塔盾与小圆盾除外），但只能使用木制盾牌。"
+    },
+    {
+      "Key": "WayOfTheShield_OracleProficiency_Shieldless",
+      "Value": "先知擅长所有{g|Encyclopedia:Weapon_Proficiency}简易武器{/g}、轻甲、中甲以及盾牌（塔盾与小圆盾除外）。"
+    },
+    {
+      "Key": "WayOfTheShield_PaladinProficiencies_Shieldless",
+      "Value": "圣武士擅长所有简易武器与{g|Encyclopedia:Weapon_Proficiency}军用武器{/g}、所有类型护甲（轻甲、中甲、重甲）以及盾牌（塔盾与小圆盾除外）。"
+    },
+    {
+      "Key": "WayOfTheShield_SkaldProficiencies_Shieldless",
+      "Value": "歌者擅长所有简易武器与{g|Encyclopedia:Weapon_Proficiency}军用武器{/g}、轻甲与中甲以及盾牌（塔盾与小圆盾除外）。歌者在穿着轻甲、中甲甚至使用盾牌施展歌者{g|Encyclopedia:Spell}法术{/g}时，不会承受常规的{g|Encyclopedia:Spell_Fail_Chance}奥术失败率{/g}。这不影响从其他职业获得的奥术法术的奥术失败率。与其他奥术施法者一样，歌者在穿着重甲施展具有姿势成分的法术时，仍会承受奥术失败率。"
+    },
+    {
+      "Key": "WayOfTheShield_WarpriestProficiencies_Shieldless",
+      "Value": "战斗祭司擅长所有简易武器与{g|Encyclopedia:Weapon_Proficiency}军用武器{/g}、其信仰神祇的偏好武器、所有类型护甲（轻甲、中甲、重甲）以及盾牌（塔盾与小圆盾除外）。"
+    },
+    {
+      "Key": "WayOfTheShield_StalwartDefenderProficiencies_Shieldless",
+      "Value": "坚毅防卫者擅长所有简易武器与{g|Encyclopedia:Weapon_Proficiency}军用武器{/g}、所有类型护甲（轻甲、中甲、重甲）以及盾牌（包括塔盾，但不含小圆盾）。"
+    },
+    {
+      "Key": "WayOfTheShield_BeastRiderProficiencies_Shieldless",
+      "Value": "驭兽骑手擅长轻甲与中甲，以及盾牌（塔盾与小圆盾除外）。"
+    },
+    {
+      "Key": "WayOfTheShield_AngelfireApostleProficiencies_Shieldless",
+      "Value": "天使圣火使徒仅擅长轻甲、{g|Encyclopedia:Weapon_Proficiency}简易武器{/g}、其信仰神祇的偏好武器以及盾牌（塔盾与小圆盾除外）。"
+    },
+    {
+      "Key": "WayOfTheShield_SettingsGroup_Title",
+      "Value": "盾之道（Way of the Shield）- 设置"
+    },
+    {
+      "Key": "way-of-the-shield.SettingButton_Default",
+      "Value": "默认"
+    },
+    {
+      "Key": "way-of-the-shield.SettingButton_Apply",
+      "Value": "应用"
+    },
+    {
+      "Key": "way-of-the-shield.SettingButton_Cancel",
+      "Value": "取消"
+    },
+    {
+      "Key": "way-of-the-shield.debug_Description",
+      "Value": "调试日志"
+    },
+    {
+      "Key": "way-of-the-shield.debug_TooltipDescription",
+      "Value": "开启后会在游戏日志中输出大量调试信息。通常建议保持关闭。"
+    },
+    {
+      "Key": "way-of-the-shield.allow-equip-non-profficient-items_Description",
+      "Value": "允许装备不擅长的物品"
+    },
+    {
+      "Key": "way-of-the-shield.allow-equip-non-profficient-items_TooltipDescription",
+      "Value": "遵循桌面规则，即使不擅长某件护甲或武器也可以将其装备，但攻击加值会承受减值。"
+    },
+    {
+      "Key": "way-of-the-shield.forbid-close-flanking_Description",
+      "Value": "启用桌面夹击规则"
+    },
+    {
+      "Key": "way-of-the-shield.forbid-close-flanking_TooltipDescription",
+      "Value": "在正义之怒原版中，只要有另一名单位在攻击同一个目标，无论站位如何都会视为夹击。遵循桌面规则时，夹击者必须从主攻击者的对侧威胁目标。开启此选项以按桌面规则判定夹击（所需最小攻击夹角设为110度；“精通包抄”团队专长可将其降至60度）。"
+    },
+    {
+      "Key": "way-of-the-shield.allow-close-flanking-to-enemies_Description",
+      "Value": "敌人无视桌面夹击规则"
+    },
+    {
+      "Key": "way-of-the-shield.allow-close-flanking-to-enemies_TooltipDescription",
+      "Value": "开启上方的桌面夹击规则后，由于怪物AI并未针对走位做相应调整，游戏可能会变得过于简单。开启此选项可使桌面夹击规则仅对玩家方生效。"
+    },
+    {
+      "Key": "way-of-the-shield.concealment-attack-bonus-on-backstab_Description",
+      "Value": "从背后攻击时获得隐蔽攻击加值"
+    },
+    {
+      "Key": "way-of-the-shield.concealment-attack-bonus-on-backstab_TooltipDescription",
+      "Value": "自制规则。开启后，若从目标背后发动攻击且目标不具备任何盲视能力，攻击者在攻击检定上获得+2隐蔽加值（不提供其他隐蔽相关效果）。"
+    },
+    {
+      "Key": "way-of-the-shield.deny-shield-bonus-on-backstab_Description",
+      "Value": "从背后攻击时无视盾牌加值"
+    },
+    {
+      "Key": "way-of-the-shield.deny-shield-bonus-on-backstab_TooltipDescription",
+      "Value": "自制规则。开启后，当单位从背后受到攻击时，无法使用盾牌进行格挡，因此失去盾牌提供的AC加值。"
+    },
+    {
+      "Key": "way-of-the-shield.flat-footed-on-backstab_Description",
+      "Value": "从背后攻击时视为隐蔽（令目标措手不及）"
+    },
+    {
+      "Key": "way-of-the-shield.flat-footed-on-backstab_TooltipDescription",
+      "Value": "自制规则。开启后，若从目标背后发动攻击且目标不具备任何盲视能力，攻击者视同拥有全隐蔽，从而可使目标陷入措手不及状态。"
+    },
+    {
+      "Key": "way-of-the-shield.add-buckler-parry_Description",
+      "Value": "添加“小圆盾格挡”能力"
+    },
+    {
+      "Key": "way-of-the-shield.add-buckler-parry_TooltipDescription",
+      "Value": "自制规则。为擅长小圆盾和轻盾的角色添加新的基础能力，允许以承受双武器战斗减值为代价使用小圆盾格挡来袭攻击。"
+    },
+    {
+      "Key": "way-of-the-shield.add-shielded-defense_Description",
+      "Value": "添加“持盾防御”能力"
+    },
+    {
+      "Key": "way-of-the-shield.add-shielded-defense_TooltipDescription",
+      "Value": "自制规则。为擅长重盾和轻盾的角色添加新的基础能力，允许在防御式攻击期间以承受双武器战斗减值为代价提高盾牌对AC的加值。"
+    },
+    {
+      "Key": "way-of-the-shield.fix-rapiers_Description",
+      "Value": "禁止双手握持刺剑"
+    },
+    {
+      "Key": "way-of-the-shield.fix-rapiers_TooltipDescription",
+      "Value": "按桌面规则，刺剑无法通过双手握持来获得1.5倍力量调整值的伤害与攻击加成。开启此选项以应用该规则。"
+    },
+    {
+      "Key": "way-of-the-shield.allow-two-handed-spears-as-one-handed-when-mounted_Description",
+      "Value": "骑乘时允许单手平端长矛与战矛"
+    },
+    {
+      "Key": "way-of-the-shield.allow-two-handed-spears-as-one-handed-when-mounted_TooltipDescription",
+      "Value": "自制规则。开启此选项以强化“骑乘战斗”专长——角色在骑乘时可单手握持长矛与战矛（可通过“单手握持武器”开关切换）。"
+    },
+    {
+      "Key": "way-of-the-shield.allow-two-handed-as-one-handed-when-buckler_Description",
+      "Value": "允许小圆盾与双手武器同时装备"
+    },
+    {
+      "Key": "way-of-the-shield.allow-two-handed-as-one-handed-when-buckler_TooltipDescription",
+      "Value": "按桌面规则，你可以将双手武器与小圆盾同时装备。但若你实际用副手进行了攻击，则会失去小圆盾的AC加值。以此方式装备近战武器时攻击检定承受-1减值；使用弓、弩或拥有“无碍持盾”专长时不受此减值。"
+    },
+    {
+      "Key": "way-of-the-shield.give-immediate-repositioning-to-tss_Description",
+      "Value": "为塔盾专精战士变体添加“瞬间换防”能力"
+    },
+    {
+      "Key": "way-of-the-shield.give-immediate-repositioning-to-tss_TooltipDescription",
+      "Value": "按桌面规则，战士的“塔盾专精战士”变体在13级获得“瞬间换防”能力，允许其以迅捷动作转身而不打断塔盾防御姿态。正义之怒原版没有塔盾防御姿态，因此该能力被全掩蔽特性替代。开启此选项可将“瞬间换防”加入塔盾专精战士的职业进阶（已达13级的角色需洗点才能生效）。"
+    },
+    {
+      "Key": "way-of-the-shield.remove-total-cover-feature-from-tss_Description",
+      "Value": "移除塔盾专精战士变体的“全掩蔽”特性"
+    },
+    {
+      "Key": "way-of-the-shield.remove-total-cover-feature-from-tss_TooltipDescription",
+      "Value": "按桌面规则，战士的“塔盾专精战士”变体在13级获得“瞬间换防”能力，允许其以迅捷动作转身而不打断塔盾防御姿态。正义之怒原版没有塔盾防御姿态，因此该能力被全掩蔽特性替代。开启此选项可从塔盾专精战士的职业进阶中移除“全掩蔽”特性（已达13级的角色需洗点才能生效）。"
+    },
+    {
+      "Key": "way-of-the-shield.enable-soft-sover_Description",
+      "Value": "启用软掩蔽规则"
+    },
+    {
+      "Key": "way-of-the-shield.enable-soft-sover_TooltipDescription",
+      "Value": "按桌面规则，若角色发动攻击的攻击线上有其他生物阻挡，目标将根据障碍生物的体型获得AC上的掩蔽加值。开启此选项以在游戏内启用该规则。"
+    },
+    {
+      "Key": "way-of-the-shield.add-soft-cover-denial-to-improved-precise-shot_Description",
+      "Value": "使“精通精准射击”专长无视软掩蔽"
+    },
+    {
+      "Key": "way-of-the-shield.add-soft-cover-denial-to-improved-precise-shot_TooltipDescription",
+      "Value": "按桌面规则，“精通精准射击”允许角色无视目标因任何掩蔽获得的AC加值。若你在上方开启了软掩蔽规则，可同时开启此选项以对应修改“精通精准射击”专长。"
+    },
+    {
+      "Key": "way-of-the-shield.change-shield-wall_Description",
+      "Value": "修改“盾墙”专长"
+    },
+    {
+      "Key": "way-of-the-shield.change-shield-wall_TooltipDescription",
+      "Value": "自制规则。开启后修改“盾墙”团队专长，以更严格的站位条件换取更高的AC加值。"
+    },
+    {
+      "Key": "way-of-the-shield.buff-sacred-shield-enhacement-array_Description",
+      "Value": "强化神圣盾卫（+6上限）"
+    },
+    {
+      "Key": "way-of-the-shield.buff-sacred-shield-enhacement-array_TooltipDescription",
+      "Value": "自制规则。按原版规则，“神圣盾卫”等能力无法将物品的增强加值提升至+5以上，多余点数必须用于附魔。开启此选项后，“神圣盾卫”能力可将增强加值提升至最高+6。"
+    },
+    {
+      "Key": "way-of-the-shield.remove-buckler-proficiencies_Description",
+      "Value": "从部分职业中移除小圆盾擅长"
+    },
+    {
+      "Key": "way-of-the-shield.remove-buckler-proficiencies_TooltipDescription",
+      "Value": "自制规则。将小圆盾擅长从“擅长盾牌”专长中拆分出来成为独立专长。部分在设定上不适合使用小圆盾的职业将不再默认擅长小圆盾。"
+    },
+    {
+      "Key": "way-of-the-shield.change-shield-spell_Description",
+      "Value": "修改“护盾术”法术"
+    },
+    {
+      "Key": "way-of-the-shield.change-shield-spell_TooltipDescription",
+      "Value": "开启此选项后，“护盾术”对AC的加值类型将从“盾牌”改为“未分类”，但炼金术师职业将不再能使用该法术。"
+    },
+    {
+      "Key": "way-of-the-shield.allow-shield-bash-without-improved-feature_Description",
+      "Value": "允许在没有“精通盾击”专长时使用盾击"
+    },
+    {
+      "Key": "way-of-the-shield.allow-shield-bash-without-improved-feature_TooltipDescription",
+      "Value": "按桌面规则，任何装备盾牌的角色都可以进行盾击（并在本回合结束前失去盾牌对AC的加值），也可学习“精通盾击”专长来保留盾牌的AC加值。基础游戏中没有“精通盾击”就无法进行盾击。开启此选项以应用桌面规则。"
+    },
+    {
+      "Key": "way-of-the-shield.change-back-to-back_Description",
+      "Value": "修改“背靠背”团队专长"
+    },
+    {
+      "Key": "way-of-the-shield.allow-buckler-bash-when-two-handed-with-unhindering_Description",
+      "Value": "拥有“无碍持盾”时允许双手持武器期间用小圆盾盾击"
+    },
+    {
+      "Key": "way-of-the-shield.allow-buckler-bash-when-two-handed-with-unhindering_TooltipDescription",
+      "Value": "若希望在拥有“无碍持盾”专长且双手握持武器时仍能使用小圆盾进行盾击（前提是拥有对应能力），可开启此选项。该专长原文措辞存在歧义，按原设计本不应允许此联动，但部分玩家希望支持。"
+    },
+    {
+      "Key": "way-of-the-shield.change-back-to-back_TooltipDescription",
+      "Value": "若在开启软掩蔽规则的同时启用此选项，“背靠背”团队专长将不再提供对抗夹击的+2环境AC加值，而是使该盟友为你提供的软掩蔽AC加值提升至1.5倍；此外，若同时开启了背刺无视盾牌加值选项，当你处于“背靠背”状态时，盟友还可为你提供其自身盾牌的AC加值。但你与盟友必须背靠背站立且距离不超过1尺。\n此设置还会影响新团队专长“精通背靠背”的效果：关闭此项时，“精通背靠背”仅将基础版提供的加值提高2点；开启此项且同时开启了背刺隐蔽加值或背刺措手不及选项时，“精通背靠背”将抵消这些不利效果。"
+    },
+    {
+      "Key": "way-of-the-shield.check-for-shield-lightness_Description",
+      "Value": "不再将所有盾牌视为轻型武器"
+    },
+    {
+      "Key": "way-of-the-shield.check-for-shield-lightness_TooltipDescription",
+      "Value": "在基础游戏中，所有盾牌在双武器战斗中均被视为轻型武器。开启此选项后，将实际判定盾牌是否属于轻型武器。"
+    },
+    {
+      "Key": "MountedCombat_description",
+      "Value": "每{g|Encyclopedia:Combat_Round}轮{/g}一次，当你的坐骑在战斗中被击中时，你可以尝试一次{g|Encyclopedia:Mobility}灵巧{/g}技能检定来抵消这次命中。若你的灵巧{g|Encyclopedia:Check}检定{/g}结果大于对手的{g|Encyclopedia:Attack}攻击检定{/g}，则此次命中无效。{shield_check_set_bool|allow-two-handed-spears-as-one-handed-when-mounted| \n此外，在骑乘战斗时，你可以平端双手矛类武器并以单手握持。| }"
+    },
+    {
+      "Key": "BackToBackNew_Description",
+      "Value": "<i>盟友的后背比任何墙壁都更加可靠。</i>\n<b>效果：</b>当你与另一名盟友背靠背战斗时（你们背部距离不超过1尺、朝向相反，且该盟友必须能够行动），{shield_check_set_bool|enable-soft-sover|该盟友为你提供的软掩蔽加值提升至1.5倍|且你处于被夹击状态时，你的AC获得+2环境加值}。{shield_check_set_bool|deny-shield-bonus-on-backstab|此外，若该盟友装备了盾牌，你在遭到背刺时可获得其盾牌加值与盾牌增强加值对AC的加成（不会获得该盟友盾牌的其他效果，也不叠加其他来源的盾牌加值）。}"
+    },
+    {
+      "Key": "BackToBackImproved_DisplayName",
+      "Value": "精通背靠背"
+    },
+    {
+      "Key": "BackToBackImproved_Description",
+      "Value": "<i>盟友的双眼便是你的双眼，你的亦然。</i>\n<b>效果：</b>当你正受益于“背靠背”专长时{shield_check_set_bool|concealment-attack-bonus-on-backstab|，从背后攻击你的敌人不会获得+2隐蔽攻击加值}{shield_check_set_bool|concealment-attack-bonus-on-backstab|，你在遭到背刺时不会被视为措手不及}。"
+    },
+    {
+      "Key": "BackToBackImproved_Unchanged_Description",
+      "Value": "<i>盟友的双眼便是你的双眼，你的亦然。</i>\n<b>效果：</b>“背靠背”专长提供的环境AC加值额外增加2点，最高可达+4。"
+    },
+    {
+      "Key": "BackToBackImproved_SemiUnchanged_Description",
+      "Value": "<i>盟友的双眼便是你的双眼，你的亦然。</i>\n<b>效果：</b>当你被夹击时，你的AC获得额外+2环境加值。"
+    },
+    {
+      "Key": "Mythic_ShieldedDefense_m_DisplayName",
+      "Value": "持盾防御（神话）"
+    },
+    {
+      "Key": "Mythic_ShieldedDefense_m_Description",
+      "Value": "<i>你的持盾之手快如闪电，能格挡来自四面八方的攻势。</i>\n使用“持盾防御”战斗时，每受到两次攻击，该能力提供的{g|Encyclopedia:Armor_Class}AC{/g}加值才降低1点。"
+    },
+    {
+      "Key": "Mythic_BucklerParryFeature_DisplayName",
+      "Value": "小圆盾格挡（神话）"
+    },
+    {
+      "Key": "Mythic_BucklerParryFeature_Description",
+      "Value": "你每回合可以使用小圆盾或轻盾以完整的攻击加值额外进行1次格挡。如果你拥有“精通双武器战斗”或“高等双武器战斗”专长，每拥有其中一项专长，额外格挡次数便再增加1次。"
+    },
+    {
+      "Key": "OldShieldBashFeature_DisplayName",
+      "Value": "精通盾击"
+    },
+    {
+      "Key": "OldShieldBashFeature_Description",
+      "Value": "<i>即便用盾牌进攻，你依然能用它保护自己。</i>\n<b>效果：</b>当你进行盾击时，你依然可以将盾牌的盾牌加值计入你的{g|Encyclopedia:Armor_Class}AC{/g}。\n<b>正常情况：</b>没有此专长时，进行盾击的角色会失去盾牌的盾牌AC加值，直至其下个回合。"
+    },
+    {
+      "Key": "ShieldedMageFeature_DisplayName",
+      "Value": "持盾法师"
+    },
+    {
+      "Key": "ShieldedMageFeature_Description",
+      "Value": "<i>你学会了如何在盾牌的掩护下施放法术。</i>\n<b>效果：</b>你所使用的任何盾牌导致的{g|Encyclopedia:Spell_Fail_Chance}奥术失败率{/g}降低15%（最低降至0%）。"
+    },
+    {
+      "Key": "LowProfileFeature_DisplayName",
+      "Value": "矮身迎敌"
+    },
+    {
+      "Key": "LowProfileFeature_Description",
+      "Value": "<i>矮小的身形有助于你躲避远程攻击。</i>\n<b>效果：</b>你在对抗{g|Encyclopedia:RangedAttack}远程攻击{/g}时获得+1闪避{g|Encyclopedia:Armor_Class}AC{/g}加值。此外，你不会为其他生物提供对抗远程攻击的软掩蔽。"
+    },
+    {
+      "Key": "BuffDynamicDescriptionComponent_Caster",
+      "Value": "效果施加者：{Caster}"
+    }
+  ]
+}

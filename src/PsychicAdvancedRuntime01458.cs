@@ -278,10 +278,7 @@ namespace CallOfTheWild.Wrath.Prototype
     {
         static void Postfix(AbilityData __instance,Metamagic metamagic,ref bool __result){
             if(__result||metamagic==0||__instance?.Caster==null)return;
-            var book = __instance.SpellbookBlueprint ?? __instance.Fact?.Spellbook?.Blueprint;
-            var mask = Occultist0099NativeScope.IsPrivateBook(book)
-                ? Occultist0099Paraphernalia.PreviewMetamagic(__instance)
-                : MimicMetamagic01458.Preview(__instance);
+            var mask = MimicMetamagic01458.Preview(__instance);
             var remaining = metamagic & ~mask;
             if(remaining!=metamagic)__result=remaining==0||__instance.HasMetamagic(remaining);
         }
@@ -298,7 +295,6 @@ namespace CallOfTheWild.Wrath.Prototype
         static void Postfix(MechanicsContext __instance)
         {
             MimicMetamagic01458.Restore(__instance);
-            Occultist0099Paraphernalia.Restore(__instance);
         }
     }
 }

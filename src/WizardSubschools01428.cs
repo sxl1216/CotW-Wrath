@@ -113,7 +113,13 @@ namespace CallOfTheWild.Wrath.Prototype
             resource.LocalizedName = Text("TeleportationShiftResource", "name", "Shift"); resource.LocalizedDescription = Text("TeleportationShiftResource", "description", "Daily uses: 3 + Intelligence modifier (minimum 1).");
             var grantResource = new AddAbilityResources { RestoreAmount = true, RestoreOnLevelUp = true }; Set(grantResource, "m_Resource", Ref<BlueprintAbilityResourceReference>(resource));
             var feature = f.Clone(first, "TeleportationShiftFeature", "Teleportation", description);
-            feature.ComponentsArray = feature.ComponentsArray.Where(c => !(c is AddFacts)).Concat(new BlueprintComponent[] { grantResource }).ToArray();
+            var summonDuration = feature.ComponentsArray.OfType<AddClassLevelToSummonDuration>().Single();
+            const string summonersCharmText = "Whenever you cast a conjuration (summoning) spell, increase the duration by a number of rounds equal to 1/2 your wizard level (minimum 1). This increase is not doubled by Extend Spell.";
+            var summonersCharm = f.Feature("TeleportationSummonersCharmFeature", "Summoner's Charm", summonersCharmText, summonDuration);
+            summonersCharm.IsClassFeature = true;
+            summonDuration.OwnerBlueprint = summonersCharm;
+            Set(summonersCharm, "m_Icon", Get(first, "m_Icon"));
+            feature.ComponentsArray = feature.ComponentsArray.Where(c => !(c is AddFacts) && !(c is AddClassLevelToSummonDuration)).Concat(new BlueprintComponent[] { grantResource }).ToArray();
             Set(feature, "m_Icon", Get(donor, "m_Icon"));
             for (int i = 1; i <= 10; i++) {
                 var a = f.Clone(donor, "TeleportationShift" + (i * 5), "Shift", description);
@@ -133,7 +139,7 @@ namespace CallOfTheWild.Wrath.Prototype
                 } else feature.ComponentsArray = feature.ComponentsArray.Concat(new BlueprintComponent[] { lower }).ToArray();
             }
             var p = CloneProgression(f, source, TeleportToken, "Teleportation", description);
-            p.LevelEntries = p.LevelEntries.Select(e => e.Level != 1 ? e : Entry(1, e.Features.Select(x => x.AssetGuid == first.AssetGuid ? feature : x).ToArray())).ToArray();
+            p.LevelEntries = p.LevelEntries.Select(e => e.Level != 1 ? e : Entry(1, e.Features.SelectMany(x => x.AssetGuid == first.AssetGuid ? new BlueprintFeatureBase[] { feature, summonersCharm } : new[] { x }).ToArray())).ToArray();
             return p;
         }
     }

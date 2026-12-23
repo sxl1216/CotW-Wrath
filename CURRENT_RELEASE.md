@@ -1,5 +1,30 @@
 # 当前开发与出包流程
 
+## 0.14.106 TEST（2026-12-23，汉化补全 + 5 个进阶职业 + 魔域/咒术使半成品）
+
+- **版本号**：`0.14.105` → `0.14.106`（`csproj`、`package/OwlcatModificationManifest.json`、`docs/agent-handoff/inventory.json`、`docs/agent-handoff/REMAINING.txt` 同步更新）。
+- **汉化已补全**：`package/Localization-QL/CallOfTheWildWrathPrototypeLocalized.json` 已补全（8,393 条）并随包分发；`Modules/WayOfTheShield/Localization/zhCN.json` 已内嵌；14 个三版来源进阶职业 C# 源码已完成术语统一（对齐原版 `zhCN.json`）与 `{g|...}` 百科/状态标签补全。
+- **新增 5 个进阶职业**：
+  - **战争巨人（War Hulk）**：0 BAB 成长，每级 +3 力量，5 级和 10 级各成长一次体型，投石，刀刀顺劈等能力。
+  - **模仿士（Chameleon）**：能模仿其他职业获得其能力，使用神奥双六环全职业法表。
+  - **红袍法师（Red Wizard）**：经典三版进阶职业；环法已做但有削弱（未保留原版 24 小时常驻额外 40 CL）。**未进行完整实机测试**。
+  - **哈鲁阿长老（Halruaan Elder）**：提供三个偏好超魔与环法。**未进行完整实机测试**。
+  - **双源织法者（Twinweave）**：未完全做完；神术、奥术与异能三修职业，通过将三本法术书的可知同步到一本中，实现了能使用超魔法术作为素材的三法术融合。**未进行完整实机测试**。
+- **新增魔域系统与咒术使（Incanter）**：新增魔域体系及其配套职业咒术使，但均未做完，目前仅处于半成品状态。
+
+## 2026-12-03（主要目标转向「寻他者域能体系 Spheres of Power」；当前正完善 UI）
+
+- **当前主要目标**：移植寻他者（Pathfinder）的**域能体系（Spheres of Power）**，目前核心机制与破坏魔域已跑通，正处于**完善原生 UI** 阶段（未打包、未 commit、未 push）。
+  - `src/SpheresCore.cs` / `src/SphereDestruction.cs` / `src/Incanter.cs`：已实现魔力池、魔道源流、通用工作台配方（`SphereAbilityRecipe` + `ISphereWorkbenchProvider`）、`SpheresSpellbook`（0~10 环施法与槽位管理）、破坏魔域（10 项天赋）、咒术使（5 个专精）及升级界面魔域天赋选择。
+  - `src/SpheresUI.cs`：已嵌入原生服务窗口「魔域 (P)」标签页与仿超魔自定义弹窗，**功能正常但存在文字发糊与视觉不够贴合原版的问题**（具体根因与接手建议见 `docs/agent-handoff/HANDOFF.md`）。
+- **同期新增原创内容（未提交）**：
+  - `src/Chameleon.cs`：模仿士（Chameleon）10 级进阶职业（已修复 `MergeSpellLists` 强转异常）。
+  - `src/WarHulk.cs`：战争巨人（War Hulk）10 级进阶职业。
+- **启动性能优化**：`src/Contemplative.cs` 领域发现缓存、`src/RogueFeatTalent.cs` 分支检查记忆化。
+- **最近一次 Release 编译**：`dotnet build CallOfTheWild.Wrath.Prototype.csproj -c Release --no-restore -p:WrathPath="D:\steam\steamapps\common\Pathfinder Second Adventure"` 通过（0 警告 0 错误，耗时 `6.88s`），产物：`D:\clew\work\prototype-build\CallOfTheWild.Wrath.Prototype\bin\Release\net472\CallOfTheWild.Wrath.Prototype.dll`。未运行打包脚本或启动游戏验收。
+
+---
+
 2026-11-19（**版本号 0.14.104 → 0.14.105**；Time 神秘／神圣超魔／超凡之弦／Occultist·Spiritualist 呈现层收尾）：本轮不含新迁移项，全部是已交付内容的缺陷修复与呈现补齐，四项机器可读版本位（`csproj`、`package/OwlcatModificationManifest.json`、`inventory.json` 的 `snapshotVersion`、`REMAINING.txt`）统一到 **0.14.105**，`previousDeliveredVersion` 仍为 0.14.65 不动。
 
 **Time 神秘**：① 最终启示"没选替代巅峰也自动获得、且替代巅峰里选不了"是同一个根因——神秘自身用 `ClassLevelGrant(oracle, 20, ...)` 在 20 级授予，而 `BlueprintFeatureSelection` 拒绝单位已拥有的特性。改为仅在 TTT-Base 的 `OracleFinalRevelationSelection` 不存在时才自动授予，装了 TTT 就只走替代巅峰选择（Divine Herbalist 变体同样处理）。② Time Flicker（蓝光）与 Time Sight（含 18 级 Foresight 高阶版）从"标准动作放固定 1 分钟 buff"改为 `BlueprintActivatableAbility` 开关，消耗用原生 `ResourceSpendType.OncePerMinute`（开启先扣 1 点、之后每 10 轮扣 1 点、付不起自动关闭），与 `Time Flicker: Displacement` 同构；Displacement 保留 CotW 原文的每轮扣点（"每轮按 1 分钟计"）。③ Rewind Time 删掉按 d20 类型分的 6 个 reaction 开关，只留一个迅捷能力，使用后挂**永久 buff**（`RemoveOnRest`），下一次失败检定自动重掷后自行移除。④ 修复 `ContextRankConfig.Archetype` 空引用导致 6 个启示与 Ancestral Weapon"能放但无效果"（详见 2026-11-19 早前记录）；Ancestral Weapon 补 CotW 的 ForceSword 图标、`NeedEquipWeapons` 与 `EnchantWeapon` 动画。

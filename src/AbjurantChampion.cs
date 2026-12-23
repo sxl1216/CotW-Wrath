@@ -53,27 +53,27 @@ namespace CallOfTheWild.Wrath.Prototype
             "否决之刃是专注于防护魔法的施法战士，将魔法护盾与近战武艺融为一体，无论其力量源自奥术、神术还是异能，皆能以更坚固的魔法甲胄、更持久且迅速的防护法术，以及牺牲法术位换取的瞬间战力驰骋战场。";
 
         private const string ClassShortDescription =
-            "满基本攻击加值、高意志豁免且全施法进阶（支持奥术、神术与异能）的近战防护系进阶职业。";
+            "满{g|Encyclopedia:BAB}基础攻击加值{/g}、高{g|Encyclopedia:Saving_Throw}意志豁免{/g}且全施法进阶（支持奥术、神术与异能）的近战防护系进阶职业。";
 
         private const string AbjurantArmorDescription =
-            "1级起，当你施展提供护甲加值或盾牌加值的防护系法术时，其提供的护甲或盾牌防御等级加值额外提高等于你否决之刃职业等级的数值。";
+            "1级起，当你施展提供护甲加值或盾牌加值的防护系法术时，其提供的护甲或盾牌{g|Encyclopedia:Armor_Class}防御等级{/g}加值额外提高等于你否决之刃职业等级的数值。";
 
         private const string ExtendedAbjurationDescription =
-            "1级起，你施展的所有防护系法术自动视为受到「延时法术」超魔效果影响（持续时间翻倍），且不提高法术环位或改变施法时间。";
+            "1级起，你施展的所有防护系法术自动视为受到「{g|FeatureExtendSpell}法术延时{/g}」超魔效果影响（持续时间翻倍），且不提高法术环位或改变施法时间。";
 
         private const string SwiftAbjurationDescription =
-            "2级起，你可以以一个迅捷动作施展环位不超过你否决之刃职业等级一半（向上取整：2级为1环，3–4级为2环，5级为3环）的防护系法术，且不提高法术环位。";
+            "2级起，你可以以一个{g|Encyclopedia:Swift_Action}迅捷动作{/g}施展环位不超过你否决之刃职业等级一半（向上取整：2级为1环，3–4级为2环，5级为3环）的防护系法术，且不提高法术环位。";
 
         private const string ArcaneBoostDescription =
-            "4级起，你可以以一个迅捷动作牺牲一个至少1环的未消耗法术位（任意非神话、非炼金术士法术体系，通过法术栏法术的转换子选项发动，不触发原法术效果），在2轮内同时获得等于牺牲法术环位 L 的以下全部五项增益：\n" +
-            "• 攻击加值：武器与法术攻击检定获得 +L 洞察加值；\n" +
-            "• 武器伤害：武器伤害检定获得 +2L 加值；\n" +
-            "• 偏斜防御：防御等级获得 +L 偏斜加值；\n" +
-            "• 豁免抗力：所有豁免检定获得 +L 抗力加值；\n" +
-            "• 能量抗力：获得 5×L 点强酸、寒冷、闪电、火焰与音波伤害抗力。";
+            "4级起，你可以以一个{g|Encyclopedia:Swift_Action}迅捷动作{/g}牺牲一个至少1环的未消耗法术位（任意非神话、非炼金术士法术体系，通过法术栏法术的转换子选项发动，不触发原法术效果），在2轮内同时获得等于牺牲法术环位 L 的以下全部五项增益：\n" +
+            "• 攻击加值：武器与法术{g|Encyclopedia:Attack}攻击检定{/g}获得 +L 洞察加值；\n" +
+            "• 武器伤害：武器{g|Encyclopedia:Damage}伤害检定{/g}获得 +2L 加值；\n" +
+            "• 偏斜防御：{g|Encyclopedia:Armor_Class}防御等级{/g}获得 +L 偏斜加值；\n" +
+            "• 豁免抗力：所有{g|Encyclopedia:Saving_Throw}豁免检定{/g}获得 +L 抗力加值；\n" +
+            "• 能量抗力：获得 5×L 点酸蚀、寒冷、闪电、火焰与音波{g|Encyclopedia:Energy_Resistance}伤害抗力{/g}。";
 
         private const string MartialArcanistDescription =
-            "5级起，你施放法术时（奥术、神术与异能，不含神话与炼金术士），若你的基本攻击加值高于该法术书的施法者等级，则该次施法的施法者等级（用于计算法术效果、持续时间与施法者/法术抗力检定等，不改变法术书界面的法术环位与每日法术位）视为等于你的基本攻击加值；若你的基本攻击加值低于所选法术书的基础施法者等级，则你的基本攻击加值提升至等于该基础施法者等级。";
+            "5级起，你施放法术时（奥术、神术与异能，不含神话与炼金术士），若你的{g|Encyclopedia:BAB}基础攻击加值{/g}高于该法术书的{g|Encyclopedia:Caster_Level}施法者等级{/g}，则该次施法的{g|Encyclopedia:Caster_Level}施法者等级{/g}（用于计算法术效果、持续时间与施法者/{g|Encyclopedia:Spell_Resistance}法术抗力{/g}检定等，不改变法术书界面的法术环位与每日法术位）视为等于你的{g|Encyclopedia:BAB}基础攻击加值{/g}；若你的{g|Encyclopedia:BAB}基础攻击加值{/g}低于所选法术书的基础{g|Encyclopedia:Caster_Level}施法者等级{/g}，则你的{g|Encyclopedia:BAB}基础攻击加值{/g}提升至等于该基础{g|Encyclopedia:Caster_Level}施法者等级{/g}。";
 
         internal static string T(string token) => "AbjurantChampion" + token;
 
@@ -323,7 +323,7 @@ namespace CallOfTheWild.Wrath.Prototype
             selection.Groups = new[] { FeatureGroup.ReplaceSpellbook };
             Set(selection, "m_DisplayName", Text(T("SpellbookSelection"), "name", "选择施法职业"));
             Set(selection, "m_Description", Text(T("SpellbookSelection"), "description",
-                "选择进阶本职业前已有的奥术、神术或异能施法职业。1–5级每级否决之刃都会使该职业的施法者等级、每日法术位与可知法术如同提升1级该职业一般增长。"));
+                "选择进阶本职业前已有的奥术、神术或异能施法职业。1–5级每级否决之刃都会使该职业的{g|Encyclopedia:Caster_Level}施法者等级{/g}、每日法术位与可知法术如同提升1级该职业一般增长。"));
             var templateRefs = new[]
             {
                 Ref<BlueprintFeatureReference>(wizardTemplate),

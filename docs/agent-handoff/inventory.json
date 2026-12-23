@@ -1,6 +1,6 @@
 {
   "title": "CotW Wrath agent inventory",
-  "snapshotVersion": "0.14.105",
+  "snapshotVersion": "0.14.106",
   "previousDeliveredVersion": "0.14.65",
   "additionalMigrationItemsInThisRepair": 0,
   "allowedRemainingIds": [

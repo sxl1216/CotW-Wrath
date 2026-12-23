@@ -1,4 +1,25 @@
-# 0.14.76 Wild Armor / 武器特性 / Versatile Performance / Blade Rush TEST
+# 0.14.106 TEST（2026-12-23）
+
+- 汉化已补全（内置 QL 本地化 8,393 条、`Way of the Shield` 内嵌中文、三版进阶职业术语与百科标签统一）。
+- 新增 5 个进阶职业：
+  - **战争巨人**：0 BAB 成长，但给每级 3 力、5 级和 10 级各成长一次体型，投石，刀刀顺劈等能力。
+  - **模仿士**：能模仿其他职业获得其能力，用神奥双六环全职业法表。
+  - **红袍法师**：经典 3 版进阶职业，环法做了，但是削弱了（原版 24 小时常驻额外 40 CL 过强）。
+  - **哈鲁阿长老**：给三个偏好超魔与环法。
+  - **双源织法者**：没完全做完，神术、奥术与异能三修的职业，通过将三本法术书的可知同步到一本中，实现了能使用超魔法术作为素材的三法术融合。
+- **红袍法师、哈鲁阿长老与双源织法者均未进行完整实机测试**。
+- 新增魔域系统及其配套职业咒术使，但都没做完，目前仅处于半成品状态。
+
+---
+
+# 当前开发方向：域能体系（Spheres of Power）移植（0.14.105+ 开发中）
+
+- **当前主要目标**：移植寻他者（Pathfinder）的**域能体系（Spheres of Power）**（`src/SpheresCore.cs`、`src/SphereDestruction.cs`、`src/Incanter.cs`、`src/SpheresUI.cs`），目前核心施法/工作台功能已跑通，正在完善原生 UI 样式与字体清晰度（未打包、未发布）。
+- 详细开发进度与 UI 交接状况见 [HANDOFF.md](docs/agent-handoff/HANDOFF.md) 与 [CURRENT_RELEASE.md](CURRENT_RELEASE.md)。
+
+---
+
+## 历史测试包说明：0.14.76 Wild Armor / 武器特性 / Versatile Performance / Blade Rush TEST
 
 本包在 0.14.75 基础上修两处。都只经过本机编译与包内核对，**没有做玩家实机验收**。
 

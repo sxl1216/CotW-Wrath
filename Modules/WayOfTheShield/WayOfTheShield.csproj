@@ -22,7 +22,7 @@
  <ItemGroup>
   <Using Include="HarmonyLib"/><Using Include="Kingmaker.Blueprints"/><Using Include="Kingmaker.EntitySystem.Entities"/><Using Include="Kingmaker.Enums"/><Using Include="Kingmaker.Blueprints.JsonSystem"/><Using Include="Kingmaker.Localization"/><Using Include="Kingmaker.PubSubSystem"/><Using Include="Kingmaker.RuleSystem"/><Using Include="Kingmaker.Utility"/>
   <Using Static="true" Include="Way_of_the_shield.Settings"/><Using Static="true" Include="Way_of_the_shield.Utilities"/>
-  <EmbeddedResource Include="Icons\*.png"/><EmbeddedResource Include="Localization\enGB.json"/>
+  <EmbeddedResource Include="Icons\*.png"/><EmbeddedResource Include="Localization\enGB.json"/><EmbeddedResource Include="Localization\zhCN.json"/>
  </ItemGroup>
  <Target Name="PrepareActualGameReference" BeforeTargets="ResolveAssemblyReferences">
   <Error Condition="!Exists('$(ManagedPath)\Assembly-CSharp.dll')" Text="Installed game is required."/>

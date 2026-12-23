@@ -70,8 +70,10 @@ namespace CallOfTheWild.Wrath.Prototype
             evt.AddBonusConcentration(-10);
         }
 
+        private static Func<UnitBody, AbilityData, bool> precedingPolymorph;
+
         internal static bool CheckPolymorph(UnitBody body, AbilityData spell)
-            => body.IsPolymorphed && !IsPsychic(spell);
+            => (precedingPolymorph?.Invoke(body, spell) ?? body.IsPolymorphed) && !IsPsychic(spell);
 
         internal static bool CheckCastingCondition(UnitState state, UnitCondition condition, AbilityData spell)
         {
@@ -122,6 +124,7 @@ namespace CallOfTheWild.Wrath.Prototype
                 var condition = AccessTools.Method(typeof(UnitState), nameof(UnitState.HasCondition));
                 var polymorph = AccessTools.PropertyGetter(typeof(UnitBody), nameof(UnitBody.IsPolymorphed));
                 int conditions = 0, bodies = 0;
+                precedingPolymorph = null;
                 for (int i = 0; i < codes.Count; i++) {
                     var code = codes[i];
                     if (code.Calls(condition) && i > 0 && codes[i-1].opcode == OpCodes.Ldc_I4_S &&
@@ -133,11 +136,24 @@ namespace CallOfTheWild.Wrath.Prototype
                         var load = new CodeInstruction(OpCodes.Ldarg_0); load.labels.AddRange(code.labels); code.labels.Clear();
                         codes.Insert(i++, load); code.opcode = OpCodes.Call;
                         code.operand = AccessTools.Method(typeof(PsychicCasting), nameof(CheckPolymorph)); bodies++;
+                    } else if (IsExternalPolymorphWrapper(code)) {
+                        precedingPolymorph = (Func<UnitBody, AbilityData, bool>)Delegate.CreateDelegate(
+                            typeof(Func<UnitBody, AbilityData, bool>), (MethodInfo)code.operand);
+                        code.operand = AccessTools.Method(typeof(PsychicCasting), nameof(CheckPolymorph));
+                        bodies++;
                     }
                 }
                 if (conditions != 1 || bodies != 1)
                     throw new InvalidOperationException("Psychic casting: native component-check layout changed. Expected one casting-condition check and one polymorph check.");
                 return codes;
+            }
+
+            private static bool IsExternalPolymorphWrapper(CodeInstruction code)
+            {
+                if (code.opcode != OpCodes.Call || !(code.operand is MethodInfo method)) return false;
+                if (!method.IsStatic || method.ReturnType != typeof(bool) || method.DeclaringType == typeof(PsychicCasting)) return false;
+                var parameters = method.GetParameters();
+                return parameters.Length == 2 && parameters[0].ParameterType == typeof(UnitBody) && parameters[1].ParameterType == typeof(AbilityData);
             }
         }
 

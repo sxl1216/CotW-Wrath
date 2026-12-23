@@ -149,7 +149,7 @@ namespace CallOfTheWild.Wrath.Prototype
                     Grant("SublimeChordSkaldSwift13", skaldClass, cls, NativeAction(SublimeChord.SkaldSwiftPerformanceId), 13)
                 } },
                 T("Performance"),
-                "吟游演艺", "超凡之弦把职业等级加到提供吟游演艺/战怒之歌的其他职业等级上，决定任何吟游演艺/战怒之歌能力的效果与可用轮数，但不会获得新的表演。诗人／歌者与超凡之弦等级叠加达到 7 与 13 时，还会获得对应的移动动作／迅捷动作启动表演能力。");
+                "吟游演艺", "超凡之弦把职业等级加到提供吟游演艺/战怒之歌的其他职业等级上，决定任何吟游演艺/战怒之歌能力的效果与可用轮数，但不会获得新的表演。诗人／歌者与超凡之弦等级叠加达到 7 与 13 时，还会获得对应的{g|Encyclopedia:Move_Action}移动动作{/g}／{g|Encyclopedia:Swift_Action}迅捷动作{/g}启动表演能力。");
 
             SublimeChordActionFeatureGrant Grant(string name, BlueprintCharacterClass baseClass,
                 BlueprintCharacterClass sc, BlueprintFeature feature, int level)
@@ -166,11 +166,11 @@ namespace CallOfTheWild.Wrath.Prototype
             var prepBuffs = bonuses.Select(n => f.Buff(T("ArcaneSongBuff" + n), "奥术增强之歌 +" + n,
                 "下一个法术的施法者等级 +" + n + "。", new SublimeChordSpellBonus { Bonus = n })).ToArray();
             ArcaneAbility = f.Ability(T("ArcaneSongAbility"), "奥术增强之歌",
-                "以一个移动动作进行一次沟通检定。下一次施展的法术按检定结果获得施法者等级加值：9 或更低 +0，10–19 +1，20–29 +2，30 或更高 +4。",
+                "以一个{g|Encyclopedia:Move_Action}移动动作{/g}进行一次{g|Encyclopedia:Persuasion}沟通{/g}{g|Encyclopedia:Check}检定{/g}。下一次施展的法术按检定结果获得{g|Encyclopedia:Caster_Level}施法者等级{/g}加值：9 或更低 +0，10–19 +1，20–29 +2，30 或更高 +4。",
                 AbilityType.Supernatural, UnitCommand.CommandType.Move, AbilityRange.Personal,
                 Run(new SublimeChordPrepareSpell { Class = classRef, Buffs = prepBuffs.Select(Ref<BlueprintBuffReference>).ToArray() }));
             var arcaneSong = f.Feature(T("ArcaneSong"), "奥术增强之歌",
-                "2 级起，以一个移动动作准备施法，按沟通检定结果提高下一个法术的施法者等级。", Facts(ArcaneAbility));
+                "2 级起，以一个{g|Encyclopedia:Move_Action}移动动作{/g}准备施法，按{g|Encyclopedia:Persuasion}沟通{/g}{g|Encyclopedia:Check}检定{/g}结果提高下一个法术的{g|Encyclopedia:Caster_Level}施法者等级{/g}。", Facts(ArcaneAbility));
 
             // --- 永恒之歌: standard action, 60ft single target, Will negates ---
             // Clone the native Time Stop effect buff instead of hand-writing the
@@ -196,7 +196,7 @@ namespace CallOfTheWild.Wrath.Prototype
                 Actions = Actions(Saved(new GameAction[0], new GameAction[] { applyFreeze }))
             };
             EternalAbility = f.Ability(T("EternalSongAbility"), "永恒之歌",
-                "以一个标准动作，用永恒力场包围 60 尺内的一个生物。目标可进行意志检定（DC = 10 + 超凡之弦等级 + 魅力调整值）忽略此效果；失败则被冻结，最多每等级一分钟。开始演奏会停止其他吟游演艺／怒歌，启动其他表演也会解除冻结；也可用「停止永恒之歌」提前解除。",
+                "以一个{g|Encyclopedia:Standard_Actions}标准动作{/g}，用永恒力场包围 60 尺内的一个生物。目标可进行{g|Encyclopedia:Saving_Throw}意志豁免{/g}（DC = 10 + 超凡之弦等级 + 魅力调整值）忽略此效果；失败则被冻结，最多每等级一分钟。开始演奏会停止其他吟游演艺／怒歌，启动其他表演也会解除冻结；也可用「停止永恒之歌」提前解除。",
                 AbilityType.Supernatural, UnitCommand.CommandType.Standard, AbilityRange.Custom,
                 Run(new SublimeChordStopOtherPerformances(),
                     new SublimeChordComputeDC { Class = classRef, Output = AbilitySharedValue.Duration }, willSave),
@@ -223,7 +223,7 @@ namespace CallOfTheWild.Wrath.Prototype
                 Run(new SublimeChordStopEternalSong { Freeze = Ref<BlueprintBuffReference>(freeze) }));
             EternalStopAbility = stop;
             var eternalSong = f.Feature(T("EternalSong"), "永恒之歌",
-                "6 级起可用。冻结 60 尺内一个生物，意志豁免否定，最多每超凡之弦等级一分钟。一次只能维持一种表演：开启永恒之歌会停止其他吟游演艺／怒歌，开启其他表演也会解除冻结；另可用「停止永恒之歌」手动提前解除。",
+                "6 级起可用。冻结 60 尺内一个生物，{g|Encyclopedia:Saving_Throw}意志豁免{/g}否定，最多每超凡之弦等级一分钟。一次只能维持一种表演：开启永恒之歌会停止其他吟游演艺／怒歌，开启其他表演也会解除冻结；另可用「停止永恒之歌」手动提前解除。",
                 Facts(EternalAbility, stop));
 
             // --- 无限火焰之歌: 100ft point, 60ft WALL (Wall of Fire shape/FX),
@@ -278,7 +278,7 @@ namespace CallOfTheWild.Wrath.Prototype
                 Multiplier = 2, Once = true
             };
             FireAbility = f.Ability(T("InfiniteFireAbility"), "无限火焰之歌",
-                "消耗 2 轮吟游演艺轮数并进行一次沟通检定，在 100 尺内任意一点唤起一道 60 尺火焰之墙（与火墙术同形、同特效，但只显现一瞬）。墙内生物受到等于检定结果两倍的火焰伤害，可进行反射检定（DC = 10 + 超凡之弦等级 + 魅力调整值）使伤害减半；不伤害友军。",
+                "消耗 2 轮吟游演艺轮数并进行一次{g|Encyclopedia:Persuasion}沟通{/g}{g|Encyclopedia:Check}检定{/g}，在 100 尺内任意一点唤起一道 60 尺火焰之墙（与火墙术同形、同特效，但只显现一瞬）。墙内生物受到等于检定结果两倍的{g|Encyclopedia:Energy_Damage}火焰伤害{/g}，可进行{g|Encyclopedia:Saving_Throw}反射豁免{/g}（DC = 10 + 超凡之弦等级 + 魅力调整值）使伤害减半；不伤害友军。",
                 AbilityType.Supernatural, UnitCommand.CommandType.Standard, AbilityRange.Custom,
                 Run(new SublimeChordComputeDC { Class = classRef, Output = AbilitySharedValue.Duration },
                     roll, spawnWall),
@@ -290,7 +290,7 @@ namespace CallOfTheWild.Wrath.Prototype
             FireAbility.CanTargetSelf = false;
             FireAbility.EffectOnAlly = AbilityEffectOnUnit.None;
             var infiniteFire = f.Feature(T("InfiniteFire"), "无限火焰之歌",
-                "10 级起可用。消耗 2 轮吟游演艺轮数，以沟通检定结果的两倍造成 60 尺火墙范围内的火焰伤害，反射减半。",
+                "10 级起可用。消耗 2 轮吟游演艺轮数，以{g|Encyclopedia:Persuasion}沟通{/g}{g|Encyclopedia:Check}检定{/g}结果的两倍造成 60 尺火墙范围内的{g|Encyclopedia:Energy_Damage}火焰伤害{/g}，反射减半。",
                 Facts(FireAbility));
 
             return new SublimeChordFeatures {

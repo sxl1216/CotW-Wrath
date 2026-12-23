@@ -83,7 +83,16 @@ namespace CallOfTheWild.Wrath.Prototype
                 Repair(cache, cache.Load(BlueprintGuid.Parse(id)) as BlueprintFeatureSelection);
             // Snapshot first: resolving feat references can add entries to the cache.
             var loaded = new List<BlueprintFeatureSelection>();
-            cache.ForEachLoaded((id, bp) => { if (bp is BlueprintFeatureSelection selection) loaded.Add(selection); });
+            for (int attempt = 0; attempt < 3; attempt++)
+            {
+                loaded.Clear();
+                try
+                {
+                    cache.ForEachLoaded((id, bp) => { if (bp is BlueprintFeatureSelection selection) loaded.Add(selection); });
+                    break;
+                }
+                catch (InvalidOperationException) when (attempt < 2) { }
+            }
             foreach (var selection in loaded) Repair(cache, selection);
         }
     }

@@ -112,7 +112,7 @@ namespace CallOfTheWild.Wrath.Prototype
         private const string WorldlyFocusDescription =
             "你对无所不在的神祇拥有强力的信仰，这使你能够借由四周环境来引导你的法术，而不是借由圣徽来引导。\n" +
             "先决条件：信仰天命诸神。\n" +
-            "效果：你施放神术时进行的专注检定获得+4加值。";
+            "效果：你施放神术时进行的{g|Encyclopedia:Concentration}专注检定{/g}获得+4加值。";
 
         private const string ClassDescription =
             "虽然信仰单一的神祇让你获得独特的力量，但全心信仰整个天命诸神神系能带来更多特殊能力。这些人就是天命诉者，被认为是信徒中最虔诚的人。" +
@@ -331,17 +331,17 @@ namespace CallOfTheWild.Wrath.Prototype
             domainSpellSync.HideInUI = true;
             domainSpellSync.HideInCharacterSheetAndLevelUp = true;
 
-            Slot3Feature = f.Feature(T("ExtraDomainSlot3"), "额外领域栏位（3环）", ExtraDomainSlot3Description,
+            Slot3Feature = f.Feature(T("ExtraDomainSlot3"), "额外领域法术位（3环）", ExtraDomainSlot3Description,
                 new SovereignSpeakerSlotRefresh { name = "SovereignSpeakerSlotRefresh3" });
             Slot3Feature.IsClassFeature = true;
             if (domainsSource.Icon != null) Set(Slot3Feature, "m_Icon", domainsSource.Icon);
 
-            Slot6Feature = f.Feature(T("ExtraDomainSlot6"), "额外领域栏位（5环）", ExtraDomainSlot6Description,
+            Slot6Feature = f.Feature(T("ExtraDomainSlot6"), "额外领域法术位（5环）", ExtraDomainSlot6Description,
                 new SovereignSpeakerSlotRefresh { name = "SovereignSpeakerSlotRefresh6" });
             Slot6Feature.IsClassFeature = true;
             if (domainsSource.Icon != null) Set(Slot6Feature, "m_Icon", domainsSource.Icon);
 
-            Slot9Feature = f.Feature(T("ExtraDomainSlot9"), "额外领域栏位（7环）", ExtraDomainSlot9Description,
+            Slot9Feature = f.Feature(T("ExtraDomainSlot9"), "额外领域法术位（7环）", ExtraDomainSlot9Description,
                 new SovereignSpeakerSlotRefresh { name = "SovereignSpeakerSlotRefresh9" });
             Slot9Feature.IsClassFeature = true;
             if (domainsSource.Icon != null) Set(Slot9Feature, "m_Icon", domainsSource.Icon);
@@ -502,7 +502,7 @@ namespace CallOfTheWild.Wrath.Prototype
             selection.Groups = new[] { FeatureGroup.ReplaceSpellbook };
             Set(selection, "m_DisplayName", Text(T("SpellbookSelection"), "name", "选择神术施法职业"));
             Set(selection, "m_Description", Text(T("SpellbookSelection"), "description",
-                "选择进阶本职业前已有的神术施法职业。除1级与6级外，每级天命诉者都会使该职业的施法者等级、每日法术位与可知法术如同提升1级该职业一般增长。"));
+                "选择进阶本职业前已有的神术施法职业。除1级与6级外，每级天命诉者都会使该职业的{g|Encyclopedia:Caster_Level}施法者等级{/g}、每日法术位与可知法术如同提升1级该职业一般增长。"));
             var templateRefs = new[] { Ref<BlueprintFeatureReference>(clericTemplate) };
             Set(selection, "m_AllFeatures", templateRefs);
             Set(selection, "m_Features", templateRefs);

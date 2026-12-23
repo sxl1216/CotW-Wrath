@@ -1,6 +1,10 @@
 # 工作状态：先认领，避免重复
 
-更新：2026-11-17。以本页和关联issue协调实际施工，不把旧inventory／HOLD描述当自动开工队列。
+更新：2026-12-03。以本页、HANDOFF.md 和关联 issue 协调实际施工，不把旧 inventory／HOLD 描述当自动开工队列。
+
+## 当前施工中（2026-12-03）
+
+- **寻他者域能体系（Spheres of Power）移植（当前主要目标）** — 源码位于 `src/SpheresCore.cs`、`src/SphereDestruction.cs`、`src/Incanter.cs`、`src/SpheresUI.cs`（未打包、未 commit）。核心机制、破坏魔域、咒术使及 0~10 环施法/工作台功能已跑通，**目前处于完善原生 UI 阶段**；当前 UI 存在的「文字发糊」与「样式不够贴合原版」问题及交接建议已详记于 `docs/agent-handoff/HANDOFF.md`。
 
 ## 本次0.14.69 TEST交付
 

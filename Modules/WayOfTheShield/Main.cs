@@ -22,7 +22,21 @@ namespace Way_of_the_shield {
   public static Assembly CheckForMod(string name)=>AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a=>a!=typeof(Main).Assembly&&a.GetName().Name.IndexOf(name,StringComparison.OrdinalIgnoreCase)>=0);
   public static bool CheckForModEnabled(string name)=>CheckForMod(name)!=null;
   public static void PrepareIntegrated(){if(BeenLoaded)return;modPath=Path.GetDirectoryName(typeof(Main).Assembly.Location);allAssemblies=AppDomain.CurrentDomain.GetAssemblies();TTTCore=CheckForMod("TabletopTweaks-Core");TTTBase=CheckForMod("TabletopTweaks-Base");Utilities.Comment=LogChannelFactory.GetOrCreate("CotW.WayOfTheShield");ApplyLocalization();TextTemplateEngine.AddTemplate("shield_check_set_bool",new Utilities.BoolSettingCheckerTemplate());BeenLoaded=true;}
-  public static void ApplyLocalization(){using(var stream=typeof(Main).Assembly.GetManifestResourceStream(typeof(Main).Assembly.GetManifestResourceNames().Single(n=>n.EndsWith(".Localization.enGB.json"))))using(var reader=new StreamReader(stream)){var text=JObject.Parse(reader.ReadToEnd());foreach(var item in text["strings"]??text["Strings"]??new JArray())LocalizationManager.CurrentPack?.PutString((string)item["Key"],(string)item["Value"]);}}
+  public static void ApplyLocalization(){
+   var asm=typeof(Main).Assembly;
+   var names=asm.GetManifestResourceNames();
+   void LoadPack(string suffix){
+    var resName=names.FirstOrDefault(n=>n.EndsWith(suffix,StringComparison.OrdinalIgnoreCase));
+    if(resName==null)return;
+    using var stream=asm.GetManifestResourceStream(resName);
+    if(stream==null)return;
+    using var reader=new StreamReader(stream);
+    var text=JObject.Parse(reader.ReadToEnd());
+    foreach(var item in text["strings"]??text["Strings"]??new JArray())LocalizationManager.CurrentPack?.PutString((string)item["Key"],(string)item["Value"]);
+   }
+   LoadPack(".Localization.enGB.json");
+   if(LocalizationManager.CurrentLocale==Kingmaker.Localization.Shared.Locale.zhCN)LoadPack(".Localization.zhCN.json");
+  }
   public static readonly string[] CombatFeatIds={"bacc4f29695d4aec868d31be1c04f29b","39470145204746cdb46cd95bcee4a92c","3a76e2e292d14c4184165fffdbc0c4e0","7da0bf0d789d4528b4c3b707eb98fbd2","836dafe9db094691bce5dc0c6b0305ac","c748ba6f94fb4dd68e5aebbe8562a80b"};
   public static readonly string[] MythicFeatIds={"3d621329f6874035b4be27edc6b84f25","0a1c1d2138964c97ba8f48d7843ea685"};
   public static readonly string[] RuntimePatchTypes={

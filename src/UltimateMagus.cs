@@ -87,14 +87,14 @@ namespace CallOfTheWild.Wrath.Prototype
 
         private static readonly (Metamagic Magic, string FeatId, string Name)[] KnownNativeMetamagics =
         {
-            (Metamagic.Extend, "f180e72e4a9cbaa4da8be9bc958132ef", "延时法术"),
-            (Metamagic.Reach, "46fad72f54a33dc4692d3b62eca7bb78", "法术延远"),
-            (Metamagic.Selective, "85f3340093d144dd944fff9a9adfd2f2", "选择法术"),
-            (Metamagic.Bolstered, "fbf5d9ce931f47f3a0c818b3f8ef8414", "法术强固"),
-            (Metamagic.Piercing, "c101ad6879a94204a780506f7a554865", "穿透法术"),
-            (Metamagic.Intensified, "8ad7fd39abea4722b39eb5a67d606a41", "法术聚能"),
+            (Metamagic.Extend, "f180e72e4a9cbaa4da8be9bc958132ef", "法术延时"),
+            (Metamagic.Reach, "46fad72f54a33dc4692d3b62eca7bb78", "法术及远"),
+            (Metamagic.Selective, "85f3340093d144dd944fff9a9adfd2f2", "法术甄选"),
+            (Metamagic.Bolstered, "fbf5d9ce931f47f3a0c818b3f8ef8414", "法术增效"),
+            (Metamagic.Piercing, "c101ad6879a94204a780506f7a554865", "法术洞穿"),
+            (Metamagic.Intensified, "8ad7fd39abea4722b39eb5a67d606a41", "法术加剧"),
             (Metamagic.Empower, "a1de1e4f92195b442adb946f0e2b9d4e", "法术强效"),
-            (Metamagic.Persistent, "cd26b9fa3f734461a0fcedc81cafaaac", "法术持久"),
+            (Metamagic.Persistent, "cd26b9fa3f734461a0fcedc81cafaaac", "法术顽强"),
             (Metamagic.Maximize, "7f2b282626862e345935bbea5e66424b", "法术极效"),
             (Metamagic.Quicken, "ef7ece7bb5bb66a41b256976b27f424e", "法术瞬发"),
         };
@@ -198,14 +198,14 @@ namespace CallOfTheWild.Wrath.Prototype
             // only runs on the first rank of a multi-rank feature).
             AdvancePreparedOption = f.Feature(T("AdvancePreparedOption"),
                 "提升准备奥术施法等级",
-                "使你选定的准备奥术施法职业的每日法术数量、可知法术与施法者等级视同提升 1 级（不获得该职业的其它能力）。",
+                "使你选定的准备奥术施法职业的每日法术数量、可知法术与{g|Encyclopedia:Caster_Level}施法者等级{/g}视同提升 1 级（不获得该职业的其它能力）。",
                 new UltimateMagusAdvanceBookComponent { IsSpontaneous = false, ViaSelection = true },
                 new UltimateMagusLowerBookPrerequisite { IsSpontaneous = false });
             AdvancePreparedOption.Ranks = 3;
 
             AdvanceSpontaneousOption = f.Feature(T("AdvanceSpontaneousOption"),
                 "提升自发奥术施法等级",
-                "使你选定的自发奥术施法职业的每日法术数量、可知法术与施法者等级视同提升 1 级（不获得该职业的其它能力）。",
+                "使你选定的自发奥术施法职业的每日法术数量、可知法术与{g|Encyclopedia:Caster_Level}施法者等级{/g}视同提升 1 级（不获得该职业的其它能力）。",
                 new UltimateMagusAdvanceBookComponent { IsSpontaneous = true, ViaSelection = true },
                 new UltimateMagusLowerBookPrerequisite { IsSpontaneous = true });
             AdvanceSpontaneousOption.Ranks = 3;
@@ -220,7 +220,7 @@ namespace CallOfTheWild.Wrath.Prototype
             // Legacy shared feature kept in cache for existing save compatibility.
             var legacyBothAdvance = f.Feature(T("BothBooksAdvance"),
                 "双奥术施法等级提升",
-                "你选定的准备奥术施法职业与自发奥术施法职业的每日法术数量、可知法术与施法者等级均视同提升 1 级（不获得其它职业能力）。",
+                "你选定的准备奥术施法职业与自发奥术施法职业的每日法术数量、可知法术与{g|Encyclopedia:Caster_Level}施法者等级{/g}均视同提升 1 级（不获得其它职业能力）。",
                 new UltimateMagusAdvanceBookComponent { IsSpontaneous = false },
                 new UltimateMagusAdvanceBookComponent { IsSpontaneous = true });
             legacyBothAdvance.Ranks = 7;
@@ -233,7 +233,7 @@ namespace CallOfTheWild.Wrath.Prototype
             {
                 var feat = f.Feature(T("BothBooksAdvance_L" + lvl),
                     "双奥术施法等级提升",
-                    "你选定的准备奥术施法职业与自发奥术施法职业的每日法术数量、可知法术与施法者等级均视同提升 1 级（不获得其它职业能力）。",
+                    "你选定的准备奥术施法职业与自发奥术施法职业的每日法术数量、可知法术与{g|Encyclopedia:Caster_Level}施法者等级{/g}均视同提升 1 级（不获得其它职业能力）。",
                     new UltimateMagusAdvanceBookComponent { IsSpontaneous = false },
                     new UltimateMagusAdvanceBookComponent { IsSpontaneous = true });
                 feat.Ranks = 1;
@@ -243,7 +243,7 @@ namespace CallOfTheWild.Wrath.Prototype
             // Arcane Spell Power at 1, 4, 7, 10 (+1 to +4 CL).
             var spellPower = f.Feature(T("ArcaneSpellPower"),
                 "奥法之力",
-                "1 级时，你所有的奥术职业施法者等级提高 1 级。在 4、7、10 级时这项能力将再次提升，10 级时最高达到 +4。",
+                "1 级时，你所有的奥术职业{g|Encyclopedia:Caster_Level}施法者等级{/g}提高 1 级。在 4、7、10 级时这项能力将再次提升，10 级时最高达到 +4。",
                 new UltimateMagusSpellPowerComponent());
             spellPower.Ranks = 4;
 
@@ -287,7 +287,7 @@ namespace CallOfTheWild.Wrath.Prototype
             Set(resourceGrant, "m_Resource", Ref<BlueprintAbilityResourceReference>(AugmentedCastingResource));
             AugmentedCastingFeature = f.Feature(T("AugmentedCasting"),
                 "奥术同调",
-                "3 级起，你可以在一个奥术职业的法术背后选择对应的已知超魔子能力，以自由动作牺牲该法术或法术位，使你另一个奥术职业下一次施放的法术（原环级不超过奥法追随者等级的 1/2，且本身未搭配任何超魔专长）获得该超魔专长的效果。\n牺牲的法术或法术位环级至少须等同于该超魔专长的法术等级调整（最低 1 环）。每日可使用次数为 3 + 1/2 奥法追随者等级。",
+                "3 级起，你可以在一个奥术职业的法术背后选择对应的已知超魔子能力，以{g|Encyclopedia:Free_Action}自由动作{/g}牺牲该法术或法术位，使你另一个奥术职业下一次施放的法术（原环级不超过奥法追随者等级的 1/2，且本身未搭配任何超魔专长）获得该超魔专长的效果。\n牺牲的法术或法术位环级至少须等同于该超魔专长的法术等级调整（最低 1 环）。每日可使用次数为 3 + 1/2 奥法追随者等级。",
                 resourceGrant);
 
             var iconDonor = cache.Load(BlueprintGuid.Parse(KnownNativeMetamagics[6].FeatId)) as BlueprintUnitFact;
